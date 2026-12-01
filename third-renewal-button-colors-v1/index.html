@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三次保护按钮选样</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f9;color:#202124;font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:940px;margin:auto;padding:24px}h1{font-size:18px;margin:0 0 20px;font-weight:620}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{background:white;border:1px solid #e2e4e7;border-radius:12px;overflow:hidden}h2{margin:0;padding:16px 18px;font-size:14px;font-weight:600}h2 span{font-size:12px;color:#626870;font-weight:400;margin-left:6px}
+.row{padding:12px 18px;min-height:54px;border-top:1px solid #f0f1f2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+small{font-size:12px;color:#42454a;font-variant-numeric:tabular-nums}.row:hover{background:#f6f6f7}
+button{appearance:none;min-height:28px;padding:0 12px;border:none;border-radius:8px;background:var(--fill,#ebebec);color:var(--ink,#222);font:500 12px/18px inherit;font-family:inherit;font-size:12px;line-height:18px;font-weight:500;box-shadow:inset 0 0 0 1px var(--edge,transparent);cursor:pointer;transition:background-color 80ms ease}
+button:hover{background:var(--hover,#dedee0)}button:focus-visible{outline:2px solid #825c03;outline-offset:2px}button:active{filter:brightness(.95)}
+.a{--fill:#fff0b5;--ink:#785100;--hover:#ffe68b}.b{--fill:#ffd044;--ink:#5a3d00;--hover:#ffc01f}.c{--fill:#fffdf5;--ink:#805a00;--edge:#c79a28;--hover:#fff1bb}
+@media(max-width:620px){main{padding:16px}section{grid-template-columns:1fr;gap:12px}article{display:grid;grid-template-columns:1fr 1.25fr}h2{grid-column:1/-1;padding:10px 14px}.row{padding:9px 14px}}
+</style><main><h1>三次保护按钮选样</h1><section><article><h2>A　淡黄底<span>建议</span></h2><div class="row"><button>申请二次保护</button></div><div class="row"><small>二次申请 2026-11-27</small><button class="a">申请三次保护</button></div></article><article><h2>B　亮黄底</h2><div class="row"><button>申请二次保护</button></div><div class="row"><small>二次申请 2026-11-27</small><button class="b">申请三次保护</button></div></article><article><h2>C　金黄描边</h2><div class="row"><button>申请二次保护</button></div><div class="row"><small>二次申请 2026-11-27</small><button class="c">申请三次保护</button></div></article></section></main></html>
