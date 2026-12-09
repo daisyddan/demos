@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>招观工作台方案</title>
+<link rel="stylesheet" href="fonts/inter/opsz.css">
+<link rel="stylesheet" href="fonts/noto/wght.css">
+<style>
+:root{
+  --font:"Inter Variable","Noto Sans SC Variable","PingFang SC","Microsoft YaHei",sans-serif;
+  --accent:#2383E2;--bg:#FAFAFA;--card:#FFFFFF;--fg:#171717;--muted:#6B6B6B;--border:rgba(0,0,0,.08);
+  --sh:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.03);
+  --soft2:color-mix(in srgb,var(--accent) 7%,var(--card));
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#171717;--card:#222222;--fg:#EDEDED;--muted:#A3A3A3;--border:rgba(255,255,255,.1);--sh:0 0 0 1px rgba(255,255,255,.08);--soft2:color-mix(in srgb,var(--accent) 14%,var(--card))}}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;background:var(--bg)}
+body{margin:0;color:var(--fg);font:400 13px/20px var(--font);font-variation-settings:"opsz" 14;font-synthesis:none;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 32px 64px}
+h1{font-size:28px;line-height:34px;font-weight:700;font-variation-settings:"opsz" 25;text-wrap:balance}
+.cap{font-size:12px;line-height:16px;color:var(--muted)}
+h1+.cap{margin-top:6px}
+.lead{margin-top:20px;background:var(--soft2);border-radius:12px;padding:14px 16px;font-size:14px;line-height:22px}
+.lead b{font-weight:550;font-variation-settings:"opsz" 18}
+.block{margin-top:32px}
+h2{font-size:16px;line-height:22px;font-weight:550;font-variation-settings:"opsz" 18;color:var(--accent);text-wrap:balance}
+h2+.cap{margin-top:4px}
+.body{margin-top:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:16px}
+.card-title{font-weight:550;font-variation-settings:"opsz" 18}
+.card-title+.cap{margin-top:4px}
+.dot-list li{position:relative;padding-left:12px;text-wrap:pretty}
+.dot-list li+li{margin-top:6px}
+.dot-list li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.card .dot-list{margin-top:10px}
+.mod{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:20px;padding:16px}
+.mod+.mod{border-top:1px solid var(--border)}
+.mods{padding:0}
+.mod .sec .cap{margin-bottom:6px}
+.mod .num{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:550}
+.mod .who{margin-top:6px}
+.head{padding:10px 16px;background:var(--soft2);border-radius:12px 12px 0 0}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--border);text-wrap:pretty}
+.tbl th{font-size:12px;line-height:16px;font-weight:400;color:var(--muted);border-top:0}
+.tbl td:first-child{font-weight:550;font-variation-settings:"opsz" 18;white-space:nowrap}
+.step .when{font-variant-numeric:tabular-nums}
+.foot{margin-top:40px}
+@media (max-width:900px){.mod{grid-template-columns:1fr;gap:12px}.head{display:none}.mod .sec::before{display:block;font-size:12px;line-height:16px;color:var(--muted);margin-bottom:6px}.mod .sec:nth-child(2)::before{content:"要能做什么"}.mod .sec:nth-child(3)::before{content:"数据从哪来"}.mod .sec:nth-child(4)::before{content:"还缺什么"}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.wrap{padding:24px 16px 48px}.grid2,.grid4{grid-template-columns:1fr}.tbl{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>招观工作台方案</h1>
+  <p class="cap">统筹自用工具　草案 v1　2026-12-09　只定功能和数据，前端设计由 Gemini 按 design.md 做</p>
+
+  <p class="lead"><b>一句话：</b>自建一个网页工具，用飞书账号登录，把素材、素材效果、高价值客户来源、排期提醒和话术生成放在一处。所有东西用同一个「内容组编号」串起来：素材有编号，投放和来源链接带着编号回来，数据就能对回到每一套素材。</p>
+
+  <div class="block">
+    <h2>谁用、能看什么</h2>
+    <div class="body grid4">
+      <div class="card"><div class="card-title">你（统筹）</div><ul class="dot-list"><li>全部模块</li><li>管理标签、角色、提醒规则</li></ul></div>
+      <div class="card"><div class="card-title">老板</div><ul class="dot-list"><li>素材库：挑喜欢的、批注</li><li>素材效果：只看</li></ul></div>
+      <div class="card"><div class="card-title">同事</div><ul class="dot-list"><li>素材库：上传、组合</li><li>排期：看自己的事、收提醒</li></ul></div>
+      <div class="card"><div class="card-title">供应商</div><ul class="dot-list"><li>只看已批准的素材，批量下载</li><li>只看自己的效果汇总，看不到观众明细</li></ul></div>
+    </div>
+    <p class="cap" style="margin-top:12px">内部同事用飞书登录；供应商用登录中心开的账号密码，由管理员在账号表里勾上这个系统。权限在后端校验，前端隐藏不算。</p>
+  </div>
+
+  <div class="block">
+    <h2>5 个模块</h2>
+    <p class="cap">每块写清：页面上要能做什么、数据从哪来、还缺什么</p>
+    <div class="body card mods">
+      <div class="mod head cap"><div>模块</div><div>要能做什么</div><div>数据从哪来</div><div>还缺什么</div></div>
+
+      <div class="mod">
+        <div><p class="num">1</p><p class="card-title">素材库</p><p class="cap who">替代公盘和云盘</p></div>
+        <div class="sec"><ul class="dot-list"><li>批量上传图片和文案；往年素材一次性搬进来</li><li>打标签：渠道、人群、钩子、调性、年份</li><li>组合成内容组：1 张图 + 1 套文案，同一张图能配多套文案，自动生成编号</li><li>老板视图：只列待挑选的，点喜欢、不要或写批注，手机上也能用</li><li>供应商视图：只列已批准的，按渠道和钩子筛选，批量下载原图、文案和编号</li><li>按关键词、标签、编号搜索</li></ul></div>
+        <div class="sec"><ul class="dot-list"><li>设计和你上传</li><li>话术生成存进来的草稿</li></ul></div>
+        <div class="sec"><ul class="dot-list"><li>图片存在哪里、要多大空间（往年素材量待盘）</li></ul></div>
+      </div>
+
+      <div class="mod">
+        <div><p class="num">2</p><p class="card-title">素材效果</p><p class="cap who">热度图，挑数据好的</p></div>
+        <div class="sec"><ul class="dot-list"><li>热度图：每行一个内容组，每列一个渠道或供应商，颜色越深效果越好</li><li>可切换指标：点击率、注册数、注册成本、高价值注册数，会后加到场数</li><li>可切换时间：本周、累计</li><li>点一格看明细：哪天、哪个广告组</li><li>自动标出在衰减的素材，提前换</li><li>朋友圈的文案排名也在这里看</li></ul></div>
+        <div class="sec"><ul class="dot-list"><li>投放：供应商回传，按广告组和内容组编号给曝光、点击、注册、花费</li><li>点对点、朋友圈、短信：来源链接带编号，注册后回到总表</li></ul></div>
+        <div class="sec"><ul class="dot-list"><li>三家供应商能不能按编号回传、多久一次、什么格式（写进合同）</li><li>「衰减」怎么算，跑起来后定</li></ul></div>
+      </div>
+
+      <div class="mod">
+        <div><p class="num">3</p><p class="card-title">高价值客户来源</p><p class="cap who">抓到一个，再找更多</p></div>
+        <div class="sec"><ul class="dot-list"><li>高价值 = 公司是品牌或渠道，且职位是高层；规则你可以调</li><li>列表：每个高价值注册来自哪个平台、供应商、广告组、内容组</li><li>排行：哪个内容组、哪个广告组带来的高价值最多</li><li>「用这套扩量」：生成一条给供应商的扩量需求（内容组编号 + 人群描述）</li></ul></div>
+        <div class="sec"><ul class="dot-list"><li>注册总表：公司法定名称、职位分级、来源编号、是否到场</li><li>模块 2 的回传数据</li></ul></div>
+        <div class="sec"><ul class="dot-list"><li>注册系统由谁做、能不能给接口</li><li>公司是品牌还是渠道，怎么判（工商接口加人工标）</li></ul></div>
+      </div>
+
+      <div class="mod">
+        <div><p class="num">4</p><p class="card-title">排期和提醒</p><p class="cap who">到点自动提醒</p></div>
+        <div class="sec"><ul class="dot-list"><li>时间轴按任务线、按月看；也能切成列表</li><li>直接改日期和负责人</li><li>飞书机器人提醒负责人：提前 3 天、当天、过期没完成</li><li>每周一早上给你推「本周要做」</li></ul></div>
+        <div class="sec"><ul class="dot-list"><li>先导入全景图里的排期</li><li>之后在工具里改</li></ul></div>
+        <div class="sec"><ul class="dot-list"><li>用哪个飞书机器人发提醒</li></ul></div>
+      </div>
+
+      <div class="mod">
+        <div><p class="num">5</p><p class="card-title">话术生成</p><p class="cap who">按你的逻辑出内容组</p></div>
+        <div class="sec"><ul class="dot-list"><li>选人群、渠道、钩子，可加关键词</li><li>按你的规则写：先邀观再催到场；爆款 = 抓手 + 利他 + 一眼看懂；1 秒做决定；抓焦虑、讲成功案例</li><li>参考往年效果最好的内容组（从模块 2 取）</li><li>一次出 3–5 个内容组：标题、正文、配图（从素材库挑现有图，或给设计一段配图说明）</li><li>一键存进素材库，等老板挑</li><li>记下哪些被采用，用来改进规则</li></ul></div>
+        <div class="sec"><ul class="dot-list"><li>你的招观逻辑（全景图里已写）</li><li>焦虑营销和成功案例的写法要点：整理成规则，不搬书原文</li><li>模块 1、2 的往年好案例</li></ul></div>
+        <div class="sec"><ul class="dot-list"><li>用哪家 AI、谁出额度</li><li>你手上的好案例和参考书单</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>一条线串起来：内容组编号</h2>
+    <div class="body card">
+      <table class="tbl">
+        <thead><tr><th>环节</th><th>编号怎么走</th><th>虚构例子</th></tr></thead>
+        <tbody>
+          <tr><td>素材库</td><td>组合内容组时自动生成</td><td>C-0123「研发趋势 · 横图 3 号 + 文案 A」</td></tr>
+          <tr><td>投放</td><td>供应商下载素材时带走编号，建广告时填进去，回传时带回来</td><td>B 家广告组 12 用了 C-0123</td></tr>
+          <tr><td>点对点、朋友圈、短信</td><td>来源链接里带渠道、账号或批次，再加内容组编号</td><td>朋友圈 · 账号 07 · C-0123</td></tr>
+          <tr><td>注册</td><td>注册时把来源编号记进总表</td><td>某品牌市场总监，来自 C-0123</td></tr>
+          <tr><td>效果和来源</td><td>按编号汇总，算出每套素材的注册、高价值注册和到场</td><td>C-0123 本周带来 12 位品牌总监</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>先后顺序</h2>
+    <p class="cap">按全景图的节点倒排：1 月要给老板过素材，2 月中开投</p>
+    <div class="body grid4">
+      <div class="card step"><p class="cap when">12 月底前</p><p class="card-title">素材库 + 登录</p><ul class="dot-list"><li>上传、标签、组合、编号</li><li>老板挑选、供应商下载</li></ul></div>
+      <div class="card step"><p class="cap when">1 月</p><p class="card-title">话术生成 + 排期提醒</p><ul class="dot-list"><li>配合 1 月出首批素材</li></ul></div>
+      <div class="card step"><p class="cap when">2 月中投放前</p><p class="card-title">素材效果</p><ul class="dot-list"><li>接供应商回传和来源链接</li></ul></div>
+      <div class="card step"><p class="cap when">3 月</p><p class="card-title">高价值客户来源</p><ul class="dot-list"><li>要等注册系统能给公司和职位</li></ul></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>要先定的事</h2>
+    <div class="body grid2">
+      <div class="card"><div class="card-title">技术</div><ul class="dot-list"><li>谁来开发后端、部署到哪里，接入登录中心</li><li>图片存在哪里</li><li>注册系统由谁做，能不能给工具开接口</li></ul></div>
+      <div class="card"><div class="card-title">你和供应商</div><ul class="dot-list"><li>三家能不能按内容组编号回传，多久一次</li><li>提醒用哪个飞书机器人</li><li>话术生成用哪家 AI、谁出额度</li><li>好案例和参考书单</li></ul></div>
+    </div>
+  </div>
+
+  <p class="cap foot">例子里的编号、账号和数字都是虚构的。</p>
+</div>
+</body>
+</html>
