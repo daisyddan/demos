@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>报馆系统未开启提醒动效 · 4 个交互样例</title>
+    <style>
+      :root {
+        --fluid-accent: #2383e2;
+        --bg: #ffffff;
+        --surface-1: #fafafa;
+        --surface-3: #ffffff;
+        --sidebar-bg: color-mix(in srgb, var(--fluid-accent) 6%, #ffffff);
+        --sidebar-active-bg: color-mix(in srgb, var(--fluid-accent) 16%, #ffffff);
+        --accent-soft-8: color-mix(in srgb, var(--fluid-accent) 8%, #ffffff);
+        --accent-soft-12: color-mix(in srgb, var(--fluid-accent) 12%, #ffffff);
+        --accent-soft-18: color-mix(in srgb, var(--fluid-accent) 18%, #ffffff);
+        --accent-ring: color-mix(in srgb, var(--fluid-accent) 34%, transparent);
+        --accent-ring-soft: color-mix(in srgb, var(--fluid-accent) 14%, transparent);
+        --fg: #141414;
+        --muted: #6b7280;
+        --muted-soft: #9ca3af;
+        --border: rgba(0, 0, 0, 0.08);
+        --border-strong: rgba(0, 0, 0, 0.12);
+        --hover-bg: rgba(0, 0, 0, 0.055);
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+        --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: var(--font-sans);
+        color: var(--fg);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      button {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      /* 顶部方案切换条（仅作样例演示器） */
+      .demo-bar {
+        flex-shrink: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 20px;
+        background: #f6f8fb;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .demo-bar-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .demo-bar-left {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .demo-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      .scheme-tabs {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px;
+        background: rgba(0, 0, 0, 0.045);
+        border-radius: 10px;
+      }
+
+      .scheme-tab {
+        border: 0;
+        background: transparent;
+        padding: 5px 12px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        cursor: pointer;
+        transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+      }
+
+      .scheme-tab:hover {
+        color: var(--fg);
+      }
+
+      .scheme-tab[aria-pressed="true"] {
+        background: #ffffff;
+        color: var(--fluid-accent);
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      }
+
+      .demo-desc {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .demo-bar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .reduce-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        color: var(--muted);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .reduce-toggle input {
+        accent-color: var(--fluid-accent);
+        cursor: pointer;
+      }
+
+      .demo-hint-pill {
+        font-size: 12px;
+        color: var(--fluid-accent);
+        background: var(--accent-soft-12);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-weight: 500;
+      }
+
+      /* 主工作台外壳：复刻展商中心当前布局 */
+      .workspace {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      .sidebar {
+        width: 256px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--sidebar-bg);
+        border-right: 1px solid var(--border);
+      }
+
+      .brand {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 16px;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--fluid-accent);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      .progress-wrap {
+        padding: 0 12px 12px;
+        flex-shrink: 0;
+      }
+
+      .progress-card {
+        background: var(--surface-3);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .progress-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+      }
+
+      .progress-title {
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      .progress-ratio {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--fluid-accent);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .progress-track {
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: var(--fluid-accent);
+      }
+
+      .nav-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 4px 12px;
+      }
+
+      .nav-list {
+        position: relative;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .nav-hover-bg {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--hover-bg);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 0;
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+          height 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+      }
+
+      .nav-group-label {
+        padding: 16px 8px 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(107, 114, 128, 0.85);
+      }
+
+      .nav-item {
+        position: relative;
+        z-index: 1;
+      }
+
+      .nav-btn {
+        position: relative;
+        width: 100%;
+        height: 36px;
+        padding: 0 10px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        cursor: pointer;
+        text-align: left;
+        transition: color 120ms ease, background-color 180ms ease;
+      }
+
+      .nav-btn:hover {
+        color: var(--fg);
+      }
+
+      .nav-btn[data-active="true"] {
+        background: var(--sidebar-active-bg);
+        color: var(--fluid-accent);
+        font-weight: 600;
+      }
+
+      .nav-btn[data-active="true"] .nav-icon {
+        color: var(--fluid-accent);
+      }
+
+      .nav-icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--muted);
+      }
+
+      .nav-lock {
+        margin-left: auto;
+        width: 13px;
+        height: 13px;
+        color: rgba(107, 114, 128, 0.7);
+        flex-shrink: 0;
+      }
+
+      .sidebar-footer {
+        padding: 12px;
+        border-top: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .logout-btn {
+        width: 100%;
+        height: 34px;
+        border-radius: 8px;
+        border: 0;
+        background: rgba(0, 0, 0, 0.07);
+        color: var(--fg);
+        font-size: 13px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: default;
+      }
+
+      /* 侧栏气泡提示（固定定位浮层，不改布局） */
+      .side-popover {
+        position: fixed;
+        z-index: 60;
+        max-width: 260px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: #1c1d20;
+        color: #ffffff;
+        font-size: 12.5px;
+        line-height: 1.45;
+        box-shadow: var(--shadow-pop);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-4px);
+        transition: opacity 150ms ease, transform 150ms ease;
+      }
+
+      .side-popover.is-open {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* 底部浮层提醒条（不占布局空间） */
+      .toast-wrap {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 70;
+        pointer-events: none;
+      }
+
+      .toast {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 400px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-pop);
+        font-size: 13.5px;
+        color: var(--fg);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .toast.is-open {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .toast-icon {
+        width: 18px;
+        height: 18px;
+        color: var(--fluid-accent);
+        flex-shrink: 0;
+      }
+
+      .toast-close {
+        margin-left: auto;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        padding: 2px 4px;
+        border-radius: 6px;
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      .toast-close:hover {
+        background: var(--hover-bg);
+        color: var(--fg);
+      }
+
+      /* 主内容区 */
+      .main {
+        flex: 1;
+        min-width: 0;
+        overflow-y: auto;
+        padding: 32px 32px 48px;
+        background: var(--bg);
+      }
+
+      .main-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      .page-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .page-title {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .booth-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+        background: var(--accent-soft-12);
+        color: var(--fg);
+      }
+
+      .home-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 296px;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .card {
+        background: var(--surface-3);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .card-sm {
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      .section-title {
+        margin: 0 0 16px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .checklist-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      /* 展商信息填报卡 */
+      .profile-card {
+        position: relative;
+        border: 1px solid color-mix(in srgb, var(--fluid-accent) 42%, transparent);
+        border-radius: 14px;
+        background: #ffffff;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        transition: background-color 220ms ease, box-shadow 220ms ease;
+      }
+
+      .profile-main {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .status-ring {
+        margin-top: 2px;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        border: 1.8px solid var(--fluid-accent);
+        flex-shrink: 0;
+      }
+
+      .profile-body {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .profile-title-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .profile-title {
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .ratio-pill {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--accent-soft-12);
+        color: var(--fg);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .deadline-row {
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .substep-row {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .substep-chip {
+        padding: 6px 12px;
+        border-radius: 8px;
+        background: var(--surface-1);
+        border: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--fg);
+        font-weight: 500;
+      }
+
+      .primary-btn {
+        flex-shrink: 0;
+        border: 0;
+        border-radius: 10px;
+        background: var(--fluid-accent);
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 500;
+        padding: 9px 18px;
+        cursor: pointer;
+        transition: filter 120ms ease, transform 140ms ease, box-shadow 180ms ease;
+      }
+
+      .primary-btn:hover {
+        filter: brightness(0.95);
+      }
+
+      /* 锁定板块行 */
+      .locked-row {
+        position: relative;
+        width: 100%;
+        border: 1px dashed var(--border-strong);
+        border-radius: 12px;
+        background: #ffffff;
+        padding: 15px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 140ms ease, background-color 140ms ease;
+      }
+
+      .locked-row:hover {
+        border-color: rgba(0, 0, 0, 0.22);
+        background: var(--surface-1);
+      }
+
+      .locked-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .locked-right {
+        font-size: 12.5px;
+        color: var(--muted-soft);
+      }
+
+      .locked-hint-tag {
+        font-size: 12px;
+        color: var(--fluid-accent);
+        background: var(--accent-soft-12);
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-weight: 500;
+      }
+
+      /* 右栏卡片 */
+      .rail {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .rail-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .rail-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .rail-sub {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .info-list {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--fg);
+      }
+
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        line-height: 1.45;
+      }
+
+      .info-item svg {
+        margin-top: 2px;
+        width: 14px;
+        height: 14px;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      .guide-entry {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 20px;
+        box-shadow: var(--shadow-card);
+        cursor: default;
+      }
+
+      .guide-entry-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .guide-entry-title {
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .guide-entry-sub {
+        margin-top: 2px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      /* -------------------------------------------------------- */
+      /* 4 套克制动效（全程仅用 transform / box-shadow / bg，零位移抖动） */
+      /* -------------------------------------------------------- */
+
+      /* 方案 A：品牌蓝光圈脉冲（焦点呼吸） */
+      @keyframes attn-ring-card {
+        0% {
+          box-shadow: 0 0 0 0 var(--accent-ring);
+        }
+        28% {
+          box-shadow: 0 0 0 6px var(--accent-ring-soft), 0 0 0 2px var(--accent-ring);
+        }
+        52% {
+          box-shadow: 0 0 0 0 transparent;
+        }
+        78% {
+          box-shadow: 0 0 0 6px var(--accent-ring-soft), 0 0 0 2px var(--accent-ring);
+        }
+        100% {
+          box-shadow: 0 0 0 0 transparent;
+        }
+      }
+
+      @keyframes attn-ring-nav {
+        0% {
+          box-shadow: 0 0 0 0 var(--accent-ring);
+          color: var(--fluid-accent);
+        }
+        30% {
+          box-shadow: 0 0 0 3px var(--accent-ring-soft), inset 0 0 0 1.5px var(--accent-ring);
+          color: var(--fluid-accent);
+        }
+        55% {
+          box-shadow: 0 0 0 0 transparent;
+          color: var(--fluid-accent);
+        }
+        80% {
+          box-shadow: 0 0 0 3px var(--accent-ring-soft), inset 0 0 0 1.5px var(--accent-ring);
+          color: var(--fluid-accent);
+        }
+        100% {
+          box-shadow: 0 0 0 0 transparent;
+        }
+      }
+
+      .anim-a-card {
+        animation: attn-ring-card 920ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+      }
+
+      .anim-a-nav {
+        animation: attn-ring-nav 920ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+      }
+
+      /* 方案 B：纯平浅蓝底色轻闪（最克制稳重） */
+      @keyframes attn-flash-card {
+        0% {
+          background-color: #ffffff;
+        }
+        25% {
+          background-color: var(--accent-soft-12);
+        }
+        50% {
+          background-color: #ffffff;
+        }
+        75% {
+          background-color: var(--accent-soft-12);
+        }
+        100% {
+          background-color: #ffffff;
+        }
+      }
+
+      @keyframes attn-flash-nav {
+        0% {
+          background-color: transparent;
+          color: var(--muted);
+        }
+        25% {
+          background-color: var(--accent-soft-18);
+          color: var(--fluid-accent);
+        }
+        50% {
+          background-color: transparent;
+          color: var(--fluid-accent);
+        }
+        75% {
+          background-color: var(--accent-soft-18);
+          color: var(--fluid-accent);
+        }
+        100% {
+          background-color: transparent;
+        }
+      }
+
+      .anim-b-card {
+        animation: attn-flash-card 960ms ease-in-out 1;
+      }
+
+      .anim-b-nav {
+        animation: attn-flash-nav 960ms ease-in-out 1;
+      }
+
+      /* 方案 C：报馆锁定项轻微左右晃 + 目标卡微亮并弹一下「去填写」按钮 */
+      @keyframes attn-shake-locked {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-3px);
+        }
+        45% {
+          transform: translateX(3px);
+        }
+        70% {
+          transform: translateX(-2px);
+        }
+        88% {
+          transform: translateX(1.5px);
+        }
+      }
+
+      @keyframes attn-btn-pop {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 transparent;
+        }
+        35% {
+          transform: scale(1.06);
+          box-shadow: 0 0 0 5px var(--accent-ring-soft);
+        }
+        65% {
+          transform: scale(0.98);
+          box-shadow: 0 0 0 2px var(--accent-ring-soft);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 transparent;
+        }
+      }
+
+      @keyframes attn-soft-card {
+        0%,
+        100% {
+          background-color: #ffffff;
+        }
+        40% {
+          background-color: var(--accent-soft-8);
+        }
+      }
+
+      @keyframes attn-soft-nav {
+        0%,
+        100% {
+          background-color: transparent;
+        }
+        35% {
+          background-color: var(--accent-soft-18);
+          color: var(--fluid-accent);
+        }
+      }
+
+      .anim-c-locked {
+        animation: attn-shake-locked 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 1;
+      }
+
+      .anim-c-card {
+        animation: attn-soft-card 760ms ease-out 120ms 1 both;
+      }
+
+      .anim-c-btn {
+        animation: attn-btn-pop 560ms cubic-bezier(0.22, 1, 0.36, 1) 180ms 1 both;
+      }
+
+      .anim-c-nav {
+        animation: attn-soft-nav 760ms ease-out 120ms 1 both;
+      }
+
+      /* 方案 D：轻微向上提拉微弹 + 浅蓝底色聚焦 */
+      @keyframes attn-nudge-card {
+        0% {
+          transform: translateY(0);
+          background-color: #ffffff;
+          box-shadow: 0 0 0 0 transparent;
+        }
+        28% {
+          transform: translateY(-2.5px);
+          background-color: var(--accent-soft-8);
+          box-shadow: 0 6px 18px -6px var(--accent-ring);
+        }
+        62% {
+          transform: translateY(0);
+          background-color: var(--accent-soft-8);
+          box-shadow: 0 0 0 0 transparent;
+        }
+        100% {
+          transform: translateY(0);
+          background-color: #ffffff;
+        }
+      }
+
+      @keyframes attn-nudge-nav {
+        0% {
+          transform: translateX(0);
+          background-color: transparent;
+        }
+        28% {
+          transform: translateX(3px);
+          background-color: var(--accent-soft-18);
+          color: var(--fluid-accent);
+        }
+        68% {
+          transform: translateX(0);
+          background-color: var(--accent-soft-12);
+          color: var(--fluid-accent);
+        }
+        100% {
+          transform: translateX(0);
+          background-color: transparent;
+        }
+      }
+
+      .anim-d-card {
+        animation: attn-nudge-card 780ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+      }
+
+      .anim-d-nav {
+        animation: attn-nudge-nav 780ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+      }
+
+      /* 减少动态效果降级：无晃动/无位移/无缩放，仅保留 1.1 秒静态浅蓝聚焦 */
+      .reduced-focus-card {
+        background-color: var(--accent-soft-12) !important;
+        transition: background-color 220ms ease;
+      }
+
+      .reduced-focus-nav {
+        background-color: var(--accent-soft-18) !important;
+        color: var(--fluid-accent) !important;
+        transition: background-color 220ms ease, color 220ms ease;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .anim-a-card,
+        .anim-a-nav,
+        .anim-b-card,
+        .anim-b-nav,
+        .anim-c-locked,
+        .anim-c-card,
+        .anim-c-btn,
+        .anim-c-nav,
+        .anim-d-card,
+        .anim-d-nav {
+          animation: none !important;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .home-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="demo-bar" aria-label="动效方案切换">
+      <div class="demo-bar-top">
+        <div class="demo-bar-left">
+          <span class="demo-label">报馆提醒动效样例</span>
+          <div class="scheme-tabs" role="group" aria-label="选择动效方案">
+            <button type="button" class="scheme-tab" data-scheme="A" aria-pressed="true">
+              方案 A · 蓝光脉冲
+            </button>
+            <button type="button" class="scheme-tab" data-scheme="B" aria-pressed="false">
+              方案 B · 浅蓝轻闪
+            </button>
+            <button type="button" class="scheme-tab" data-scheme="C" aria-pressed="false">
+              方案 C · 轻晃+按钮微弹
+            </button>
+            <button type="button" class="scheme-tab" data-scheme="D" aria-pressed="false">
+              方案 D · 轻提聚焦
+            </button>
+          </div>
+        </div>
+        <div class="demo-bar-right">
+          <label class="reduce-toggle">
+            <input id="reduce-motion-toggle" type="checkbox" />
+            模拟减少动态效果
+          </label>
+          <span class="demo-hint-pill">点击首页或侧栏的「报馆系统」试看</span>
+        </div>
+      </div>
+      <div id="scheme-desc" class="demo-desc"></div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="侧边导航">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">f</span>
+          <span class="brand-title">FBIF 展商中心</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-card">
+            <div class="progress-top">
+              <span class="progress-title">参展准备进度</span>
+              <span class="progress-ratio">0 / 4</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="nav-scroll" aria-label="参展导航">
+          <ul id="sidebar-nav-list" class="nav-list">
+            <div id="nav-hover-bg" class="nav-hover-bg" aria-hidden="true"></div>
+
+            <li class="nav-item">
+              <button type="button" class="nav-btn" data-active="true">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                  <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+                <span>首页</span>
+              </button>
+            </li>
+
+            <li class="nav-group-label" role="presentation">参展板块</li>
+
+            <li class="nav-item">
+              <button id="side-profile-btn" type="button" class="nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  <path d="M10 9H8" />
+                  <path d="M16 13H8" />
+                  <path d="M16 17H8" />
+                </svg>
+                <span>展商信息填报</span>
+              </button>
+            </li>
+
+            <li class="nav-item">
+              <button id="side-tickets-btn" type="button" class="nav-btn" data-locked="tickets">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                  <path d="M13 5v2" />
+                  <path d="M13 17v2" />
+                  <path d="M13 11v2" />
+                </svg>
+                <span>票务注册</span>
+                <svg class="nav-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </button>
+            </li>
+
+            <li class="nav-item">
+              <button id="side-booth-btn" type="button" class="nav-btn" data-locked="booth-services">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                  <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                  <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                  <path d="M10 6h4" />
+                  <path d="M10 10h4" />
+                  <path d="M10 14h4" />
+                  <path d="M10 18h4" />
+                </svg>
+                <span>报馆系统</span>
+                <svg class="nav-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </button>
+            </li>
+
+            <li class="nav-group-label" role="presentation">参展资料</li>
+
+            <li class="nav-item">
+              <button type="button" class="nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 7v14" />
+                  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+                </svg>
+                <span>展商指南</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button type="button" class="logout-btn">退出登录</button>
+        </div>
+      </aside>
+
+      <main id="main-scroll" class="main">
+        <div class="main-inner">
+          <div class="page-head">
+            <h1 class="page-title">虚构一号</h1>
+            <span class="booth-badge">展位 1A-01</span>
+          </div>
+
+          <div class="home-grid">
+            <section class="card" aria-label="参展准备清单">
+              <h2 class="section-title">参展准备清单</h2>
+              <div class="checklist-stack">
+                <div id="home-profile-card" class="profile-card">
+                  <div class="profile-main">
+                    <span class="status-ring" aria-hidden="true"></span>
+                    <div class="profile-body">
+                      <div class="profile-title-row">
+                        <span class="profile-title">展商信息填报</span>
+                        <span class="ratio-pill">0 / 4</span>
+                      </div>
+                      <div class="deadline-row">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M8 2v4" />
+                          <path d="M16 2v4" />
+                          <rect width="18" height="18" x="3" y="4" rx="2" />
+                          <path d="M3 10h18" />
+                        </svg>
+                        <span>截止 2027-04-16 24:00</span>
+                      </div>
+                      <div class="substep-row">
+                        <span class="substep-chip">票务联系人</span>
+                        <span class="substep-chip">贵司信息</span>
+                        <span class="substep-chip">现场活动</span>
+                        <span class="substep-chip">已入驻渠道</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button id="home-profile-cta" type="button" class="primary-btn">去填写</button>
+                </div>
+
+                <button id="home-tickets-row" type="button" class="locked-row" data-locked="tickets">
+                  <span class="locked-left">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    <span>票务注册</span>
+                  </span>
+                  <span class="locked-right">未开启</span>
+                </button>
+
+                <button id="home-booth-row" type="button" class="locked-row" data-locked="booth-services">
+                  <span class="locked-left">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    <span>报馆系统</span>
+                    <span class="locked-hint-tag">点我试看动效</span>
+                  </span>
+                  <span class="locked-right">未开启</span>
+                </button>
+              </div>
+            </section>
+
+            <aside class="rail">
+              <section class="card card-sm">
+                <h3 class="rail-title">展会与档期</h3>
+                <ul class="info-list">
+                  <li class="info-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M8 2v4" />
+                      <path d="M16 2v4" />
+                      <rect width="18" height="18" x="3" y="4" rx="2" />
+                      <path d="M3 10h18" />
+                    </svg>
+                    <span>2027-04-21 至 04-23</span>
+                  </li>
+                  <li class="info-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>杭州国际博览中心一期（萧山区奔竞大道353号）</span>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="card card-sm" aria-label="主场服务支持">
+                <div class="rail-title-row">
+                  <h3 class="rail-title">主场服务支持</h3>
+                  <span class="rail-sub">虚构主场联系人甲</span>
+                </div>
+                <ul class="info-list">
+                  <li class="info-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>【主场电话甲】</span>
+                  </li>
+                  <li class="info-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="16" x="2" y="4" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                    <span>host-a@example.com</span>
+                  </li>
+                </ul>
+              </section>
+
+              <div class="guide-entry">
+                <div class="guide-entry-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color: var(--muted); flex-shrink: 0" aria-hidden="true">
+                    <path d="M12 7v14" />
+                    <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+                  </svg>
+                  <div>
+                    <div class="guide-entry-title">展商指南</div>
+                    <div class="guide-entry-sub">时间安排、标展手册、展品运输</div>
+                  </div>
+                </div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color: var(--muted); flex-shrink: 0" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="side-popover" class="side-popover" role="tooltip" aria-hidden="true"></div>
+
+    <div class="toast-wrap" aria-live="polite">
+      <div id="toast" class="toast" role="status">
+        <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4" />
+          <path d="M12 8h.01" />
+        </svg>
+        <span id="toast-msg">请先填报展商信息，提交后自动开启</span>
+        <button id="toast-close" type="button" class="toast-close" aria-label="关闭">×</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const BOOTH_TIP = "请先填报展商信息，提交后自动开启";
+        const TICKET_TIP = "暂未开放";
+
+        const SCHEME_META = {
+          A: "品牌蓝光圈柔和脉冲 2 次，零位移，温和聚焦到「展商信息填报」",
+          B: "纯平浅蓝底色呼吸轻闪 2 次，无晃动无外扩，最克制稳重",
+          C: "被点的报馆项先轻微左右晃，再滚到可见处并让「去填写」按钮轻弹一下",
+          D: "「展商信息填报」卡轻微上提回落、侧栏行轻推微亮，方向牵引感明确",
+        };
+
+        let currentScheme = "A";
+        let toastTimer = null;
+        let popTimer = null;
+        let animTimer = null;
+
+        const tabs = Array.from(document.querySelectorAll(".scheme-tab"));
+        const descEl = document.getElementById("scheme-desc");
+        const reduceToggle = document.getElementById("reduce-motion-toggle");
+        const navList = document.getElementById("sidebar-nav-list");
+        const navHoverBg = document.getElementById("nav-hover-bg");
+        const sideProfileBtn = document.getElementById("side-profile-btn");
+        const sideBoothBtn = document.getElementById("side-booth-btn");
+        const sideTicketsBtn = document.getElementById("side-tickets-btn");
+        const homeProfileCard = document.getElementById("home-profile-card");
+        const homeProfileCta = document.getElementById("home-profile-cta");
+        const homeBoothRow = document.getElementById("home-booth-row");
+        const homeTicketsRow = document.getElementById("home-tickets-row");
+        const toastEl = document.getElementById("toast");
+        const toastMsgEl = document.getElementById("toast-msg");
+        const toastCloseBtn = document.getElementById("toast-close");
+        const popoverEl = document.getElementById("side-popover");
+
+        function isReducedMotion() {
+          return (
+            reduceToggle.checked ||
+            (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+          );
+        }
+
+        function setScheme(scheme) {
+          currentScheme = scheme;
+          tabs.forEach((btn) => {
+            btn.setAttribute("aria-pressed", btn.dataset.scheme === scheme ? "true" : "false");
+          });
+          descEl.textContent = SCHEME_META[scheme] || "";
+        }
+
+        tabs.forEach((btn) => {
+          btn.addEventListener("click", () => setScheme(btn.dataset.scheme));
+        });
+        setScheme("A");
+
+        // 侧栏滑动灰色悬停（复刻 FluidHoverHighlight）
+        const navButtons = Array.from(navList.querySelectorAll(".nav-btn"));
+        navButtons.forEach((btn) => {
+          btn.addEventListener("pointerenter", () => {
+            if (btn.getAttribute("data-active") === "true") {
+              navHoverBg.style.opacity = "0";
+              return;
+            }
+            const listRect = navList.getBoundingClientRect();
+            const btnRect = btn.getBoundingClientRect();
+            navHoverBg.style.height = btnRect.height + "px";
+            navHoverBg.style.transform = "translateY(" + (btnRect.top - listRect.top) + "px)";
+            navHoverBg.style.opacity = "1";
+          });
+        });
+        navList.addEventListener("pointerleave", () => {
+          navHoverBg.style.opacity = "0";
+        });
+
+        function showToast(message) {
+          toastMsgEl.textContent = message;
+          toastEl.classList.add("is-open");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove("is-open");
+          }, 3200);
+        }
+
+        toastCloseBtn.addEventListener("click", () => {
+          if (toastTimer) clearTimeout(toastTimer);
+          toastEl.classList.remove("is-open");
+        });
+
+        function showPopoverNear(anchor, message) {
+          const r = anchor.getBoundingClientRect();
+          popoverEl.textContent = message;
+          popoverEl.setAttribute("aria-hidden", "false");
+          popoverEl.style.left = Math.min(window.innerWidth - 272, r.right + 10) + "px";
+          popoverEl.style.top = Math.max(60, r.top + r.height / 2 - 18) + "px";
+          popoverEl.classList.add("is-open");
+          if (popTimer) clearTimeout(popTimer);
+          popTimer = setTimeout(() => {
+            popoverEl.classList.remove("is-open");
+            popoverEl.setAttribute("aria-hidden", "true");
+          }, 2600);
+        }
+
+        function clearAnimations() {
+          const cardClasses = [
+            "anim-a-card",
+            "anim-b-card",
+            "anim-c-card",
+            "anim-d-card",
+            "reduced-focus-card",
+          ];
+          const navClasses = [
+            "anim-a-nav",
+            "anim-b-nav",
+            "anim-c-nav",
+            "anim-d-nav",
+            "reduced-focus-nav",
+          ];
+          homeProfileCard.classList.remove(...cardClasses);
+          sideProfileBtn.classList.remove(...navClasses);
+          homeProfileCta.classList.remove("anim-c-btn");
+          homeBoothRow.classList.remove("anim-c-locked");
+          sideBoothBtn.classList.remove("anim-c-locked");
+        }
+
+        function triggerBoothAttention(sourceEl, sourceKind) {
+          if (sourceKind === "sidebar") {
+            toastEl.classList.remove("is-open");
+            showPopoverNear(sourceEl, BOOTH_TIP);
+          } else {
+            popoverEl.classList.remove("is-open");
+            popoverEl.setAttribute("aria-hidden", "true");
+            showToast(BOOTH_TIP);
+          }
+
+          clearAnimations();
+          if (animTimer) clearTimeout(animTimer);
+
+          // 强制重排，确保连续点击可重放动效
+          void homeProfileCard.offsetWidth;
+
+          const reduced = isReducedMotion();
+          if (reduced) {
+            homeProfileCard.scrollIntoView({ behavior: "auto", block: "nearest" });
+            homeProfileCard.classList.add("reduced-focus-card");
+            sideProfileBtn.classList.add("reduced-focus-nav");
+            animTimer = setTimeout(clearAnimations, 1150);
+            return;
+          }
+
+          if (currentScheme === "A") {
+            homeProfileCard.classList.add("anim-a-card");
+            sideProfileBtn.classList.add("anim-a-nav");
+            animTimer = setTimeout(clearAnimations, 1000);
+          } else if (currentScheme === "B") {
+            homeProfileCard.classList.add("anim-b-card");
+            sideProfileBtn.classList.add("anim-b-nav");
+            animTimer = setTimeout(clearAnimations, 1050);
+          } else if (currentScheme === "C") {
+            sourceEl.classList.add("anim-c-locked");
+            homeProfileCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            homeProfileCard.classList.add("anim-c-card");
+            homeProfileCta.classList.add("anim-c-btn");
+            sideProfileBtn.classList.add("anim-c-nav");
+            animTimer = setTimeout(clearAnimations, 1000);
+          } else if (currentScheme === "D") {
+            homeProfileCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            homeProfileCard.classList.add("anim-d-card");
+            sideProfileBtn.classList.add("anim-d-nav");
+            animTimer = setTimeout(clearAnimations, 900);
+          }
+        }
+
+        sideBoothBtn.addEventListener("click", () =>
+          triggerBoothAttention(sideBoothBtn, "sidebar")
+        );
+        homeBoothRow.addEventListener("click", () =>
+          triggerBoothAttention(homeBoothRow, "home")
+        );
+
+        sideTicketsBtn.addEventListener("click", () => showPopoverNear(sideTicketsBtn, TICKET_TIP));
+        homeTicketsRow.addEventListener("click", () => showToast("票务注册暂未开放"));
+      })();
+    </script>
+  </body>
+</html>
