@@ -1,0 +1,1969 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FBIF 2027 招观统筹全景图</title>
+<link rel="stylesheet" href="fonts/inter/opsz.css">
+<link rel="stylesheet" href="fonts/noto/wght.css">
+<style>
+:root{
+  --font:"Inter Variable","Noto Sans SC Variable","PingFang SC","Microsoft YaHei",sans-serif;
+  --accent:#2383E2;
+  --bg:#FAFAFA; --card:#FFFFFF; --fg:#171717; --muted:#6B6B6B;
+  --border:rgba(0,0,0,.08); --hover:rgba(0,0,0,.045); --track:rgba(0,0,0,.05);
+  --line:rgba(0,0,0,.22);
+  --sh:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.03);
+  --sh-pop:0 0 0 1px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.12);
+  --soft:color-mix(in srgb,var(--accent) 13%,var(--card));
+  --soft2:color-mix(in srgb,var(--accent) 7%,var(--card));
+  --danger:#D93025;
+  --danger-bg:color-mix(in srgb,var(--danger) 11%,var(--card));
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#171717;--card:#222222;--fg:#EDEDED;--muted:#A3A3A3;--border:rgba(255,255,255,.1);--hover:rgba(255,255,255,.06);--track:rgba(255,255,255,.06);--line:rgba(255,255,255,.28);--sh:0 0 0 1px rgba(255,255,255,.08);--sh-pop:0 0 0 1px rgba(255,255,255,.12),0 10px 28px rgba(0,0,0,.5);--soft:color-mix(in srgb,var(--accent) 26%,var(--card));--soft2:color-mix(in srgb,var(--accent) 14%,var(--card));--danger:#F28B82;--danger-bg:color-mix(in srgb,var(--danger) 18%,var(--card))}
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;background:var(--bg)}
+body{margin:0;color:var(--fg);font:400 13px/20px var(--font);font-variation-settings:"opsz" 14;font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+.wrap{max-width:1480px;margin:0 auto;padding:0 32px}
+.semi{font-weight:550;font-variation-settings:"opsz" 18}
+.cap{font-size:12px;line-height:16px;color:var(--muted)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* 顶栏：冻结 */
+header.top{position:sticky;top:0;z-index:50;background:var(--bg);transition:box-shadow .2s}
+header.top.scrolled{box-shadow:0 1px 0 var(--border)}
+header.top .wrap{padding-top:24px;padding-bottom:12px}
+.head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;padding-top:2px}
+.btn{appearance:none;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:550;font-variation-settings:"opsz" 18;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-pri{background:var(--accent);color:#fff}
+.btn-pri:hover{background:color-mix(in srgb,var(--accent) 90%,#000)}
+.btn-sec{background:var(--track);color:var(--fg)}
+.btn-sec:hover{background:color-mix(in srgb,var(--fg) 10%,var(--bg))}
+.btn-del{background:var(--danger-bg);color:var(--danger)}
+.btn-del:hover{background:color-mix(in srgb,var(--danger) 18%,var(--card))}
+.btn-sm{padding:5px 10px;font-size:12px;line-height:16px;border-radius:7px}
+.btn svg{width:14px;height:14px;flex:none}
+.cnt{font-variant-numeric:tabular-nums;padding:0 5px;border-radius:5px;background:var(--card);color:var(--fg);font-size:11px;line-height:16px}
+.btn-pri .cnt{background:rgba(255,255,255,.22);color:#fff}
+h1{font-size:28px;line-height:34px;font-weight:700;font-variation-settings:"opsz" 25;text-wrap:balance}
+header .cap{margin-top:6px}
+.tabs{position:relative;display:inline-flex;gap:2px;margin-top:16px;padding:3px;border-radius:12px;background:var(--track);max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;z-index:2;appearance:none;border:0;background:none;color:var(--muted);font:inherit;padding:6px 14px;border-radius:9px;cursor:pointer;white-space:nowrap;display:inline-grid}
+.tabs button>span,.tabs button::after{grid-area:1/1}
+.tabs button::after{content:attr(data-t);font-weight:550;font-variation-settings:"opsz" 18;visibility:hidden;height:0;overflow:hidden}
+.tabs button[aria-selected=true]{color:var(--fg);font-weight:550;font-variation-settings:"opsz" 18}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tabs .hl,.tabs .sel{position:absolute;z-index:1;top:3px;bottom:3px;left:0;border-radius:9px;pointer-events:none;transition:transform .32s cubic-bezier(.2,.9,.25,1),width .32s cubic-bezier(.2,.9,.25,1),opacity .15s}
+.tabs .hl{background:var(--hover);opacity:0}
+.tabs .sel{background:var(--card);box-shadow:var(--sh)}
+
+main{padding-top:24px;padding-bottom:64px}
+.page[hidden]{display:none}
+.block+.block{margin-top:32px}
+h2{font-size:16px;line-height:22px;font-weight:550;font-variation-settings:"opsz" 18;text-wrap:balance}
+.block>.cap{margin-top:4px}
+.block>.body{margin-top:16px}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dot-list li{position:relative;padding-left:12px;text-wrap:pretty}
+.dot-list li+li{margin-top:8px}
+.dot-list li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.segs p+p{margin-top:6px}
+.cell p+p,.aud dd p+p{margin-top:6px}
+.sub-line{display:block;margin-top:2px;font-size:12px;line-height:18px;color:var(--muted)}
+.card-title{font-weight:550;font-variation-settings:"opsz" 18}
+.card-title+.cap{margin-top:4px}
+.card .dot-list{margin-top:12px}
+.t-how .dot-list,.t-out .dot-list,.t-meta .dot-list{margin-top:0}
+.t-how .dot-list li+li,.t-out .dot-list li+li,.t-meta .dot-list li+li{margin-top:6px}
+.t-out .dot-list li::before{background:var(--border)}
+
+/* 思维导图 */
+.mind{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:16px 64px;align-items:center}
+.mind svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mind svg path{fill:none;stroke:var(--line);stroke-width:1.2}
+.mind .col{display:flex;flex-direction:column;gap:16px;position:relative;z-index:1}
+.root{position:relative;z-index:1;background:var(--accent);color:#fff;border-radius:12px;padding:20px 18px}
+.root .t{font-size:16px;line-height:22px;font-weight:550;font-variation-settings:"opsz" 18}
+.root p{margin-top:6px}
+.root ul{margin-top:12px}
+.root li+li{margin-top:4px}
+.week .card-title{margin-bottom:4px}
+
+/* 泳道流程 */
+.scroll-x{overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px}
+.lane-grid{display:grid;grid-template-columns:136px repeat(6,minmax(148px,1fr));gap:8px;min-width:1060px}
+.stage{position:relative;height:40px;display:flex;align-items:center;justify-content:center;font-weight:550;font-variation-settings:"opsz" 18;background:var(--soft);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+.stage.first{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:8px 0 0 8px}
+.lane-label{position:sticky;left:0;z-index:2;background:var(--bg);padding:10px 8px 10px 0}
+.lane-label .cap{margin-top:4px}
+.cell{background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:10px 12px;text-wrap:pretty}
+.cell.empty{background:transparent;box-shadow:none;color:var(--muted)}
+.chain{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap;min-width:980px}
+.chain .node{flex:1 1 0;background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:10px 12px}
+.chain .arrow{flex:0 0 28px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.chain .fork{flex:1.6 1 0;display:flex;flex-direction:column;gap:8px}
+.chain .fork .node{flex:1 1 auto}
+.chain .node .cap{margin-bottom:4px}
+
+.flowmap{display:flex;align-items:center;min-width:1080px}
+.flowmap .node{background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:10px 12px}
+.flowmap .arrow{flex:0 0 28px;text-align:center;color:var(--muted)}
+.fm-col{display:flex;flex-direction:column;gap:8px;flex:1 1 0}
+.fm-h{margin-bottom:-2px}
+.fm-key{flex:1 1 0;background:var(--soft)!important;box-shadow:none!important}
+.fm-split{flex:1.2 1 0}
+.mtx{display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr));gap:8px}
+.mtx4{grid-template-columns:150px repeat(3,minmax(0,1fr))}
+.mtx-h{padding:0 12px}
+.mtx-l{padding:10px 8px 10px 0}
+.mtx-l .cap{margin-top:4px}
+/* 客户与内容 */
+.logic{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.logic .node{background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:10px 14px}
+.logic .arrow{padding:0 10px;color:var(--muted)}
+.aud dl{margin-top:12px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 12px}
+.aud dt{font-size:12px;line-height:20px;color:var(--muted)}
+.aud dd{text-wrap:pretty}
+.formula{display:flex;align-items:stretch;gap:0}
+.formula .node{flex:1 1 0;background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:16px}
+.formula .op{flex:0 0 32px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted)}
+.formula .lead{flex:0 0 auto;background:var(--soft);box-shadow:none;display:flex;align-items:center}
+.formula .node p{margin-top:6px;text-wrap:pretty}
+.phase-strip{display:flex;gap:4px}
+.phase-strip>div{background:var(--card);box-shadow:var(--sh);padding:12px;min-width:0}
+.phase-strip>div:first-child{border-radius:12px 4px 4px 12px}
+.phase-strip>div:last-child{border-radius:4px 12px 12px 4px}
+.phase-strip>div:not(:first-child):not(:last-child){border-radius:4px}
+.phase-strip .bar{height:4px;border-radius:2px;background:var(--accent);margin-bottom:10px}
+.phase-strip p{margin-top:4px;text-wrap:pretty}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
+.steps .card{position:relative}
+.steps .when{font-variant-numeric:tabular-nums}
+.rule{margin-top:16px;background:var(--soft2);border-radius:12px;padding:12px 16px}
+.rule .dot-list{margin-top:8px}
+
+/* 甘特图 */
+.gantt{position:relative;min-width:1080px}
+.g-row{display:grid;grid-template-columns:120px minmax(0,1fr)}
+.g-label{position:sticky;left:0;z-index:3;background:var(--bg);padding:6px 12px 6px 0;display:flex;align-items:flex-start}
+.g-track{position:relative;border-top:1px solid var(--border)}
+.g-head .g-track{border-top:0;height:36px}
+.g-month{position:absolute;top:0;height:36px;padding:8px 0 0 8px;font-weight:550;font-variation-settings:"opsz" 18}
+.g-vline{position:absolute;top:0;bottom:0;width:1px;background:var(--border)}
+.g-band{position:absolute;top:0;bottom:0;background:var(--soft2)}
+.g-key{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--line)}
+.g-bar{position:absolute;height:24px;border-radius:6px;background:var(--soft);white-space:nowrap;padding:2px 8px;font-size:12px;line-height:20px;overflow:visible;cursor:default}
+.g-bar span{position:relative}
+.g-ms{position:absolute;height:24px;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;line-height:16px}
+.g-ms i{display:block;width:9px;height:9px;background:var(--accent);transform:rotate(45deg);border-radius:1px;flex:none}
+.g-ms .d{color:var(--muted);font-variant-numeric:tabular-nums}
+.month-cards .card .theme{margin-top:4px}
+.month-cards .got{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.month-cards .got .cap{margin-bottom:4px}
+
+/* 难点、创新点 */
+.qa .sec{margin-top:12px}
+.qa .sec .cap{margin-bottom:4px}
+.qa .sec .dot-list{margin-top:0}
+.qa p{text-wrap:pretty}
+
+/* 任务拆解 */
+.subtabs{margin-top:16px}
+.t-meta .card-title{margin-bottom:6px}
+.t-meta p{text-wrap:pretty}
+.tlist{padding:0;overflow:hidden}
+.trow{display:grid;grid-template-columns:132px 200px minmax(0,1fr) 224px;gap:12px 20px;padding:14px 16px;align-items:start}
+.trow+.trow{border-top:1px solid var(--border)}
+.trow.thead{padding:10px 16px;background:var(--soft2)}
+.trow .t-time{font-variant-numeric:tabular-nums;color:var(--muted)}
+.trow .t-what{font-weight:550;font-variation-settings:"opsz" 18;text-wrap:pretty}
+.trow .t-how{text-wrap:pretty}
+.trow .t-out{color:var(--muted);text-wrap:pretty}
+
+/* 修订模式（参考飞书文档） */
+body.rev-on [data-rev-el]{cursor:text;border-radius:4px;transition:background .12s}
+body.rev-on [data-rev-el]:hover{background:var(--soft2)}
+.rev-del{background:var(--danger-bg);color:var(--danger);text-decoration:line-through;padding:0 2px;border-radius:3px;cursor:pointer}
+.rev-ins{background:var(--soft);color:var(--accent);text-decoration:none;padding:0 3px;border-radius:3px;margin-left:2px;cursor:pointer;font-weight:550;font-variation-settings:"opsz" 18}
+.rev-note{background:var(--soft2);border-bottom:1.5px solid var(--accent);padding:0 2px;border-radius:2px;cursor:pointer}
+.rev-flash{animation:revFlash 1.4s ease}
+@keyframes revFlash{0%{background:var(--soft)}100%{background:transparent}}
+
+.rev-pop{position:fixed;z-index:90;background:var(--card);border-radius:12px;box-shadow:var(--sh-pop);padding:10px;width:min(360px,calc(100vw - 24px))}
+.rev-pop[hidden]{display:none}
+.rev-pop .pop-bar{display:flex;gap:6px;align-items:center}
+.rev-pop .pop-form{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.rev-pop .pop-quote{font-size:12px;line-height:18px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px;max-height:72px;overflow-y:auto;text-wrap:pretty}
+.rev-pop textarea,.rev-pop input[type=text]{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;resize:vertical;outline:none}
+.rev-pop textarea:focus,.rev-pop input[type=text]:focus{border-color:var(--accent)}
+.rev-pop .pop-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+.rev-mask{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+.rev-mask.open{opacity:1;pointer-events:auto}
+.rev-drawer{position:fixed;top:0;right:0;bottom:0;z-index:85;width:min(440px,100vw);background:var(--card);box-shadow:var(--sh-pop);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.9,.25,1)}
+.rev-drawer.open{transform:translateX(0)}
+.rev-dh{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rev-dh h3{font-size:16px;line-height:22px;font-weight:550;font-variation-settings:"opsz" 18}
+.rev-tools{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.rev-tools .grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rev-list{flex:1;min-height:0;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.rev-item{background:var(--bg);border-radius:10px;padding:12px;border:1px solid var(--border)}
+.rev-item.active{border-color:var(--accent)}
+.rev-item .ri-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rev-item .ri-diff{margin-top:8px;font-size:13px;line-height:20px;text-wrap:pretty}
+.rev-item .ri-memo{margin-top:6px;font-size:12px;line-height:18px;color:var(--muted);text-wrap:pretty}
+.rev-item .ri-acts{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.rev-empty{padding:36px 16px;text-align:center;color:var(--muted)}
+.rev-df{padding:12px 20px;border-top:1px solid var(--border);font-size:12px;line-height:18px;color:var(--muted)}
+
+.toast{position:fixed;left:50%;top:16px;z-index:100;transform:translate(-50%,-16px);opacity:0;pointer-events:none;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:9px;font-size:12px;line-height:18px;box-shadow:var(--sh-pop);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{margin-top:40px}
+
+@media (max-width:1100px){
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .mind{grid-template-columns:1fr;gap:16px}
+  .mind svg{display:none}
+  .mind .root{order:-1}
+  .formula{flex-direction:column}
+  .formula .op{flex-basis:24px}
+  .trow.thead{display:none}
+  .trow{grid-template-columns:1fr;gap:6px}
+  .trow .t-out::before{content:"拿到：";color:var(--muted)}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .grid2,.grid3,.grid4,.steps{grid-template-columns:1fr}
+  .phase-strip{flex-direction:column}
+  .phase-strip>div{border-radius:12px!important;flex:auto!important}
+  h1{font-size:24px;line-height:30px}
+}
+
+/* v11 */
+.tmonth{padding:10px 16px;background:var(--soft2);color:var(--accent);font-weight:550;font-variation-settings:"opsz" 18;border-top:1px solid var(--border)}
+.tmonth+.trow{border-top:0}
+.lane8{grid-template-columns:80px repeat(8,minmax(120px,1fr));min-width:1080px}
+.lane8 .cell p+p{margin-top:4px}
+:root{--ph1:#2383E2;--ph2:#D9822B;--ph3:#2F9E6E}
+@media (prefers-color-scheme:dark){:root{--ph2:#F0A55A;--ph3:#4CC38A}}
+.stage.ph1{background:color-mix(in srgb,var(--ph1) 18%,var(--card))}
+.stage.ph2{background:color-mix(in srgb,var(--ph2) 22%,var(--card))}
+.stage.ph3{background:color-mix(in srgb,var(--ph3) 20%,var(--card))}
+.ph-h{padding:0 12px 6px;font-weight:550;font-variation-settings:"opsz" 18;border-bottom:2px solid currentColor}
+.ph-h.ph1,.fm-arrow.ph1{color:var(--ph1)}
+.ph-h.ph2,.fm-arrow.ph2{color:var(--ph2)}
+.ph-h.ph3,.fm-arrow.ph3{color:var(--ph3)}
+.fm-arrow.ph1 .cap,.fm-arrow.ph2 .cap,.fm-arrow.ph3 .cap{color:inherit}
+.layout{display:grid;grid-template-columns:176px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:calc(var(--top-h,150px) + 16px);max-height:calc(100vh - var(--top-h,150px) - 32px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px;scrollbar-width:none}
+.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none;text-wrap:pretty;transition:background .15s,color .15s}
+.toc a:hover{background:var(--hover);color:var(--fg)}
+.toc a.on{background:var(--soft2);color:var(--accent);font-weight:550;font-variation-settings:"opsz" 18}
+.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+main h2{color:var(--accent);scroll-margin-top:calc(var(--top-h,150px) + 16px)}
+@media (max-width:1100px){.layout{display:block}.toc{display:none}}
+.srcflow{align-items:center;min-width:1100px}
+.srcflow>.fm-col{flex:1.5 1 0}
+.srcflow .node .dot-list{margin-top:8px}
+.srcflow .node .dot-list li+li{margin-top:4px}
+.srcflow .node .card-title+p{margin-top:4px;text-wrap:pretty}
+.fm-mid{flex:0 0 150px}
+.fm-mid p+p{margin-top:2px}
+.fm-arrow{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted)}
+.fm-note{padding:0 4px}
+.lane7{grid-template-columns:88px repeat(7,minmax(132px,1fr));min-width:1100px}
+.lane7 .cell p+p{margin-top:4px}
+.tbl{width:100%;margin-top:12px;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;padding:8px 0;border-top:1px solid var(--border)}
+.tbl th{font-size:12px;line-height:16px;font-weight:400;color:var(--muted);border-top:0}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums}
+#p-duty>.rule{margin-top:32px}
+.steps .card>p:not(.cap){margin-top:6px;text-wrap:pretty}
+@media (max-width:720px){
+  .mtx,.mtx4{grid-template-columns:minmax(0,1fr)}
+  .mtx-h{display:none}
+  .mtx-l{padding:12px 0 0}
+  .mtx:not(.mtx4)>.cell:nth-child(3n+5)::before{content:"邀观：";color:var(--muted)}
+  .mtx:not(.mtx4)>.cell:nth-child(3n+6)::before{content:"催到场：";color:var(--muted)}
+  .mtx4>.cell:nth-child(4n+6)::before{content:"系统或观众：";color:var(--muted)}
+  .mtx4>.cell:nth-child(4n+7)::before{content:"品牌：";color:var(--muted)}
+  .mtx4>.cell:nth-child(4n+8)::before{content:"我们：";color:var(--muted)}
+}
+
+/* v15 */
+:root{--bg:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--bg:#171717}}
+.rev-pop .pop-quote{background:var(--track)}
+.tbl th,.tbl td{padding-right:16px;vertical-align:top;text-wrap:pretty}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl th{white-space:nowrap}
+.tbl td.k{font-weight:550;font-variation-settings:"opsz" 18;white-space:nowrap}
+.tbl td.k .sub-line{font-weight:400;font-variation-settings:"opsz" 14}
+.tbl.wide{min-width:860px}
+.card>.tbl:first-child,.card>.scroll-x:first-child>.tbl{margin-top:0}
+.card>.scroll-x{padding:0}
+.tbl .hot{color:var(--accent);font-weight:550;font-variation-settings:"opsz" 18}
+.tbl.acct td:nth-child(3){white-space:nowrap}
+.tbl.acct td:nth-child(4),.tbl.acct td:nth-child(5){min-width:240px;max-width:440px}
+.rule.lead{padding:16px 20px}
+.lead p{font-size:15px;line-height:24px;text-wrap:pretty;max-width:46em}
+.lead p+p{margin-top:8px}
+.note{margin-top:12px}
+.card>.card-title+p:not(.cap){margin-top:6px;text-wrap:pretty}
+.hlist{display:flex;flex-direction:column;gap:16px}
+.hcard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 32px;align-items:start}
+.hcard .h-l>p{margin-top:6px;text-wrap:pretty}
+.hcard .sec{margin-top:12px}
+.hcard .sec .cap{margin-bottom:4px}
+.hcard .sec p{text-wrap:pretty}
+.hcard .tbl{margin-top:0}
+.hcard .tbl td:first-child{width:62%}
+.pick{display:inline-block;margin-left:8px;padding:0 6px;border-radius:5px;background:var(--soft);color:var(--accent);font-size:12px;line-height:18px;white-space:nowrap}
+.dos{margin:0;padding:0;list-style:none;counter-reset:d}
+.dos li{position:relative;padding-left:30px;counter-increment:d;text-wrap:pretty}
+.dos li+li{margin-top:12px}
+.dos li::before{content:counter(d);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--track);font-size:11px;line-height:18px;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+.goal{margin-top:6px;text-wrap:pretty}
+.goal-why{margin-top:8px;text-wrap:pretty}
+.card.aud>dl:first-child{margin-top:0}
+.line-extra[hidden]{display:none}
+.line-extra,#task-time{margin-top:32px}
+.line-extra .rule{margin-top:16px}
+.month-cards .card .dot-list{margin-top:12px}
+@media (max-width:960px){.hcard{grid-template-columns:1fr}.hcard .tbl td:first-child{width:auto}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <h1>FBIF 2027 招观统筹全景图</h1>
+        <p class="cap">2027-04-21 至 2027-04-23 开展　目标到场 4 万人以上　总预算 200 万　v16</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn btn-sec" id="btn-rev-mode" title="切换为修订模式 (⌘ + ⌥ + X)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span id="rev-mode-label">修订模式</span>
+        </button>
+        <button type="button" class="btn btn-sec" id="btn-rev-list">
+          <span>修订记录</span>
+          <span class="cnt" id="rev-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="tabs" id="main-tabs" role="tablist" aria-label="页面">
+      <span class="hl" aria-hidden="true"></span><span class="sel" aria-hidden="true"></span>
+      <button role="tab" data-p="acct" data-t="先算账"><span>先算账</span></button>
+      <button role="tab" data-p="path" data-t="观众的路"><span>观众的路</span></button>
+      <button role="tab" data-p="lines" data-t="每条线怎么干"><span>每条线怎么干</span></button>
+      <button role="tab" data-p="hard" data-t="卡住的事"><span>卡住的事</span></button>
+      <button role="tab" data-p="ask" data-t="要定的事"><span>要定的事</span></button>
+      <button role="tab" data-p="plan" data-t="排期"><span>排期</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap layout">
+<nav class="toc" id="toc" aria-label="本页目录"></nav>
+<div class="content">
+
+<!-- 先算账 -->
+<section class="page" id="p-acct" role="tabpanel">
+  <div class="block">
+    <h2>一句话</h2>
+    <div class="body rule lead">
+      <p>去年 6 万人注册，来了 2.6 万，其中专业观众 2.27 万。今年要来 4 万，预算和去年一样是 200 万。</p>
+      <p>今年消费者票取消，4 万要靠专业观众，等于要多来 1.7 万人。去年投放每来一个人要花 214 元，全靠投放要多花约 370 万。所以今年的主力换成我们自己邀来的人：这些人 10 个里来 6 个，几乎不花投放的钱。</p>
+      <p>这笔账要每一项都做到才是 4 万，没有余量。哪一项什么时候能看出来、不够怎么补，写在本页最后一张表。</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>去年来的 2.6 万人是谁</h2>
+    <p class="cap">2026 年注册 60,417 人，到场 26,108 人，到场率 43%</p>
+    <div class="body card">
+      <div class="scroll-x">
+      <table class="tbl wide">
+        <thead><tr><th>从哪来</th><th class="n">专业观众注册</th><th class="n">到场</th><th class="n">到场率</th><th class="n">消费者注册</th><th class="n">到场</th><th class="n">到场率</th><th class="n">合计到场</th></tr></thead>
+        <tbody>
+          <tr><td class="k">我们自己邀来的<span class="sub-line">点对点、展商赠票、公众号等</span></td><td class="n">24,443</td><td class="n">15,480</td><td class="n hot">63%</td><td class="n">1,887</td><td class="n">1,136</td><td class="n hot">60%</td><td class="n">16,616</td></tr>
+          <tr><td class="k">投放和短信带来的<span class="sub-line">共花 203 万</span></td><td class="n">20,101</td><td class="n">7,180</td><td class="n hot">36%</td><td class="n">13,986</td><td class="n">2,312</td><td class="n hot">17%</td><td class="n">9,492</td></tr>
+          <tr><td class="k">合计</td><td class="n">44,544</td><td class="n">22,660</td><td class="n">51%</td><td class="n">15,873</td><td class="n">3,448</td><td class="n">22%</td><td class="n">26,108</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div class="body grid3">
+      <div class="card"><div class="card-title">来不来，先看从哪来</div><p>我们自己邀来的人，不管是专业观众还是消费者，10 个里都来 6 个。投放来的专业观众 10 个来不到 4 个，投放来的消费者 6 个只来 1 个。</p></div>
+      <div class="card"><div class="card-title">投放带来的注册有四成是消费者</div><p>投放带来的 34,087 个注册里，13,986 个是消费者，最后只来了 2,312 人。</p></div>
+      <div class="card"><div class="card-title">去年自己邀来的人反而少了</div><p>2025 年主要靠赠票，就有 32,414 人注册、17,918 人到场。2026 年的精力分配是投放七成、内部邀约三成，自己邀来的只有 26,330 人注册，少了约 6,000。</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>投放来的人为什么不来：不是忘了，是本来就没那么想来</h2>
+    <p class="cap">2026 年投放带来的 34,087 个注册，按提前几天报名分组</p>
+    <div class="body grid2">
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>什么时候报的名</th><th class="n">注册</th><th class="n">到场率</th></tr></thead>
+          <tbody>
+            <tr><td>开展前 30 天以上</td><td class="n">9,634</td><td class="n">25%</td></tr>
+            <tr><td>开展前 15 到 30 天</td><td class="n">8,376</td><td class="n">21%</td></tr>
+            <tr><td>开展前 8 到 14 天</td><td class="n">4,709</td><td class="n">24%</td></tr>
+            <tr><td>开展前 1 到 7 天</td><td class="n">8,248</td><td class="n hot">32%</td></tr>
+            <tr><td>展会三天里</td><td class="n">3,120</td><td class="n">49%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">这张表说明什么</div>
+        <ul class="dot-list">
+          <li>开展前一周才报名的人，来不及忘，也只来了 32%。</li>
+          <li>就算把更早报名的 22,719 人全都提醒到这个水平，也只多来约 2,000 人。所以催到场要做，但它补不上 1.7 万的缺口。</li>
+          <li>投放的钱要花在会来的人身上：不再买消费者，先投离得近的。</li>
+          <li>广告平台会照我们告诉它的「成功」去找相似的人。去年告诉它「注册就算成功」，它就去找容易注册的人；今年想改成「审核通过才算成功」，让它去找更像专业观众的人。能不能这样设，待问广告平台直客。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>今年的 4 万从哪来</h2>
+    <p class="cap">都按专业观众算。每一行写的是：这块要做到多少，4 万才成立</p>
+    <div class="body card">
+      <div class="scroll-x">
+      <table class="tbl wide acct">
+        <thead><tr><th>来源</th><th class="n">去年专业观众到场</th><th class="n">今年要到场</th><th>要做到什么</th><th>依据和前提</th></tr></thead>
+        <tbody>
+          <tr><td class="k">我们自己邀来的</td><td class="n">15,480</td><td class="n hot">约 2.8 万</td>
+            <td>专业观众注册从 2.4 万做到约 4.4 万，多约 2 万；到场率保持 63%</td>
+            <td>这是主战场。多出来的 2 万怎么拆，见下一张表</td></tr>
+          <tr><td class="k">投放和短信</td><td class="n">7,180</td><td class="n hot">约 1 万</td>
+            <td>约 183 万投放预算买约 2.4 万个专业观众注册，按去年 36% 的到场率来约 8,800 人；加短信约 1,500 人</td>
+            <td>去年四成注册买的是消费者，今年同样的钱全买专业观众。前提：专业观众的注册成本不超过约 75 元。去年不分人群平均约 60 元，专业观众单独是多少没有拆过，2 月试投两周就能看出来</td></tr>
+          <tr><td class="k">催到场</td><td class="n">—</td><td class="n hot">最多约 2,000</td>
+            <td>服务号和短信自动提醒，观展票群为辅</td>
+            <td>上限见上一张表</td></tr>
+          <tr><td class="k">付费票</td><td class="n">—</td><td class="n">先按 0 算</td>
+            <td>今年第一次试</td>
+            <td>买付费票来的人照样算到场，但没有往年数据，做成了算多出来的</td></tr>
+          <tr><td class="k">合计</td><td class="n">22,660</td><td class="n">约 4 万</td>
+            <td>专业观众注册约 7.2 万，整体到场率约 56%</td>
+            <td>2025 年主要靠赠票时到场率是 55%</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>多出来的 2 万个注册从哪来</h2>
+    <p class="cap">后三行去年没有按来源统计。「今年要多出」是按目标倒推出来的要求，不是预测；1 月盘完账号和名单后修正</p>
+    <div class="body card">
+      <div class="scroll-x">
+      <table class="tbl wide acct">
+        <thead><tr><th>来源</th><th>去年</th><th class="n">今年要多出</th><th>相当于做到什么程度</th><th>什么时候能看出来</th></tr></thead>
+        <tbody>
+          <tr><td class="k">展商邀客</td><td>2,000 个有效注册</td><td class="n hot">约 5,000</td>
+            <td>做回 2024 年的一半。2024 年展商赠出 1.4 万张票，有效注册 14,300</td>
+            <td>3 月起每周看排行榜</td></tr>
+          <tr><td class="k">大客户的公司专属链接</td><td>没有单独统计</td><td class="n hot">约 3,000</td>
+            <td>比如 150 家重点公司，每家来 20 人。2025 年一家品牌只拿了一个二维码，公司来了将近 100 人</td>
+            <td>3-01 发邀请函后，每周看每家公司的注册数</td></tr>
+          <tr><td class="k">点对点和重点客户</td><td>没有单独统计</td><td class="n hot">约 1.2 万</td>
+            <td>全公司约 30 万微信好友里，每 100 人再多 4 个人注册</td>
+            <td>3-12 第一轮发完，看每个号带来多少注册</td></tr>
+          <tr><td class="k">公众号和服务号公开赠票</td><td>没有单独统计</td><td class="n">不计入</td>
+            <td>做成了算多出来的</td>
+            <td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>哪一项没做到，会少多少人</h2>
+    <p class="cap">4 万是每一项都做到的结果。下面是每个前提落空时的影响、最早什么时候能看出来、怎么补</p>
+    <div class="body card">
+      <div class="scroll-x">
+      <table class="tbl wide acct">
+        <thead><tr><th>前提</th><th>如果没做到</th><th class="n">到场少</th><th>什么时候能看出来</th><th>怎么补</th></tr></thead>
+        <tbody>
+          <tr><td class="k">自己邀的注册多出 2 万</td><td>只多出 1 万</td><td class="n hot">约 6,000</td>
+            <td>3-12 第一轮发完、3 月底各看一次</td>
+            <td>加短信轮次（每来一个人约 107 元，花钱的来源里最便宜）；展商最后三周冲排行榜；点对点第二轮扩大范围</td></tr>
+          <tr><td class="k">专业观众注册成本不超过 75 元</td><td>涨到 100 元</td><td class="n hot">约 2,000</td>
+            <td>2 月底，试投两周后</td>
+            <td>收紧到江浙沪和公司集中的地方；钱挪给注册成本低的那家供应商；仍不行，请老板定要不要追加预算</td></tr>
+          <tr><td class="k">新邀来的人也有 63% 到场</td><td>新增的 2 万人只有 55% 到场，也就是 2025 年主要靠赠票时的水平</td><td class="n hot">约 1,500</td>
+            <td>开展后才知道</td>
+            <td>自己邀的注册目标往上留余量，做到约 4.7 万</td></tr>
+          <tr><td class="k">催到场多来 2,000</td><td>只做到一半</td><td class="n hot">约 1,000</td>
+            <td>开展后才知道</td>
+            <td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div class="body grid2">
+      <div class="card"><div class="card-title">最要紧的是 3 月把自己邀人的量做出来</div><p>后三项同时打折，到场约 3.55 万。自己邀的注册只多出一半，再加后三项打折，到场约 3 万。</p></div>
+      <div class="card"><div class="card-title">投放的进度怎么看</div><p>按去年投放注册的节奏：开展前 30 天（3-22）应完成约 28%，前 15 天（4-06）约 53%，前 8 天（4-13）约 67%。自己邀来的人去年的报名节奏，表里没有现成统计，1 月从明细拉出来后补上。</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>所以今年和去年有三处不一样</h2>
+    <div class="body grid3">
+      <div class="card"><div class="card-title">1. 主力换了</div><p>去年七成精力在投放。今年主力是我们自己邀人：展商邀客、点对点、重点客户。这需要销售、销售助理和市场各组按周配合。</p></div>
+      <div class="card"><div class="card-title">2. 投放只买专业观众</div><p>消费者票取消，想来的消费者买付费票。广告只推专业票和付费票，不再为 6 个只来 1 个的人花钱。</p></div>
+      <div class="card"><div class="card-title">3. 目标换个说法</div><p>不再说「注册 6 万」。注册 6 万要到场 4 万，得有 67% 的人来，而 2025 年是 55%，2026 年是 43%。改成「专业观众注册约 7.2 万，到场 4 万」。</p></div>
+    </div>
+    <p class="cap note">这三处都要老板点头，见「要定的事」。</p>
+  </div>
+</section>
+
+<!-- 观众的路 -->
+<section class="page" id="p-path" role="tabpanel" hidden>
+  <div class="block">
+    <h2>一个观众从看到我们，到进场，走八步</h2>
+    <p class="cap">蓝色是注册前，橙色是注册后到场前，绿色是到场后</p>
+    <div class="body scroll-x">
+      <div class="lane-grid lane8">
+        <div class="lane-label"></div>
+        <div class="ph-h ph1" style="grid-column:span 4">注册前</div>
+        <div class="ph-h ph2" style="grid-column:span 2">注册后、到场前</div>
+        <div class="ph-h ph3" style="grid-column:span 2">到场后</div>
+
+        <div class="lane-label"></div>
+        <div class="stage first ph1">看到</div><div class="stage ph1">点进小程序</div><div class="stage ph1">选票</div><div class="stage ph1">填信息</div><div class="stage ph2">注册成功</div><div class="stage ph2">被提醒</div><div class="stage ph3">进场</div><div class="stage ph3">会后</div>
+
+        <div class="lane-label"><div class="card-title">观众看到什么</div></div>
+        <div class="cell"><p>广告、微信消息、短信、朋友圈、展商或老板转来的链接、邀请函</p></div>
+        <div class="cell"><p>首屏先看为什么要来，再选票</p></div>
+        <div class="cell"><p>免费专业票：要审核</p><p>付费票：挑品牌券、付款</p></div>
+        <div class="cell"><p>手机号收验证码</p><p>核对证件和本人是不是同一个人</p><p>公司填法定名称</p><p>职位用搜索框选</p></div>
+        <div class="cell"><p>拿到门票</p><p>页面上请他关注服务号、进观展票群</p></div>
+        <div class="cell"><p>服务号和短信提醒入场</p><p>群里和朋友圈看到现场亮点</p></div>
+        <div class="cell"><p>本人刷证件过闸机</p><p>付费票第一次进场马上收到券短信</p></div>
+        <div class="cell"><p>付费票没到场的自动退款</p><p>线上申请发票</p><p>券的问题找品牌售后</p></div>
+
+        <div class="lane-label"><div class="card-title">今年改了什么</div></div>
+        <div class="cell"><p>每个入口都带编号：哪个来源、哪个微信号、哪条广告</p></div>
+        <div class="cell"><p>所有入口进同一个注册小程序</p></div>
+        <div class="cell"><p>消费者票取消，新增付费票</p></div>
+        <div class="cell"><p>一个证件号只能注册一张</p><p>公司和职位由系统自动核对，不再手填乱写</p></div>
+        <div class="cell"><p>所有注册进同一张总表，在哪个系统都查得到这张票</p></div>
+        <div class="cell"><p>去年没人系统地做，今年做成自动发</p></div>
+        <div class="cell"><p>到场记录马上回到总表</p></div>
+        <div class="cell"><p>退款、开票、兑券都放到会后和线上，不占现场人手</p></div>
+
+        <div class="lane-label"><div class="card-title">谁负责</div></div>
+        <div class="cell">各条线的负责人</div>
+        <div class="cell">技术</div>
+        <div class="cell">观众自己选；审核人待定</div>
+        <div class="cell">系统自动核验</div>
+        <div class="cell">系统</div>
+        <div class="cell">系统发提醒；群的负责人待定</div>
+        <div class="cell">票务、闸机</div>
+        <div class="cell">系统、财务、品牌售后</div>
+
+        <div class="lane-label"><div class="card-title">数据去哪</div></div>
+        <div class="cell"><p>编号跟着这个人进总表</p></div>
+        <div class="cell"><p>浏览和点击回传广告平台</p></div>
+        <div class="cell"><p>记下票种和挑的券</p></div>
+        <div class="cell"><p>按证件号查重</p></div>
+        <div class="cell"><p>进已注册名单：短信自动剔除，投放自动排除</p><p>审核通过的回传广告平台</p></div>
+        <div class="cell"><p>记下提醒发给了谁</p></div>
+        <div class="cell"><p>记下谁到了</p></div>
+        <div class="cell"><p>按来源、供应商、素材算每来一个人花多少钱</p></div>
+
+        <div class="lane-label"><div class="card-title">现在卡在哪</div></div>
+        <div class="cell"><p>编号规则要三家供应商照着填，还没谈</p></div>
+        <div class="cell"><p>用谁的小程序还没定</p></div>
+        <div class="cell"><p>消费者票和付费票等老板定</p></div>
+        <div class="cell"><p>问卷收哪几题没定</p></div>
+        <div class="cell"><p>一张总表的做法 12 月要和技术定下来</p></div>
+        <div class="cell"><p>观众客服没人接</p></div>
+        <div class="cell"><p>闸机出故障怎么办，票务要出预案</p></div>
+        <div class="cell"><p>自动退款怎么走，要和财务对</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>三条规矩管全程</h2>
+    <div class="body grid3">
+      <div class="card"><div class="card-title">一个库</div><p>所有注册进同一张总表，一个证件号一张票。去年是两张表各记各的，同一个人能领好几张，数也对不上。</p></div>
+      <div class="card"><div class="card-title">没注册的请他来注册，注册了的提醒他到场</div><p>短信和广告能自动分开这两种人。个人微信分不开，就发一条谁收到都说得通的消息。</p></div>
+      <div class="card"><div class="card-title">每个入口都带编号</div><p>展后才能算出哪个来源、哪个微信号、哪条广告带来的人真的来了，明年的钱和精力才知道往哪放。</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>先抓谁</h2>
+    <p class="cap">先抓渠道（零售商、经销商里管选品和采购的人），品牌跟着来，代工厂和原料设备供应商自然到场；不单独推消费者</p>
+    <div class="body grid2">
+      <div class="card aud"><div class="card-title">渠道</div><p class="cap">优先级最高</p>
+        <dl><dt>要什么</dt><dd><p>选品效率：一次看到大量新品、新技术和采购亮点。</p></dd>
+        <dt>两类需求</dt><dd><p>找品牌和代工：这里是找代工的好地方。</p><p>找自有品牌的好产品：自有品牌利润高，今年重点抓。</p></dd>
+        <dt>给他看</dt><dd><p>免费限量选品手册。产品信息可以给，展商联系方式不一定能给，只给线下对接方式，目的是让他到场。</p></dd></dl></div>
+      <div class="card aud"><div class="card-title">品牌方老板和高层</div><p class="cap">最核心的人群</p>
+        <dl><dt>要什么</dt><dd><p>增长焦虑：第二增长曲线在哪，对手在做什么。</p></dd>
+        <dt>给他看</dt><dd><p>观展加参会的定制邀请函，配行业精华盘点。</p></dd>
+        <dt>怎么说</dt><dd><p>说他焦虑的事，讲别人做成的例子。</p></dd></dl></div>
+      <div class="card aud"><div class="card-title">品牌方团队</div><p class="cap">研发、市场、渠道</p>
+        <dl><dt>给他看</dt><dd><p>看展路线做成海报，标出该看的展位，发到观展票群。</p></dd>
+        <dt>怎么来</dt><dd><p>老板把公司专属链接转到公司群，同事各自注册。</p></dd></dl></div>
+      <div class="card aud"><div class="card-title">代工厂和原料设备供应商</div>
+        <dl><dt>代工厂</dt><dd><p>「你的客户都在这里」：渠道和品牌带着需求来找代工，直接讲生意机会。</p></dd>
+        <dt>供应商</dt><dd><p>会自己来，不单独花钱拉。把他们的技术亮点做成内容，用来吸引品牌和代工。</p></dd></dl></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>数据每周怎么用</h2>
+    <div class="body grid3">
+      <div class="card"><div class="card-title">看现在正不正常</div><p>把今年每天的注册数和往年同期放在一起比。低于往年曲线，就补量或调方向。</p></div>
+      <div class="card"><div class="card-title">推到开展能有多少人</div><p>按往年的曲线往后推，算出到开展大概有多少注册、多少到场，和 4 万对一下差多少。</p></div>
+      <div class="card"><div class="card-title">找到高层从哪条广告来</div><p>用注册时的公司和职位认出品牌和渠道的高层，看他们点的是哪条广告、哪张图，同样的图多投。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 每条线怎么干 -->
+<section class="page" id="p-lines" role="tabpanel" hidden>
+  <div class="block">
+    <h2>九条线，各自的目标、做法和时间</h2>
+    <p class="cap">按来源分三类：公域（投放和素材、小红书、公众号和服务号）、私域（点对点、大客户和展商、朋友圈和其他社群）、直接触达（短信）。三类都是先邀人注册，再催到场</p>
+    <nav class="tabs subtabs" id="task-tabs" role="tablist" aria-label="每条线">
+      <span class="hl" aria-hidden="true"></span><span class="sel" aria-hidden="true"></span>
+    </nav>
+  </div>
+  <div id="task-view"></div>
+
+  <!-- 投放：补充 -->
+  <div class="line-extra" data-line="ad" hidden>
+    <div class="block">
+      <h2>三段节奏</h2>
+      <p class="cap">2027 年春节是 2-06，放假安排还没发布，冷启日期待核</p>
+      <div class="body phase-strip">
+        <div style="flex:14"><div class="bar"></div><div class="card-title">冷启 2-15 至 2-28</div><p>用去年最有效的素材把账号跑正常，约 10% 预算。这两周就能看出专业观众的注册成本过不过 75 元这条线。</p></div>
+        <div style="flex:31"><div class="bar"></div><div class="card-title">养内容、养号 3-01 至 3-31</div><p>新方向全部测一遍；跑出来的素材扩到新账户，4 月前账户数备齐；3 月底淘汰 1 家。</p></div>
+        <div style="flex:23"><div class="bar"></div><div class="card-title">冲刺放量 4-01 至 4-23</div><p>开展前 3 周到展会期间最关键；4-10 起不做新素材，预算全给已经跑出来的。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 素材：补充 -->
+  <div class="line-extra" data-line="creative" hidden>
+    <div class="block">
+      <h2>素材怎么做</h2>
+      <p class="cap">目标：客户 1 秒看懂并决定要来，不能和别的广告一个样</p>
+      <div class="body formula">
+        <div class="node lead semi">好素材 =</div>
+        <div class="node"><div class="card-title">一眼抓住</div><p>标题和首图打他最在意的事。例如「错过这个，就错过一年新品」</p></div>
+        <div class="op">+</div>
+        <div class="node"><div class="card-title">对他有用</div><p>回答「来了能得到什么」：选品机会、渠道和品牌对接、选品手册</p></div>
+        <div class="op">+</div>
+        <div class="node"><div class="card-title">一眼看懂</div><p>一张图只讲一件事，产品和人看得清</p></div>
+      </div>
+      <div class="body grid3">
+        <div class="card"><div class="card-title">形式</div><ul class="dot-list">
+          <li>横图：去年效果最好，必做</li><li>九宫格：换一下排列就是一套新素材，不容易被判重复</li><li>品牌券图：显示券和已加购人数，先出几组试</li><li>视频：放备选，今年不做</li></ul></div>
+        <div class="card"><div class="card-title">三种调性</div><ul class="dot-list">
+          <li>复刻往届跑出来的好素材</li><li>高级质感，符合公司调性</li><li>全网点击率最高的形式</li></ul></div>
+        <div class="card"><div class="card-title">一类内容抓一类人</div><ul class="dot-list">
+          <li>战略和警告：品牌老板</li><li>研发趋势、新品：渠道</li><li>出海：品牌方</li><li>代工和自有品牌：渠道和品牌（新增，待测）</li><li>品牌券：付费票人群</li></ul></div>
+      </div>
+      <div class="rule"><div class="card-title">去年验证过的文案</div><ul class="dot-list">
+        <li>开展前一周：「即将结束免费观展」「3 天带走两柜新品」，对品牌和渠道都有效</li>
+        <li>待测：把「采购」换成「选品官」，突出大牌渠道的名字</li></ul></div>
+    </div>
+  </div>
+
+  <!-- 点对点：补充 -->
+  <div class="line-extra" data-line="dm" hidden>
+    <div class="block">
+      <h2>30 万好友发 3 轮要多久</h2>
+      <p class="cap">按最慢的情况算：每人 30 秒，每天 8 小时，全部一对一</p>
+      <div class="body grid2">
+        <div class="card">
+          <table class="tbl">
+            <thead><tr><th>全部一对一发</th><th class="n">一轮</th><th class="n">三轮</th></tr></thead>
+            <tbody>
+              <tr><td>总工作量</td><td class="n">313 人·天</td><td class="n">938 人·天</td></tr>
+              <tr><td>10 人同时发</td><td class="n">32 天</td><td class="n">94 天</td></tr>
+              <tr><td>20 人同时发</td><td class="n">16 天</td><td class="n">47 天</td></tr>
+              <tr><td>30 人同时发</td><td class="n">11 天</td><td class="n">32 天</td></tr>
+            </tbody>
+          </table>
+          <p class="cap note">3-01 到 4-20 只有 36 个工作日（扣掉清明），销售还要卖参会</p>
+        </div>
+        <div class="card"><div class="card-title">所以分两种发法</div><ul class="dot-list">
+          <li>一对一只发重点客户里还没注册的。按 3 万人算，一轮约 31 人·天，10 个人 3 到 4 天发完；每周反查后，要追的人会越来越少</li>
+          <li>其余用微信自带的群发助手，每次最多选 200 人。按每批 2 分钟算（待实测），30 万人一轮约 1,500 批、约 6 人·天</li>
+          <li>不同账号里重复的好友先去掉，实际会更少</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 朋友圈和公众号：补充 -->
+  <div class="line-extra" data-line="moments" hidden>
+    <div class="block">
+      <h2>朋友圈发多少</h2>
+      <p class="cap">账号分工和设计 3 月再细化，现在先定频率和测法</p>
+      <div class="body steps">
+        <div class="card"><p class="cap when">2 月中至 3 月底</p><div class="card-title">每周 2 篇</div><p>1 篇图集 + 1 篇观众名录，往年验证有效</p></div>
+        <div class="card"><p class="cap when">3-31 至 4-06</p><div class="card-title">每周 3 篇</div><p>2 篇图集 + 1 篇文章</p></div>
+        <div class="card"><p class="cap when">4-07 至 4-13</p><div class="card-title">每周 4 篇</div><p>3 篇图集 + 1 篇文章</p></div>
+        <div class="card"><p class="cap when">4-14 至 4-20</p><div class="card-title">每天 1 篇</div><p>5 个工作日每天都发</p></div>
+        <div class="card"><p class="cap when">4-21 至 4-23</p><div class="card-title">每天 7 到 8 篇</div><p>参考 2026 年展会期间的发布记录</p></div>
+      </div>
+      <div class="body grid3">
+        <div class="card"><div class="card-title">怎么选出最好的文案</div><ul class="dot-list">
+          <li>照往年给各号负责人 3 到 4 条文案自选</li><li>每条文案配一条带编号的链接，放评论区</li><li>一周后按每条带来的注册数排名，下周多用排前面的写法</li></ul></div>
+        <div class="card"><div class="card-title">几点发</div><ul class="dot-list">
+          <li>个人微信看不到朋友圈浏览数，没有现成数据能证明哪个时段最好</li><li>先排工作日 8 点、12 点、20 点这三个时段（待验证）</li><li>同类内容轮流放不同时段，看哪个带来的注册多；2 月测 2 到 3 周，3 月起固定</li></ul></div>
+        <div class="card"><div class="card-title">企业微信怎么发</div><ul class="dot-list">
+          <li>管理员在后台建朋友圈任务，成员收到提醒一键发表</li><li>每位客户每天最多看到企业发的 3 条（以后台为准），展会期间挑最重要的 3 条</li><li>个人微信没有这个限制</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 付费票：补充 -->
+  <div class="line-extra" data-line="paid" hidden>
+    <div class="block">
+      <h2>一张付费票从买到用完</h2>
+      <div class="body scroll-x">
+        <div class="chain">
+          <div class="node"><p class="cap">观众</p><p>买票：一个证件号只能买一张；年龄限制和去年一样</p></div>
+          <div class="arrow">→</div>
+          <div class="node"><p class="cap">观众</p><p>挑品牌券、付款</p></div>
+          <div class="arrow">→</div>
+          <div class="node"><p class="cap">观众、闸机</p><p>本人刷证件过闸机</p></div>
+          <div class="arrow">→</div>
+          <div class="fork">
+            <div class="node"><p class="cap">到场了</p><p>第一次进场马上发券，短信只发一次</p></div>
+            <div class="node"><p class="cap">没到场</p><p>没有权益，展后自动退款</p></div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node"><p class="cap">会后</p><p>开票、兑券、客诉都在线上处理</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="block">
+      <h2>谁管哪一段</h2>
+      <p class="cap">原则：不给现场和会前加工作量</p>
+      <div class="body card">
+        <div class="scroll-x">
+        <table class="tbl wide">
+          <thead><tr><th>环节</th><th>系统自动或观众自己办</th><th>品牌负责</th><th>我们管</th></tr></thead>
+          <tbody>
+            <tr><td class="k">兑券</td><td>观众跳到品牌小程序自己领</td><td>用不了、没发货，都由品牌售后处理</td><td>不出面协调，只给品牌售后联系方式</td></tr>
+            <tr><td class="k">退款</td><td>系统按闸机记录找出没到场的人</td><td>—</td><td>和财务对清怎么自动退</td></tr>
+            <tr><td class="k">开票</td><td>观众申请发票时填抬头和邮箱，注册时不填邮箱</td><td>—</td><td>财务会后统一开</td></tr>
+            <tr><td class="k">现场问题</td><td>—</td><td>—</td><td>在签到处处理，不另设票券服务台</td></tr>
+            <tr><td class="k">展后问题</td><td>服务号里的 AI 客服按关键词把人引到对应品牌的售后</td><td>品牌售后接</td><td>维护一张品牌售后联系方式清单</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+    <div class="block">
+      <h2>客诉怎么判</h2>
+      <p class="cap">这些规则写进购买页，条款由票务负责人出，和现有票务规则一致</p>
+      <div class="body grid3">
+        <div class="card"><div class="card-title">到没到场</div><ul class="dot-list">
+          <li>以闸机实名入场记录为准</li><li>用身份证注册、拿护照来的，对不上，只能去签到处核实</li><li>说来了但没有记录的：要拿出确定的到场凭证，最终解释权归主办方</li></ul></div>
+        <div class="card"><div class="card-title">改不改、退不退</div><ul class="dot-list">
+          <li>信息填错不改；进场后券不能换人</li><li>已经退款的不追回</li><li>券在品牌平台用不了：观众自己找品牌售后，不换别的券</li><li>申诉期到展后 15 天</li></ul></div>
+        <div class="card"><div class="card-title">现场</div><ul class="dot-list">
+          <li>出口放一块提示牌：「出场前请把门票、券码的问题在场内解决」</li><li>闸机故障预案由票务负责人做，2025 年出过问题</li><li>券不会被抢完：提前备好，没了就不展示</li></ul></div>
+      </div>
+    </div>
+    <div class="block">
+      <h2>给 BD 的品牌权益清单</h2>
+      <p class="cap">先给清单，再谈数量；数据会后统一给汇总，不给观众明细</p>
+      <div class="body grid2">
+        <div class="card"><div class="card-title">品牌能得到什么</div><ul class="dot-list">
+          <li>投放素材出镜：择优出镜，不保证每个品牌都上</li>
+          <li>小程序首页品牌位：展示品牌和券</li>
+          <li>选券页品牌卡：每位买票的观众都会翻这一页挑券</li>
+          <li>发券提醒带品牌名：短信和服务号提醒里都有</li>
+          <li>被观众主动选中的次数：买票时自己挑的，代表真实兴趣</li>
+          <li>会后给匿名画像：领券观众是哪类人</li>
+          <li>展商额外可加：券卡上标展位号；邀客链接里挂自家券</li></ul></div>
+        <div class="card"><div class="card-title">品牌要出什么</div><ul class="dot-list">
+          <li>自营平台的券码，一人一码，不能用通用码，防泄露</li>
+          <li>2 月前书面确认数量，写进合同</li>
+          <li>指定一位售后对接人</li>
+          <li>观众的地址和联系方式，由品牌在兑券时自己收集，我们不给明细表</li>
+          <li>双方用领券名录（唯一编号）核对数量</li></ul>
+          <p class="cap note">要和 BD 对齐：选券页按什么排序（券的价值、数量、浏览量，还是赞助先后）；找相熟的品牌要不限份数的券兜底</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 注册和数据：补充 -->
+  <div class="line-extra" data-line="data" hidden>
+    <div class="block">
+      <h2>注册时收什么</h2>
+      <div class="body grid3">
+        <div class="card"><div class="card-title">必须有的三项</div><ul class="dot-list">
+          <li>核对证件和本人是不是同一个人</li><li>手机号，用短信验证码确认</li><li>公司法定名称</li><li>三项都由系统自动核对，之后可以自己研究这些公司</li></ul></div>
+        <div class="card"><div class="card-title">职位</div><ul class="dot-list">
+          <li>不用下拉框，改成搜索框</li><li>参考招聘软件的一级、二级职位分类，比现在笼统的选项有用</li></ul></div>
+        <div class="card"><div class="card-title">问卷</div><ul class="dot-list">
+          <li>题越多分得越准，但往年会后很少用到</li><li>先定会后怎么用，再决定收哪些</li><li>A 家说加问卷不影响注册率，找他们要做法和数据，再用自己的数据验证</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div id="task-time"></div>
+</section>
+
+<!-- 卡住的事 -->
+<section class="page" id="p-hard" role="tabpanel" hidden>
+  <div class="block">
+    <h2>卡住的事，怎么解</h2>
+    <p class="cap">每条写清：卡在哪、有几种做法、建议哪种、还没验证什么</p>
+    <div class="body hlist" id="hards"></div>
+  </div>
+  <div class="block">
+    <h2>今年的新做法</h2>
+    <div class="body grid3 qa" id="ideas"></div>
+  </div>
+</section>
+
+<!-- 要定的事 -->
+<section class="page" id="p-ask" role="tabpanel" hidden>
+  <div class="block">
+    <h2>请老板定</h2>
+    <p class="cap">每条写清有哪几种选法、建议哪种、不定会卡住谁</p>
+    <div class="body hlist" id="asks"></div>
+    <p class="cap note">另外要老板出两次时间：1 月上旬过素材方向，1 月底过首批成稿。</p>
+  </div>
+  <div class="block">
+    <h2>要供应商、技术、财务回答的</h2>
+    <div class="body grid2 qa">
+      <div class="card"><div class="card-title">A 家</div><ul class="dot-list">
+        <li>用他们的小程序跑他们那部分预算：注册数据能不能实时推到我们总表，重复注册的算不算钱</li>
+        <li>他们的服务费按什么算：按广告消耗、按注册，还是按到场</li>
+        <li>「转发带来的注册不收费」具体指什么，怎么和广告带来的注册分开统计</li>
+        <li>问卷怎么做到题多又不掉注册率，有没有数据</li>
+        <li>合作期间我们要给什么、他们给什么回报；另两家的广告数据要不要给他们做算法和裂变；节奏参考他们哪些案例</li>
+        <li>合同能不能写：展后数据可导出并删除、不给别的客户用、3 月底考察不达标可终止</li></ul></div>
+      <div class="card"><div class="card-title">广告平台直客</div><ul class="dot-list">
+        <li>我们自己的小程序回传注册：小程序要授权给哪个广告账户，三家供应商的账户能不能共用一个数据源</li>
+        <li>能不能把「审核通过」当成出价目标</li>
+        <li>点了广告几天内注册，还算这条广告带来的</li>
+        <li>能不能每周上传已注册名单做排除、上传老观众和各类客户名单做定向；一个人群最少要多少人</li></ul></div>
+      <div class="card"><div class="card-title">B 家、C 家</div><ul class="dot-list">
+        <li>能不能接我们小程序的回传，数据实时回总表</li>
+        <li>能不能按我们的编号规则给每条广告编号</li>
+        <li>报价按注册还是按到场；老客户和转发带来的注册不收费</li>
+        <li>平台按什么判定素材重复，怎么避免限流和封号</li></ul></div>
+      <div class="card"><div class="card-title">技术、财务、票务</div><ul class="dot-list">
+        <li>技术：注册小程序 2-05 前能不能上线；一张总表怎么做；输入手机号就显示门票的查票页；每周出「重点客户谁还没注册」的名单</li>
+        <li>技术：代买的票和券，持票人用自己手机号能不能看到；买票人离职后怎么找回</li>
+        <li>财务：没到场的怎么自动退款；会后开票的流程</li>
+        <li>票务：购买条款、闸机故障预案</li>
+        <li>技术：团体批量上传要不要做；展商邀客排行榜 2 月前能不能上线；按展商的专属链接导出到场名单</li>
+        <li>BD：品牌那边的兑换数据能不能回传，不能只统计已解锁和已跳转</li>
+        <li>还要商量：一个手机号限不限买一张（一家公司给很多人买票怎么办）</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 排期 -->
+<section class="page" id="p-plan" role="tabpanel" hidden>
+  <div class="block">
+    <h2>每个月最要紧的事</h2>
+    <div class="body grid3 month-cards">
+      <div class="card"><div class="card-title">2026 年 12 月</div><p class="cap theme">把该定的定下来</p><ul class="dot-list">
+        <li>老板定：目标口径、消费者票、付费票</li><li>三家供应商谈合同</li><li>品牌权益清单交 BD（12-31）</li><li>定注册小程序和一张总表的做法</li><li>列出重点客户名单</li></ul></div>
+      <div class="card"><div class="card-title">2027 年 1 月</div><p class="cap theme">把东西备齐</p><ul class="dot-list">
+        <li>供应商签完（1-15）</li><li>小程序开发，和供应商联调回传</li><li>首批素材老板过稿</li><li>盘点全公司微信账号，分组定人</li><li>清洗短信名单，盘出来过的老观众有多少</li><li>品牌书面确认券数（1-29）</li></ul></div>
+      <div class="card"><div class="card-title">2027 年 2 月</div><p class="cap theme">上线，开始跑</p><ul class="dot-list">
+        <li>小程序上线（2-05 前，春节是 2-06）</li><li>邀请函、话术、各号的链接备齐</li><li>投放冷启（2-15）</li><li>朋友圈开始每周 2 篇</li></ul></div>
+      <div class="card"><div class="card-title">2027 年 3 月</div><p class="cap theme">自己邀人全面铺开</p><ul class="dot-list">
+        <li>点对点第一轮、大客户邀请函、展商邀客同时开始（3-01）</li><li>投放把新方向测一遍</li><li>短信开始催注册（3-25）</li><li>淘汰 1 家供应商（3-31）</li></ul></div>
+      <div class="card"><div class="card-title">2027 年 4 月</div><p class="cap theme">冲刺和开展</p><ul class="dot-list">
+        <li>点对点第二轮，避开 4-05 清明</li><li>4-10 起不做新素材</li><li>开展前一周催到场</li><li>4-21 至 4-23 开展</li></ul></div>
+      <div class="card"><div class="card-title">2027 年 5 月</div><p class="cap theme">收尾和算账</p><ul class="dot-list">
+        <li>付费票退款、开票，申诉期到 5-08</li><li>按来源、供应商、素材算每来一个人花多少钱</li><li>和供应商按真实到场结算</li></ul></div>
+    </div>
+  </div>
+  <div class="block">
+    <h2>2026-12 至 2027-05 排期</h2>
+    <p class="cap">菱形是卡死的日子；浅色竖条是展期，虚线是春节和清明。每条线的细表在「每条线怎么干」里</p>
+    <div class="body scroll-x"><div class="gantt" id="gantt"></div></div>
+  </div>
+</section>
+
+<p class="cap foot">数字来自 2026 年观展票表和 2026-05-18 的投放总结；标「待验证」「待实测」的还没有用我们自己的数据验证。公开版隐去了供应商和同事的名字。</p>
+</div>
+</main>
+
+<!-- 修订浮层 -->
+<div class="rev-pop" id="rev-pop" hidden role="dialog" aria-label="提出修改建议">
+  <div class="pop-bar" id="rev-pop-bar">
+    <button type="button" class="btn btn-pri btn-sm" data-act="replace">修改</button>
+    <button type="button" class="btn btn-del btn-sm" data-act="delete">建议删除</button>
+    <button type="button" class="btn btn-sec btn-sm" data-act="comment">批注</button>
+    <button type="button" class="btn btn-sec btn-sm" data-act="close" style="margin-left:auto">取消</button>
+  </div>
+  <div class="pop-form" id="rev-pop-form" hidden>
+    <div class="pop-quote" id="rev-pop-quote"></div>
+    <textarea id="rev-input-new" rows="3" placeholder="建议改为…"></textarea>
+    <input type="text" id="rev-input-memo" placeholder="补充原因或说明（可选）">
+    <div class="pop-foot">
+      <span class="cap">⌘/Ctrl + Enter 提交</span>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="btn btn-sec btn-sm" id="rev-cancel">取消</button>
+        <button type="button" class="btn btn-pri btn-sm" id="rev-submit">提交建议</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 修订记录抽屉 -->
+<div class="rev-mask" id="rev-mask"></div>
+<aside class="rev-drawer" id="rev-drawer" aria-label="修订记录">
+  <div class="rev-dh">
+    <div>
+      <h3>修订记录</h3>
+      <p class="cap" id="rev-summary">还没有修改建议</p>
+    </div>
+    <button type="button" class="btn btn-sec btn-sm" id="rev-close">关闭</button>
+  </div>
+  <div class="rev-tools">
+    <div class="grp">
+      <button type="button" class="btn btn-pri btn-sm" id="rev-copy">复制全部修订</button>
+      <button type="button" class="btn btn-sec btn-sm" id="rev-export">导出</button>
+      <button type="button" class="btn btn-sec btn-sm" id="rev-import-btn">导入</button>
+      <input type="file" id="rev-import-file" accept=".json,application/json" hidden>
+    </div>
+    <div class="grp" id="rev-filters">
+      <button type="button" class="btn btn-pri btn-sm" data-f="all">全部</button>
+      <button type="button" class="btn btn-sec btn-sm" data-f="pending">待处理</button>
+      <button type="button" class="btn btn-sec btn-sm" data-f="done">已处理</button>
+    </div>
+  </div>
+  <div class="rev-list" id="rev-list"></div>
+  <div class="rev-df">修订保存在当前浏览器本地，不会自动同步给他人。点「复制全部修订」可直接发给 AI 更新网页，或导出文件发给同事。</div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  /* ---------- 标签页 ---------- */
+  const nav = document.getElementById('main-tabs');
+  const tabs = [...nav.querySelectorAll('button')];
+  const sel = nav.querySelector('.sel'), hl = nav.querySelector('.hl');
+  const place = (el, b) => { if (!b) return; el.style.width = b.offsetWidth + 'px'; el.style.transform = `translateX(${b.offsetLeft}px)`; };
+  let curPage = 'acct', curTask = 'ad';
+  let onRouteChange = () => {};
+  function show(rawId, push) {
+    const parts = String(rawId || 'acct').split('/');
+    let id = parts[0];
+    if (!document.getElementById('p-' + id)) id = 'acct';
+    curPage = id;
+    tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.p === id)));
+    document.querySelectorAll('.page').forEach(p => p.hidden = p.id !== 'p-' + id);
+    place(sel, tabs.find(b => b.dataset.p === id));
+    if (id === 'lines') showTask(parts[1] || curTask, false);
+    const hash = id === 'lines' ? `#lines/${curTask}` : `#${id}`;
+    if (push) history.replaceState(null, '', hash);
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => { place(sel, tabs.find(b => b.dataset.p === curPage)); drawGantt(); placeTaskSel(); onRouteChange(); buildToc(); });
+  }
+  tabs.forEach(b => {
+    b.addEventListener('click', () => show(b.dataset.p, true));
+    b.addEventListener('pointerenter', () => { place(hl, b); hl.style.opacity = b.getAttribute('aria-selected') === 'true' ? 0 : 1; });
+  });
+  nav.addEventListener('pointerleave', () => hl.style.opacity = 0);
+  nav.addEventListener('keydown', e => {
+    const i = tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); show(n.dataset.p, true);
+    }
+  });
+  const top = document.getElementById('top');
+  addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 4), { passive: true });
+
+  /* ---------- 左侧目录 ---------- */
+  const toc = document.getElementById('toc');
+  let tocHeads = [];
+  function setTopH() { document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px'); }
+  function buildToc() {
+    setTopH();
+    const page = document.getElementById('p-' + curPage);
+    tocHeads = page ? [...page.querySelectorAll('h2')].filter(h => h.offsetParent !== null) : [];
+    toc.innerHTML = tocHeads.map((h, i) => {
+      h.id = `${curPage}-s${i + 1}`;
+      return `<a href="#" data-i="${i}">${h.textContent.split(/[：，]/)[0]}</a>`;
+    }).join('');
+    spy();
+  }
+  function spy() {
+    if (!tocHeads.length) return;
+    const line = top.offsetHeight + 40;
+    let k = 0;
+    tocHeads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) k = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) k = tocHeads.length - 1;
+    toc.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', i === k));
+  }
+  toc.addEventListener('click', e => {
+    const a = e.target.closest('a[data-i]'); if (!a) return;
+    e.preventDefault();
+    const h = tocHeads[+a.dataset.i];
+    scrollTo({ top: h.getBoundingClientRect().top + scrollY - top.offsetHeight - 16, behavior: 'smooth' });
+  });
+  addEventListener('scroll', spy, { passive: true });
+  addEventListener('resize', setTopH);
+
+  /* ---------- 九条线（每条线怎么干、甘特图共用） ---------- */
+  // dos: [做法, 为什么或怎么做]
+  // steps: [开始, 结束, 甘特条上的字, 要完成什么, 具体动作[], 交什么]
+  const TASKS = [
+    { id: 'ad', name: '投放',
+      goal: '到场约 1 万人，和去年持平（去年 9,492 人，含短信）。预算 200 万封顶，含短信的 15 到 20 万。',
+      why: '钱和去年一样多，人数涨不了多少。今年要改的是买谁：去年投放来的专业观众 36% 到场，消费者只有 17%。',
+      who: '统筹；三家投放供应商；技术（把注册结果回传给广告平台）；老板（定方向）',
+      kpi: '专业观众的注册成本（及格线约 75 元）、审核通过率；展后看到场率和每来一个人花多少钱',
+      dos: [
+        ['只买专业观众', '消费者票取消后，广告只推专业票和付费票。'],
+        ['先投江浙沪和公司集中的地方', '去年前期只投江浙沪时到场率好，后来扩到全国就变差。2025 年到场的人 55% 来自长三角。'],
+        ['告诉广告平台什么人算成功', '广告平台会照我们告诉它的「成功」去找相似的人。除了「注册」，再把「审核通过」报给它，让它去找更像专业观众的人。能不能这样设，待问广告平台直客。'],
+        ['一类内容抓一类人', '做法见「卡住的事」第 8 条。'],
+        ['每周把已经注册的人从投放里排除', '不给已经注册的人重复花钱。'],
+        ['一个账户的成本达标就锁住预算，再开新账户加量', '去年合作的那家的做法，不去放开单个账户的上限。有更好的办法再换。'],
+        ['三家一起跑，3 月底淘汰 1 家', 'A 家怎么合作见「卡住的事」第 3 条。三家合同都写明：数据实时回总表、广告按我们的规则编号、老客户和转发带来的注册不收费、3 月底考察。'],
+        ['不做', '微信广告加企业微信，约 100 元一个人，太贵。']
+      ],
+      steps: [
+        ['2026-12-01', '2027-01-15', '谈供应商、签合同', '三家供应商谈完签完', ['A 家按「分开跑、同一个终点」谈', '合同写明数据实时回总表、广告编号、报价口径、3 月底考察'], '三份合同'],
+        ['2027-01-04', '2027-02-05', '开户、回传联调', '春节前把账户和回传备好', ['提前开足多个广告账户', '和三家联调数据回传', '上传老观众和各类客户的名单'], '回传跑通、账户备齐'],
+        ['2027-02-15', '2027-02-28', '冷启', '小预算试投两周，把账号跑正常', ['用去年最有效的素材', '约 10% 预算', '看专业观众注册成本过不过 75 元'], '各家的注册成本'],
+        ['2027-03-01', '2027-03-31', '养内容、养号', '新方向测一遍，账户数备齐', ['所有新方向都测', '跑出来的素材扩到新账户', '3 月底淘汰 1 家'], '好素材、两家主力'],
+        ['2027-04-01', '2027-04-23', '冲刺放量', '开展前 3 周到展会期间全力放量', ['4-10 起不做新素材', '预算全给已经跑出来的', '每周排除已注册的人'], '投放带来的注册和到场'],
+        ['2027-04-24', '2027-05-14', '结算、复盘', '按真实到场结算', ['按供应商、广告组、素材算每来一个人花多少钱', '核对不收费的那部分注册'], '投放复盘']
+      ]},
+    { id: 'creative', name: '素材',
+      goal: '2-15 投放开始前，首批素材老板过稿；3 月底前攒够不重复的好素材。',
+      why: '4-10 之后不做新素材，预算全给跑出来的那几套。去年有一套素材被平台封掉，所以数量要有富余。',
+      who: '统筹；设计；老板（定方向、过稿）',
+      kpi: '每套素材的点击率、注册成本，和带来的高层人数',
+      dos: [
+        ['12 月整理去年效果好的素材和今年想试的方向', '1 月拿给老板定方向。'],
+        ['横图为主，九宫格做备用', '九宫格是九张小图拼成一组，换一下排列就是一套新素材。见下面「素材怎么做」。'],
+        ['好素材照着再做：卖点不变，画面全换', '防止被平台判成重复。'],
+        ['每周按数据淘汰跑不动的', '']
+      ],
+      steps: [
+        ['2026-12-07', '2026-12-31', '整理去年素材和新想法', '理清素材方向', ['整理去年效果好的素材', '整理今年想试的方向'], '方向清单'],
+        ['2027-01-04', '2027-01-29', '老板定方向、设计、过稿', '首批素材定稿', ['老板确认方向', '设计出图', '老板过稿'], '2 月投放前可用的首批素材'],
+        ['2027-02-01', '2027-04-09', '持续出新素材', '每周补新', ['按投放数据淘汰跑不动的', '好素材照着再做，画面全换'], '每周新素材'],
+        ['2027-04-10', '2027-04-23', '只投跑出来的', '不做新素材', ['预算全给已经跑出来的'], '']
+      ]},
+    { id: 'dm', name: '点对点',
+      goal: '和「大客户和展商」「公众号」一起，把我们自己邀来的注册从 2.6 万做到约 4.4 万。点对点自己的分目标，1 月盘完账号和名单后定。',
+      why: '去年点对点没有重点抓，也没有单独的数字。今年每个号一条带编号的链接，第一次能算到每个号。',
+      who: '销售、销售助理、渠道组、社群组里各个微信号的负责人；统筹出话术、链接和每周名单',
+      kpi: '每个号带来的注册和到场；重点客户里已注册的比例',
+      dos: [
+        ['1 月盘点全公司的个人微信和企业微信账号，分组定人', '群发用的号和销售自己的号分开。'],
+        ['只发 3 轮', '3 月上旬告诉所有人「下个月有个展会」；4 月上旬发最有用的内容：精华盘点、选品手册、品牌券；开展前一周由各号负责人自己决定发不发。'],
+        ['群发用一条谁收到都说得通的消息', '不用先查谁注册了：已注册的点开看到门票，没注册的直接领。'],
+        ['重点客户不靠群发', '每周从客户名单反查谁还没注册，销售一对一去追。'],
+        ['其他社群也发', '行业群、往届观众群：群发海报和注册链接。'],
+        ['按人群写话术，不限几套', '配海报和各号自己的链接。']
+      ],
+      steps: [
+        ['2027-01-04', '2027-01-29', '盘点账号、分组定人', '账号分好组', ['盘点全公司个人微信和企业微信', '群发号和销售号分开', '重点客户名单配上手机号'], '账号分组表、重点客户名单'],
+        ['2027-02-01', '2027-02-26', '话术、邀请函、各号链接', '物料备齐', ['按人群写话术，配海报', '每个号一条带编号的链接', '重点客户的定制邀请函'], '话术和海报、各号链接'],
+        ['2027-03-01', '2027-03-12', '第一轮 告诉所有人', '告诉所有人下个月有展会', ['群发助手发全部好友', '重点客户同时发定制邀请函'], '第一轮注册数'],
+        ['2027-03-15', '2027-04-16', '每周追重点客户', '每周出一次「谁还没注册」', ['统筹每周出名单', '销售一对一追'], '重点客户注册比例'],
+        ['2027-03-29', '2027-04-09', '第二轮 发精华', '发最有用的内容', ['精华盘点、选品手册、品牌券', '避开 4-05 清明'], '第二轮注册数'],
+        ['2027-04-14', '2027-04-20', '第三轮 选发', '各号负责人自己决定', ['各号负责人自己决定发不发', '提醒已注册的人进观展票群'], '每个号的注册和到场']
+      ]},
+    { id: 'vip', name: '大客户和展商',
+      goal: '展商邀客做回 2024 年的一半，约 7,000 个注册（去年 2,000）。大客户看每家公司来了多少人，邀多少家 1 月定。',
+      why: '2024 年展商赠票带来约 1.4 万个有效注册，那年有赠票排行榜。2025 年一家品牌只找我们要了一个二维码，公司来了将近 100 人：客户老板转一句话，比我们说一万句管用。',
+      who: '销售、市场 BD 组和渠道组、媒体、策划一起邀；统筹出邀请函和链接',
+      kpi: '每家公司、每家展商邀了多少人、来了多少人',
+      dos: [
+        ['邀谁', '所有重要客户：重要嘉宾、多年付费的展商，以及赞助、赛事、参会、媒体客户，不限是否付费。观展和参会一起邀。'],
+        ['发什么', '定制邀请函加精华盘点。讲清不来会错过什么：精心准备的内容、合作机会、前沿趋势。'],
+        ['从客户公司的老板下手', '给客户老板一条公司专属链接，他转到公司群，同事各自注册，都记在这家公司名下。不用收齐每个人的证件批量上传。'],
+        ['展商：换个说法请他邀客户', '不说「帮我们找观众」，说「你带来了最好的产品，客户来得越多，越能维系老客户、接触新客户」。'],
+        ['展商：省他的事，给他好处', '签约后销售顺手给专属链接和邀请函模板；邀得多的在排行榜露出；链接里可以挂自家的券，券上标展位号；展后给每家展商一份「你邀请的客户里谁到场了」的名单。'],
+        ['展商：会前销售挨个打电话推一遍', '2026-05-18 总结会上提过的做法。'],
+        ['不做', '不安排专人确认来几位、哪天到；不做高层专属接待。']
+      ],
+      steps: [
+        ['2026-12-07', '2026-12-31', '名单、邀请函方向', '定邀谁、谁来邀', ['所有重要客户，不限是否付费', '和参会一起邀'], '名单和分工'],
+        ['2027-01-04', '2027-02-26', '做邀请函、精华盘点、专属链接', '物料备齐', ['重点客户老板的公司专属链接', '展商的专属链接、邀请函模板、排行榜'], '邀请函、精华盘点、展商邀客工具'],
+        ['2027-03-01', '2027-03-12', '发邀请函', '和点对点第一轮同时发', ['销售、市场、媒体、策划一起发'], ''],
+        ['2027-03-01', '2027-04-20', '展商邀客', '展商邀自己的客户', ['拿现场活动和邀请函当由头', '挂自家券、标展位号', '排行榜每周更新'], '每家展商邀了多少、来了多少']
+      ]},
+    { id: 'moments', name: '朋友圈和公众号',
+      goal: '不单独定人数。它的作用是让好友反复看到，帮点对点和短信的忙。',
+      why: '朋友圈是不花钱的投放。往年每周一篇图集加一篇观众名录，效果验证过。',
+      who: '各个微信号的负责人；统筹每周给文案和图',
+      kpi: '每条文案带来的注册数',
+      dos: [
+        ['朋友圈按下面的频率发', '每条文案配带编号的链接，按注册数选出最好的写法。'],
+        ['公众号和服务号直接开公开赠票', '用第一人称邀请粉丝来现场。粉丝不多但黏性高。'],
+        ['小红书只开 AI 客服', '把人引到企业微信，约 1 元一个人；不花钱推流。这条等老板定。']
+      ],
+      steps: [
+        ['2027-02-15', '2027-03-30', '每周 1 图集 + 1 名录', '前期保持节奏', ['给各号负责人 3 到 4 条文案自选', '每条配带编号的链接，按注册数排名', '测发布时段'], '最好的写法和时段'],
+        ['2027-03-01', '2027-03-31', '细化账号分工和设计', '3 月再定细节', ['企业微信和个人微信账号分工', '图集和名录的设计'], '朋友圈执行表'],
+        ['2027-03-31', '2027-04-13', '每周 3 到 4 篇', '开展前第 3、2 周加量', ['第 3 周：2 篇图集 + 1 篇文章', '第 2 周：3 篇图集 + 1 篇文章'], ''],
+        ['2027-04-14', '2027-04-20', '每天 1 篇', '开展前一周每天发', ['5 个工作日每天都发'], ''],
+        ['2027-04-21', '2027-04-23', '每天 7 到 8 篇', '展会期间最高频', ['个人微信发满', '企业微信挑最重要的 3 条'], '']
+      ]},
+    { id: 'sms', name: '短信',
+      goal: '到场 1,500 人以上（去年 1,445 人）。名单扩大后能到多少，1 月盘完名单定。',
+      why: '去年发了 12 轮，花 15.5 万，2,874 人注册、1,445 人到场，一半的人来了。每来一个人 107 元，是花钱的来源里最便宜的。',
+      who: '统筹；技术（自动剔除、短链接）',
+      kpi: '每轮的点击、注册和到场',
+      dos: [
+        ['先发来过的人', '2025、2026 年到过场的观众是最值钱的名单。写法：「去年你来过 FBIF，今年 4 月 21 日见」。'],
+        ['节奏按去年', '开展前约 4 周起催注册，每 4 到 5 天一轮；开展前一周和当天催到场。'],
+        ['系统自动分人', '发之前自动剔除已经注册的人；已注册的只收到场提醒。'],
+        ['一句话说完', '3 秒内让人决定来不来。按人群发不同版本：渠道、品牌、代工、付费票观众。'],
+        ['每轮至少两组文案对比', '各用各的短链接，看哪组点击和注册多。'],
+        ['测跳转', '短链接先到网页再进小程序，还是直接打开小程序，比哪种流失少。']
+      ],
+      steps: [
+        ['2027-01-04', '2027-01-29', '名单收集、清洗', '名单备好', ['收齐全公司手机号，去空号、去重', '盘出 2025、2026 年到过场的有多少人'], '清洗好的名单'],
+        ['2027-03-25', '2027-04-16', '催注册', '按去年节奏催注册', ['每 4 到 5 天一轮', '每轮至少两组文案对比', '发前系统剔除已注册的人'], '每轮点击和注册'],
+        ['2027-04-14', '2027-04-21', '催到场', '只发已注册的人', ['付费观众写「你还有 X 个品牌权益没激活」'], ''],
+        ['2027-04-21', '2027-04-23', '入场券短信', '第一次进场自动发一条', ['只发一次'], '']
+      ]},
+    { id: 'remind', name: '催到场',
+      goal: '多来约 2,000 人。',
+      why: '去年没人系统地做。但数据也说明了它的上限：把早报名的人都提醒到位，投放来的人最多多来约 2,000（见「先算账」）。所以做成自动的，不占人。',
+      who: '系统自动发；观展票群的负责人待定（原同事休产假）',
+      kpi: '收到提醒的人和没收到的，到场率差多少；进群的和没进群的差多少',
+      dos: [
+        ['自动提醒为主', '注册成功页请观众关注服务号；服务号和短信在开展前一周、前一天、当天发入场信息。'],
+        ['观展票群为辅', '只放已注册的人，自愿进。注册成功页放入口，点对点再群发一次邀请，不逐个核对谁进了群。'],
+        ['群里只推能多给一个来现场理由的内容', '选品手册、展商新品、看展路线海报、入场须知。每条先问：看完会不会更想来？不会就不发。'],
+        ['付费观众单独提醒', '「你还有 X 个品牌权益没激活，到场才能领」。'],
+        ['朋友圈配合', '开展前一周和展会期间发现场亮点、入场须知。'],
+        ['不用广告催到场', '投放和小红书只负责邀人注册；催到场靠服务号、短信、群和朋友圈。']
+      ],
+      steps: [
+        ['2027-01-04', '2027-02-05', '建群、备内容', '能推的东西分好类', ['选品手册、展商新品、看展路线、入场须知', '注册成功页放服务号和进群入口', '写好服务号和短信的提醒模板'], '内容库、提醒模板'],
+        ['2027-02-15', '2027-04-13', '承接已注册观众', '只推有用的', ['每条先问：看完会不会更想来'], ''],
+        ['2027-04-14', '2027-04-23', '集中催到场', '开展前一周到展会期间', ['服务号和短信：前一周、前一天、当天', '群里发路线、活动、入场须知'], '提醒过和没提醒过的到场率差']
+      ]},
+    { id: 'paid', name: '付费票和品牌券',
+      goal: '今年第一次试，不计入 4 万的保底。看付费观众的到场率比免费的高多少。',
+      why: '逻辑是付了钱的人更把这张票当回事。这是参考别的展会的经验，我们自己没验证过，效果不好明年再调。没到场自动退款，观众没有损失。',
+      who: 'BD（谈券）；技术；财务（退款、开票）；票务（条款和闸机）',
+      kpi: '付费观众的到场率；券的兑换数；展后客诉数',
+      dos: [
+        ['12 月把品牌权益清单交给 BD', '先给清单，再谈数量。2 月前品牌书面确认券数。'],
+        ['一个证件号一张票，本人到场才发券', '防刷单。'],
+        ['兑券、退款、开票都放到会后和线上', '不给现场和会前加工作量。'],
+        ['规则写进购买页', '到没到场以闸机记录为准；申诉期到展后 15 天。']
+      ],
+      steps: [
+        ['2026-12-01', '2026-12-31', '权益清单交 BD', '先出清单', ['老板确认今年做', '权益清单交 BD'], '品牌权益清单'],
+        ['2027-01-04', '2027-01-29', 'BD 谈券、书面确认数量', '2 月前数量写进合同', ['一人一码的自营券码', '指定售后对接人', '找相熟品牌要不限份数的券'], '书面确认的券'],
+        ['2027-02-01', '2027-02-12', '券入库、规则上线', '购买页规则写全', ['客诉规则、申诉期、证件不通用写进购买页'], ''],
+        ['2027-02-15', '2027-04-20', '售票', '盯着券够不够', ['选券页排序按和 BD 定的规则'], ''],
+        ['2027-04-21', '2027-04-23', '入场发券', '第一次进场马上发', ['问题在签到处解决', '出口放提示牌'], ''],
+        ['2027-04-24', '2027-05-08', '退款、开票、申诉期', '会后线上处理', ['没到场自动退款', '申请开票时填邮箱', '服务号客服入口引到品牌售后'], '退款和开票完成']
+      ]},
+    { id: 'data', name: '注册和数据',
+      goal: '2-05 前注册小程序上线，所有注册进一张总表。',
+      why: '去年两张表各记各的，同一个人能领好几张票，数对不上，也没法自动分出谁已经注册。今年的自动剔除、自动提醒、每周名单都靠这张表。',
+      who: '统筹和技术',
+      kpi: '重复注册数；每周注册数和往年同期比',
+      dos: [
+        ['一张总表', '一个证件号一张票；在任何一个系统都能查到这张票。'],
+        ['每个入口带编号', '细到供应商、广告组、素材、微信号。'],
+        ['注册只收最必要的', '见下面「注册时收什么」。'],
+        ['每周对照往年曲线', '看现在正不正常，并推到开展能有多少人。'],
+        ['小程序用谁的', '见「卡住的事」第 3 条。']
+      ],
+      steps: [
+        ['2026-12-01', '2026-12-31', '定系统、一张总表的做法', '定谁来做', ['小程序用谁的', '一个证件号一张、各系统都查得到'], '技术方案'],
+        ['2027-01-04', '2027-02-05', '小程序开发上线', '春节前上线', ['核对证件和本人、手机号验证、公司名、职位搜索', '每个入口带编号', '查票页、每周名单'], '上线的注册小程序'],
+        ['2027-02-15', '2027-04-23', '每周对照往年曲线', '看正不正常', ['低于往年就补量或调方向', '已注册名单给短信和投放'], '每周数据']
+      ]}
+  ];
+  const MS = [
+    ['2026-12-31', '权益清单交 BD'], ['2027-01-15', '供应商签完'], ['2027-01-29', '品牌书面确认券数'], ['2027-02-06', '春节'],
+    ['2027-02-15', '投放冷启'], ['2027-03-01', '自己邀人全面铺开'], ['2027-03-31', '淘汰 1 家供应商'], ['2027-04-05', '清明'], ['2027-04-10', '不做新素材'],
+    ['2027-04-21', '开展'], ['2027-05-08', '申诉期截止']
+  ];
+
+  /* ---------- 甘特图 ---------- */
+  const T0 = Date.UTC(2026, 11, 1), T1 = Date.UTC(2027, 5, 1);
+  const day = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const gantt = document.getElementById('gantt');
+  const canvas = document.createElement('canvas').getContext('2d');
+  function textW(t) { canvas.font = `400 12px ${getComputedStyle(document.body).fontFamily}`; return canvas.measureText(t).width; }
+  function pack(items) {
+    const ends = [];
+    items.forEach(it => {
+      let k = ends.findIndex(e => e <= it.x - 4);
+      if (k < 0) { k = ends.length; ends.push(0); }
+      ends[k] = it.x + it.w; it.lane = k;
+    });
+    return Math.max(ends.length, 1);
+  }
+  let gw = 0;
+  function drawGantt() {
+    if (gantt.offsetParent === null) return;
+    const total = Math.max(gantt.parentElement.clientWidth - 4, 1080);
+    const W = total - 120;
+    if (W === gw && gantt.childElementCount) return;
+    gw = W;
+    const X = s => (day(s) - T0) / (T1 - T0) * W;
+    const deco = () => {
+      let s = '';
+      for (let m = 1; m < 6; m++) { const x = (Date.UTC(2026, 11 + m, 1) - T0) / (T1 - T0) * W; s += `<div class="g-vline" style="left:${x}px"></div>`; }
+      s += `<div class="g-band" style="left:${X('2027-04-21')}px;width:${X('2027-04-24') - X('2027-04-21')}px"></div>`;
+      s += `<div class="g-key" style="left:${X('2027-02-06')}px"></div><div class="g-key" style="left:${X('2027-04-05')}px"></div>`;
+      return s;
+    };
+    let html = '<div class="g-row g-head"><div class="g-label"></div><div class="g-track">';
+    for (let i = 0; i < 6; i++) {
+      const x = (Date.UTC(2026, 11 + i, 1) - T0) / (T1 - T0) * W;
+      const m = i === 0 ? 12 : i;
+      html += `<div class="g-month" style="left:${x}px">${i === 0 ? '2026 年 ' : ''}${i === 1 ? '2027 年 ' : ''}${m} 月</div>`;
+    }
+    html += '</div></div>';
+    const mi = MS.map(([d, t]) => ({ x: X(d) - 5, w: textW(d.slice(5) + ' ' + t) + 26, d, t }));
+    const ml = pack(mi);
+    html += `<div class="g-row"><div class="g-label semi">关键日期</div><div class="g-track" style="height:${ml * 28 + 12}px">${deco()}`;
+    mi.forEach(it => { html += `<div class="g-ms" style="left:${it.x}px;top:${6 + it.lane * 28}px"><i></i><span class="d">${it.d.slice(5)}</span><span>${it.t}</span></div>`; });
+    html += '</div></div>';
+    TASKS.forEach(task => {
+      const items = task.steps.map(([a, b, t]) => { const x = X(a), bw = Math.max(X(b) - X(a) + W / 182, 8); return { x, bw, w: Math.max(bw, textW(t) + 18), t, a, b }; });
+      const n = pack(items);
+      html += `<div class="g-row"><div class="g-label semi">${task.name}</div><div class="g-track" style="height:${n * 30 + 12}px">${deco()}`;
+      items.forEach(it => { html += `<div class="g-bar" title="${it.a} 至 ${it.b}　${it.t}" style="left:${it.x}px;top:${6 + it.lane * 30}px;width:${it.bw}px"><span>${it.t}</span></div>`; });
+      html += '</div></div>';
+    });
+    gantt.innerHTML = html;
+  }
+  new ResizeObserver(() => { gw = 0; drawGantt(); }).observe(gantt.parentElement);
+
+  /* ---------- 卡住的事 ---------- */
+  // [标题, 卡在哪, [[做法, 代价和条件]], 建议, 还没验证]
+  const hards = [
+    ['微信好友和手机号对不上',
+      '库里有客户的微信，也有手机号，但两边对不上。群发时分不出谁已经注册，也不知道哪些客户还没加好友。个人微信不能导出好友的手机号。换个问法：30 万好友不需要全对上，要分清的只有下面几种场合。',
+      [['群发全部好友：发一条谁收到都说得通的消息，「FBIF 2027 4 月 21 日开展，点这里看你的入场信息，还没领票的可以直接领」。已注册的点开看到门票，没注册的直接领', '技术做一个查票页'],
+       ['追重点客户：不从微信出发，从客户名单出发。每周拿名单上的手机号去总表查，给每位销售一张「我的客户里谁还没注册」的单子，销售自己在微信里找人', '名单里要有手机号；每周出一次单子'],
+       ['还没加好友的客户：同一张单子里标出来，先发短信；重点的由销售按手机号加好友', '去年的数据：一个号一天约 100 个申请，通过率最高 40% 多'],
+       ['以后不再多出对不上的人：每个号一条带编号的链接；新加的好友备注「姓名 | 公司 | 手机号」', '各号负责人要养成习惯']],
+      '四条都做。前两条解决今年的事，后两条让明年不再有这个问题。',
+      '重点客户名单里有手机号的占多少。'],
+    ['30 万好友发 3 轮，时间不够',
+      '全部一对一发 3 轮约要 938 人·天。3-01 到 4-20 只有 36 个工作日，销售还要卖参会。',
+      [['一对一只发重点客户里还没注册的', '靠上一条的每周名单；要追的人一周比一周少'],
+       ['其余好友用微信自带的群发助手，每批最多 200 人', '每批要几分钟，待实测'],
+       ['第一轮靠群发和朋友圈告诉所有人；第三轮由各号负责人自己决定发不发', '—'],
+       ['先去掉不同账号里重复的好友', '1 月盘点账号时一起做']],
+      '都做。细账见「每条线怎么干」里的点对点。',
+      '群发助手每批实际要几分钟；30 万里重复的好友有多少。'],
+    ['A 家想让我们全用他们的小程序，条件又说不清',
+      'A 家说不用他们的小程序就不合作，至今没给完整报价，我们要给什么、能换回什么也说不清。他们给的案例数字好：同类展会每个注册 40 到 50 元（他们自己说的，没有核实）。全用他们的，注册数据先进他们的系统，又回到去年两张表对不上的老问题；全不用，可能丢掉这一家。12-11 已向广告平台直客确认：我们自己的小程序可以直接把注册结果告诉广告平台，不必经过 A 家。',
+      [['全用 A 家的小程序', '三家的数据都先进 A 家；付费票、一人一张都要在他们那边重做；报价不明'],
+       ['全用我们自己的小程序', '数据都在自己手里；A 家可能不合作'],
+       ['分开跑，同一个终点：A 家的预算用 A 家的小程序，但注册数据实时推到我们总表，由我们查重、出票；另两家用我们自己的小程序', 'A 家要同意实时推数据（他们 9 月说过可以推到客户的系统）；技术要做一个接收接口'],
+       ['开会前先让对方把条件写下来：发一张对照表请他们填，他们出什么（小程序、问卷打分、转发裂变）、我们出什么（预算、素材、名单、数据）、每一项怎么收费、数据归谁', '填不出来或不肯填的那几格，就是要谈的地方，不用再当面猜']],
+      '第三种，加第四条的对照表。把「用谁的小程序」从各说各的，变成一次对照：3 月底用同一把尺子比三家的专业观众注册成本和审核通过率，展后比到场率。A 家的做法好就学过来，不好 3 月底就停。',
+      'A 家愿不愿意这样合作，要谈。他们说的「算法」，我们的理解是把注册结果告诉广告平台、让它找相似的人，这一步我们自己的小程序也能做；他们独有的是问卷打分和转发裂变。这个理解要当面确认。要问的细节见「要定的事」。'],
+    ['展商觉得找观众是我们的事',
+      '展商的想法是「我付了钱，找观众是你们的事」。但这条路做到过：2024 年展商赠出 1.4 万张票，有效注册 14,300；2026 年改成基础权益后只赠出 3,300 张，有效注册 2,000。',
+      [['只换说法：「你带来了最好的产品，客户来得越多，越能维系老客户、接触新客户」', '不花钱。但只靠说法不够，去年的结果就是 2,000'],
+       ['恢复排行榜：注册页带赠票功能和实时排行榜，邀得多的展商在官网和公众号露出', '要开发，2 月前上线；露出的位置要老板点头'],
+       ['把邀客放进参展流程：签约时销售就给专属链接和邀请函模板；会前销售挨个打电话推一遍', '占销售的时间，每家几分钟；2026-05-18 总结会上提过这个做法'],
+       ['给展商实在的东西：展后给每家一份「你邀请的客户里谁到场了」的名单；链接里可以挂自家的券，券上标展位号', '名单只含这家展商自己邀来的人；技术要能按专属链接导出']],
+      '后三条一起做，第一条只是口径。目标做回 2024 年的一半，约 7,000 个有效注册。',
+      '2024 年那 1.4 万张是怎么发出去的（每家给多少张、有没有奖励），要问当年经手的同事；排行榜 2 月前能不能做出来。'],
+    ['观众客服没人接',
+      '原来负责的同事休产假。观众的问题会集中在开展前一周和展会三天：怎么入场、信息填错、发票、退款、券怎么用。',
+      [['第一层，观众自己查：查票页（输入手机号看门票）加一页常见问题，放进服务号菜单和注册成功页', '技术做页面；统筹把常见问题写一次'],
+       ['第二层，AI 客服：服务号里按关键词回答，券的问题直接引到对应品牌的售后', '维护一张品牌售后清单；AI 客服用哪家待定'],
+       ['第三层，人工只接 AI 答不了的：平时一位同事每天看一次；开展前一周到展会结束约 10 天，排 2 位同事轮值', '要老板定人；工作量待实测'],
+       ['观展票群只推现成内容，不在群里答疑，群公告写明「有问题去服务号问」', '群里不用专人盯']],
+      '四条一起做。这样要老板定的只剩两件：平时谁兼管，开展前后谁轮值。催到场最多多来约 2,000 人，也说明这块不值得占一个专人。',
+      '转到人工的问题一天有多少条；AI 客服选哪家。'],
+    ['群发会不会连累其他账号',
+      '一个号被限制，用同一台手机、同一个实名的号可能一起受影响。',
+      [['群发用的号和销售自己的号分开，各用各的手机', '要多备手机和号'],
+       ['只用微信自带的群发助手，不用外挂', '慢一些，但安全'],
+       ['文字和海报分开发，先小批量试', '—']],
+      '三条都做，1 月盘点账号时就分好。',
+      ''],
+    ['素材被平台判成重复，限流甚至封掉',
+      '去年效果最好的是横图，但横图最容易被判重复，有一套素材直接被封。好素材想多用，又不能长得一样。',
+      [['同一个卖点换画面：换构图、换主图、换文案结构，不是同一张图改几个字', '设计的工作量变大'],
+       ['用九宫格做备用：九张小图换一下排列就是一套新素材。去年九宫格不容易被判重复，也带来 600 多个注册', '单套效果不如横图'],
+       ['多开账户，分散着投', '1 月提前开户']],
+      '三条都做。4-10 之后不做新素材，所以 3 月底前要攒够不重复的好素材。',
+      '平台到底按什么判重复，问三家供应商。'],
+    ['想让不同的人看到不同的内容',
+      '品牌老板、渠道的采购、代工厂在意的事不一样，同一条广告打不动所有人。',
+      [['把公司客户库里的手机号按身份分成几包（品牌高层、渠道、代工），上传到广告平台，一包配一类内容', '客户库里要有身份标签；每包最少多少人，待问'],
+       ['让内容自己筛人：文案直接点名，比如「选品官」「品牌创始人」。点的人对了，广告平台会去找更多像他的人', '不用额外开发'],
+       ['按地点投：食品工厂和零售总部的办公地址', '地址要另外收集']],
+      '前两条先做，第三条看精力。',
+      '客户库里有没有身份标签；广告平台的人群上传怎么接、每包最少多少人。'],
+    ['不知道高层是从哪条广告来的',
+      '往年只知道一个人来自投放，不知道是哪条广告、哪张图。找不到带来高层的那张图，就没法多投。',
+      [['每条广告的链接带编号：供应商、广告组、素材', '三家供应商要按同一套规则编号'],
+       ['用注册时填的公司和职位认出高层', '职位改成搜索框后才分得清'],
+       ['每周看一次：高层最多的几条广告加预算，照着再做几套', '每周约半小时']],
+      '都做，编号规则写进合同。',
+      '供应商愿不愿意按我们的规则编号。'],
+    ['代别人买的票，持票人自己看不到、找不回',
+      '一个人给三个同事买票，同事用自己的手机号登录可能看不到票和券。买票的人离职了，同事的券就兑不了。',
+      [['票和券跟着持票人走：持票人用自己的手机号登录就能看到', '技术确认现在的系统能不能做'],
+       ['加一个找回入口：用证件号和手机号找回自己的票', '参考各类应用的「恢复购买」']],
+      '两条都做，付费票上线前必须有。',
+      '现在的系统能不能做，等技术评估。']
+  ];
+  const tbl2 = (h1, h2, rows) => `<table class="tbl"><thead><tr><th>${h1}</th><th>${h2}</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><td>${a}</td><td class="muted">${b || '—'}</td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('hards').innerHTML = hards.map(([t, why, opts, pick, check], i) =>
+    `<div class="card hcard"><div class="h-l"><div class="card-title">${i + 1}. ${t}</div><p>${why}</p>
+      <div class="sec"><p class="cap">建议</p><p>${pick}</p></div>
+      ${check ? `<div class="sec"><p class="cap">还没验证</p><p>${check}</p></div>` : ''}</div>
+      <div class="h-r">${tbl2('做法', '代价和条件', opts)}</div></div>`).join('');
+
+  /* ---------- 今年的新做法 ---------- */
+  const ideas = [
+    ['4 万的账配了检查点', '2 月底看专业观众的注册成本，3-12 和 3 月底看自己邀人的量，不够就按预案补。', '每个检查点离目标差多少'],
+    ['从名单反查重点客户', '每周给每位销售一张「我的客户里谁还没注册」的单子，不用再对微信和手机号。', '重点客户里已注册的比例'],
+    ['一条谁收到都说得通的消息', '点对点不用先查表：已注册的看门票，没注册的直接领。', '点开率、注册数'],
+    ['客户老板转一句话', '给重点客户的老板一条公司专属链接。2025 年一家品牌只要了一个二维码，公司来了将近 100 人。', '每家公司到场人数'],
+    ['展商邀客排行榜', '邀得多的展商在注册页、官网和公众号露出，露出就是广告位。', '每家展商邀了多少、来了多少'],
+    ['展后给展商一份到场名单', '「你邀请的客户里谁到场了」。展商自己拿不到这个，也是明年继续邀客的理由。', '展商邀客的有效注册数'],
+    ['让供应商先把条件写下来', '开会前发一张对照表请对方填：各出什么、怎么收费、数据归谁。', '报价和数据归属有没有写清'],
+    ['只把审核通过的人报给广告平台', '让广告平台去找更像专业观众的人（待广告平台直客确认）。', '投放来的专业观众到场率'],
+    ['九宫格做横图的备用', '九张小图换一下排列就是一套新素材，不容易被判重复。', '被限流的次数'],
+    ['先给来过的人发短信', '「去年你来过 FBIF，今年 4 月 21 日见」。', '老观众短信的注册和到场'],
+    ['「你还有 X 个品牌权益没激活」', '提醒付费观众：不到场，权益就没了。既是发券提醒，也是催到场。', '收到提醒的付费观众到场率'],
+    ['朋友圈文案按注册数排名', '每条文案配带编号的链接，下周多用排前面的写法。', '每条文案的注册数'],
+    ['客服分三层', '观众自己查、AI 客服、人工只接 AI 答不了的。券的问题直接引到品牌售后。', '转人工的比例'],
+    ['出口提示牌', '出场前把门票和券的问题在场内解决，会后客诉更少。', '展后客诉数'],
+    ['公众号和服务号直接邀请', '开公开赠票，用第一人称邀请粉丝来现场。', '公众号和服务号带来的注册数']
+  ];
+  document.getElementById('ideas').innerHTML = ideas.map(([t, how, kpi]) =>
+    `<div class="card"><div class="card-title">${t}</div>
+      <div class="sec"><p>${how}</p></div>
+      <div class="sec"><p class="cap">看什么数</p><p>${kpi}</p></div></div>`).join('');
+
+  /* ---------- 请老板定 ---------- */
+  // [标题, 背景, [[选法, 会怎样]]（第一项是建议）, 不定会卡住谁]
+  const asks = [
+    ['目标怎么说',
+      '注册 6 万要到场 4 万，需要 67% 的人来。2025 年是 55%，2026 年是 43%。今年的主力也从投放换成我们自己邀人。',
+      [['「专业观众注册约 7.2 万，到场 4 万」', '整体到场率约 56%，和 2025 年主要靠赠票时差不多'],
+       ['保持「注册 6 万，到场 4 万」', '到场率要比 2025 年再高 12 个点']],
+      '各条线的分目标。12 月要定。'],
+    ['消费者票和付费票，一起定',
+      '去年消费者注册 15,873 人，到场 3,448 人：投放带来的 13,986 人只来了 2,312 人，自己找来的 1,887 人来了 1,136 人。付费票是今年新试的，逻辑参考别的展会，我们自己没验证过：付了钱、选了品牌券的人更想来；本人到场才发券，没到场自动退款。票价【XX】元，只设一个价。',
+      [['取消消费者票，想来的消费者买付费票', '4 万全靠专业观众，缺口从 1.4 万变成 1.7 万；广告不再为消费者花钱；买付费票来的人照样算到场，账里先按 0 算'],
+       ['保留消费者票，但广告不推', '自己找来的消费者还能领，按去年约多 1,100 人到场；小程序要多留一种票'],
+       ['和去年一样，不做付费票', '投放四成的注册还会是消费者']],
+      '小程序做几种票、广告推什么、BD 12 月底拿权益清单去谈券。12 月要定。'],
+    ['各部门按周配合自己邀人',
+      '今年的主力是我们自己邀人。3 月和 4 月要销售、销售助理、市场各组按周发消息、追重点客户、推展商邀客，而销售同时还在卖参会。全公司合计的工作量：群发每轮约 6 人·天；一对一追重点客户第一轮约 31 人·天（按 3 万人估），之后每周变少。都是估算，1 月盘点和实测后修正。',
+      [['老板在会上明确：3-01 起各部门按排期配合', '统筹每周出名单、话术和链接，各部门只管发'],
+       ['只做群发和朋友圈，不追重点客户', '省下一对一的约 31 人·天；多出来的 2 万注册没有把握']],
+      '「我们自己邀来的」这 2.8 万到场。3-01 前要定。'],
+    ['销售助理的观众邀请激励',
+      '前几年没达标，所以一直没发过。今年有人提出要设。今年每个号都有带编号的链接，第一次能算到人。',
+      [['按每个人的链接带来的到场人数算，每个到场【XX】元', '参考：去年投放每来一个人 214 元，短信 107 元。举例：每人 10 元、一共带来 1 万人到场，就是 10 万'],
+       ['团队达标了一起发', '好算，但分不出谁做得多'],
+       ['不设', '和往年一样']],
+      '3-01 第一轮点对点开始前要说清。'],
+    ['展商邀客，给展商什么好处',
+      '2024 年展商赠出 1.4 万张票，有效注册 14,300；2026 年改成基础权益后只有 2,000。做法见「卡住的事」第 4 条。',
+      [['恢复排行榜，邀客排前面的展商在官网、公众号露出；展后给每家展商自己邀客的到场名单', '排行榜 1 月开发；露出的位置和名额【XX】请老板定'],
+       ['只做排行榜，不给额外露出', '不占宣传资源；展商的动力小一些'],
+       ['和去年一样，只当基础权益', '去年的结果是 2,000']],
+      '排行榜 1 月开发，销售 3-01 起推。1 月上旬要定。'],
+    ['小红书做多少',
+      '去年小红书花 17 万，来了 1,237 人，每来一个人 138 元，比微信的 251 元便宜；但量小，要单独做内容、多管一家。这 1,237 人里专业观众占多少，还没查。',
+      [['只开 AI 客服，把人引到企业微信，约 1 元一个人；用工具同步发内容，不花钱推。12 月先查去年小红书来的人里专业观众占多少，占多数就改成保留约 17 万', '省精力；先查再定，不会白白放掉一个比微信便宜的来源'],
+       ['直接保留约 17 万继续投', '单价划算；多一家要管；钱从 200 万里出']],
+      '供应商合同里含不含小红书（1-15 签完）。1 月上旬要定。'],
+    ['注册小程序用谁的',
+      '背景见「卡住的事」第 3 条。请老板定的是原则。',
+      [['所有注册数据必须实时进我们自己的总表；自己的小程序为主，A 家的预算用 A 家的做对照', '3 月底用同一把尺子比三家'],
+       ['全用自己的', 'A 家可能不合作'],
+       ['全用 A 家的', '数据先进 A 家，报价不明']],
+      '技术 1 月开发，2-05 前上线。12 月要定。'],
+    ['观众客服谁来接',
+      '原来负责的同事休产假。做法见「卡住的事」第 5 条：观众自己查、AI 客服、人工只接 AI 答不了的。',
+      [['平时指定一位同事兼管；开展前一周到展会结束约 10 天，再排 2 位同事轮值', '工作量待实测'],
+       ['找一位同事专门接', '能做细，但占一个人']],
+      '观展票群、AI 客服、品牌售后清单。1 月上旬要定。'],
+    ['200 万包不包括这几笔',
+      '200 万是投放预算，去年短信的 15.5 万算在里面。今年还会多出几笔：销售助理激励、小程序和排行榜的开发、AI 客服。',
+      [['200 万只算投放和短信；激励、开发、AI 客服另算', '「投放和短信约 1 万人」这笔账不变'],
+       ['都算在 200 万里', '投放能用的钱变少，「投放和短信约 1 万人」要往下调']],
+      '投放预算怎么分、合同金额。12 月要定。']
+  ];
+  document.getElementById('asks').innerHTML = asks.map(([t, bg, opts, block], i) =>
+    `<div class="card hcard"><div class="h-l"><div class="card-title">${i + 1}. ${t}</div><p>${bg}</p>
+      <div class="sec"><p class="cap">不定会卡住</p><p>${block}</p></div></div>
+      <div class="h-r"><table class="tbl"><thead><tr><th>选法</th><th>会怎样</th></tr></thead><tbody>${opts.map(([a, b], k) => `<tr><td>${a}${k === 0 && opts.length > 1 ? '<span class="pick">建议</span>' : ''}</td><td class="muted">${b}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
+
+  /* ---------- 每条线怎么干 ---------- */
+  const taskNav = document.getElementById('task-tabs');
+  const taskView = document.getElementById('task-view');
+  const taskTime = document.getElementById('task-time');
+  const linesPage = document.getElementById('p-lines');
+  const tSel = taskNav.querySelector('.sel'), tHl = taskNav.querySelector('.hl');
+  TASKS.forEach(t => {
+    const b = document.createElement('button');
+    b.setAttribute('role', 'tab');
+    b.dataset.t = t.name;
+    b.dataset.tid = t.id;
+    b.innerHTML = `<span>${t.name}</span>`;
+    taskNav.appendChild(b);
+  });
+  const taskBtns = [...taskNav.querySelectorAll('button')];
+  function placeTaskSel() {
+    if (taskNav.offsetParent === null) return;
+    place(tSel, taskBtns.find(b => b.dataset.tid === curTask));
+  }
+  const ul = arr => `<ul class="dot-list">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  function byMonth(steps) {
+    const m = new Map();
+    [...steps].sort((x, y) => x[0].localeCompare(y[0])).forEach(st => {
+      const k = st[0].slice(0, 7);
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(st);
+    });
+    return [...m];
+  }
+  function showTask(tid, push) {
+    const task = TASKS.find(t => t.id === tid) || TASKS[0];
+    curTask = task.id;
+    taskBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tid === task.id)));
+    taskView.innerHTML = `
+      <div class="block">
+        <div class="body grid2">
+          <div class="card"><div class="card-title">目标</div><p class="goal">${task.goal}</p><p class="muted goal-why">${task.why}</p></div>
+          <div class="card aud"><dl><dt>谁来做</dt><dd><p>${task.who}</p></dd><dt>看什么数</dt><dd><p>${task.kpi}</p></dd></dl></div>
+        </div>
+      </div>
+      <div class="block">
+        <h2>怎么做</h2>
+        <div class="body card"><ol class="dos">${task.dos.map(([a, b]) => `<li><span class="semi">${a}</span>${b ? `<span class="sub-line">${b}</span>` : ''}</li>`).join('')}</ol></div>
+      </div>`;
+    linesPage.querySelectorAll('.line-extra').forEach(el => el.hidden = el.dataset.line !== task.id);
+    taskTime.innerHTML = `
+      <div class="block">
+        <h2>时间表</h2>
+        <div class="body card tlist">
+          <div class="trow thead cap"><div>时间</div><div>要完成什么</div><div>怎么做</div><div>交什么</div></div>
+          ${byMonth(task.steps).map(([mk, rows]) =>
+            `<div class="tmonth">${mk.slice(0, 4)} 年 ${Number(mk.slice(5))} 月</div>` +
+            rows.map(([a, b, , what, how, out]) =>
+              `<div class="trow"><div class="t-time">${a === b ? a.slice(5) : `${a.slice(5)} 至 ${b.slice(5)}`}</div><div class="t-what">${what}</div><div class="t-how">${ul(how)}</div><div class="t-out">${out || '—'}</div></div>`).join('')).join('')}
+        </div>
+      </div>`;
+    if (push) history.replaceState(null, '', `#lines/${task.id}`);
+    requestAnimationFrame(() => { placeTaskSel(); onRouteChange(); buildToc(); });
+  }
+  taskBtns.forEach(b => {
+    b.addEventListener('click', () => showTask(b.dataset.tid, true));
+    b.addEventListener('pointerenter', () => { place(tHl, b); tHl.style.opacity = b.getAttribute('aria-selected') === 'true' ? 0 : 1; });
+  });
+  taskNav.addEventListener('pointerleave', () => tHl.style.opacity = 0);
+  taskNav.addEventListener('keydown', e => {
+    const i = taskBtns.findIndex(b => b.getAttribute('aria-selected') === 'true');
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const n = taskBtns[(i + (e.key === 'ArrowRight' ? 1 : taskBtns.length - 1)) % taskBtns.length];
+      n.focus(); showTask(n.dataset.tid, true);
+    }
+  });
+
+  /* ---------- 飞书式修订模式 ---------- */
+  const STORE_KEY = 'fbif2027_revisions_v16';
+  const PAGE_NAMES = { acct: '先算账', path: '观众的路', lines: '每条线怎么干', hard: '卡住的事', ask: '要定的事', plan: '排期' };
+  const REV_SEL = 'li, .cell:not(.empty):not(:has(p)), .cell p, .t-what, .t-how:not(:has(li)), .t-out:not(:has(li)), .t-meta p, .card > p:not(.cap), .qa .segs p, .qa > p:not(.cap), .aud dd:not(:has(p)), .aud dd p, .node p:not(.cap), .week p, .phase-strip p, .formula p, .month-cards .got p:not(.cap), .tbl td:not(:has(p)), .h-l > p, .rule > p, .goal, .goal-why';
+  let revMode = false, revFilter = 'all', revList = [], draft = null, justSelectedAt = 0;
+
+  const btnMode = document.getElementById('btn-rev-mode');
+  const lblMode = document.getElementById('rev-mode-label');
+  const btnList = document.getElementById('btn-rev-list');
+  const elCount = document.getElementById('rev-count');
+  const pop = document.getElementById('rev-pop');
+  const popBar = document.getElementById('rev-pop-bar');
+  const popForm = document.getElementById('rev-pop-form');
+  const popQuote = document.getElementById('rev-pop-quote');
+  const inpNew = document.getElementById('rev-input-new');
+  const inpMemo = document.getElementById('rev-input-memo');
+  const drawer = document.getElementById('rev-drawer');
+  const mask = document.getElementById('rev-mask');
+  const listEl = document.getElementById('rev-list');
+  const summaryEl = document.getElementById('rev-summary');
+  const toastEl = document.getElementById('toast');
+
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  let toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+  function nowStr() {
+    const d = new Date(), z = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  }
+  function loadRevs() {
+    try { const raw = localStorage.getItem(STORE_KEY); revList = raw ? JSON.parse(raw) : []; if (!Array.isArray(revList)) revList = []; } catch { revList = []; }
+  }
+  function saveRevs() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(revList)); } catch {}
+    updateBadges();
+  }
+  function getPageRoot() {
+    return document.getElementById('p-' + curPage);
+  }
+  function scopeKey() {
+    return curPage === 'lines' ? `lines/${curTask}` : curPage;
+  }
+  function scopeLabel() {
+    if (curPage === 'lines') {
+      const t = TASKS.find(x => x.id === curTask);
+      return `每条线 · ${t ? t.name : curTask}`;
+    }
+    return PAGE_NAMES[curPage] || curPage;
+  }
+  function indexScope() {
+    const root = getPageRoot();
+    if (!root) return [];
+    const sk = scopeKey();
+    const els = [...root.querySelectorAll(REV_SEL)].filter(el => !el.closest('.thead') && el.textContent.trim().length > 0);
+    els.forEach((el, i) => {
+      el.setAttribute('data-rev-el', '1');
+      el.dataset.revKey = `${sk}::${i}`;
+      if (el.dataset.rawHtml === undefined) {
+        el.dataset.rawHtml = el.innerHTML;
+        el.dataset.rawText = el.textContent;
+      }
+    });
+    return els;
+  }
+  function applyRevisions() {
+    const els = indexScope();
+    const sk = scopeKey();
+    const map = new Map();
+    revList.forEach(r => {
+      if (r.scope !== sk || r.status === 'rejected') return;
+      if (!map.has(r.key)) map.set(r.key, []);
+      map.get(r.key).push(r);
+    });
+    els.forEach(el => {
+      if (el.dataset.rawHtml !== undefined) el.innerHTML = el.dataset.rawHtml;
+      const items = map.get(el.dataset.revKey);
+      if (!items || !items.length) return;
+      const raw = el.dataset.rawText || el.textContent;
+      // 计算每个修订在纯文本里的起止区间，避免重叠冲突
+      const ranges = [];
+      items.forEach(r => {
+        let s = -1;
+        if (r.quote && r.quote === raw) { s = 0; }
+        else if (r.quote) {
+          const near = typeof r.start === 'number' ? raw.indexOf(r.quote, Math.max(0, r.start - 10)) : -1;
+          s = near >= 0 ? near : raw.indexOf(r.quote);
+        }
+        if (s < 0) return;
+        const e = s + r.quote.length;
+        if (ranges.some(x => !(e <= x.s || s >= x.e))) return;
+        ranges.push({ s, e, r });
+      });
+      if (!ranges.length) return;
+      ranges.sort((a, b) => a.s - b.s);
+      let out = '', pos = 0;
+      ranges.forEach(({ s, e, r }) => {
+        out += esc(raw.slice(pos, s));
+        const q = esc(raw.slice(s, e));
+        if (r.status === 'accepted') {
+          if (r.type === 'replace') out += `<span class="rev-note" data-rid="${esc(r.id)}" title="已采纳修订">${esc(r.newText)}</span>`;
+          else if (r.type === 'delete') out += '';
+          else out += q;
+        } else {
+          if (r.type === 'delete') out += `<del class="rev-del" data-rid="${esc(r.id)}" title="建议删除">${q}</del>`;
+          else if (r.type === 'replace') out += `<del class="rev-del" data-rid="${esc(r.id)}" title="原文字">${q}</del><ins class="rev-ins" data-rid="${esc(r.id)}" title="建议改为">${esc(r.newText)}</ins>`;
+          else out += `<mark class="rev-note" data-rid="${esc(r.id)}" title="批注：${esc(r.memo || r.newText)}">${q}</mark>`;
+        }
+        pos = e;
+      });
+      out += esc(raw.slice(pos));
+      el.innerHTML = out;
+    });
+  }
+  function updateBadges() {
+    const pending = revList.filter(r => r.status === 'pending').length;
+    const total = revList.length;
+    elCount.textContent = String(total);
+    elCount.hidden = total === 0;
+    if (total === 0) summaryEl.textContent = '还没有修改建议';
+    else summaryEl.textContent = `共 ${total} 条 · 待处理 ${pending} 条 · 已处理 ${total - pending} 条`;
+  }
+  function toggleRevMode(force) {
+    revMode = typeof force === 'boolean' ? force : !revMode;
+    document.body.classList.toggle('rev-on', revMode);
+    btnMode.classList.toggle('btn-pri', revMode);
+    btnMode.classList.toggle('btn-sec', !revMode);
+    lblMode.textContent = revMode ? '修订中 · 退出' : '修订模式';
+    if (!revMode) closePop();
+    else {
+      indexScope();
+      toast('已开启修订模式：划选文字或点任意条目提出建议（⌘+⌥+X 退出）');
+    }
+  }
+  function openPop(rect, el, quote, start, directForm) {
+    const block = el.closest('.block');
+    const h2 = block ? (block.querySelector('h2')?.textContent?.trim() || '') : '';
+    draft = {
+      scope: scopeKey(),
+      scopeLabel: scopeLabel() + (h2 ? ` · ${h2}` : ''),
+      key: el.dataset.revKey,
+      quote,
+      start,
+      type: 'replace'
+    };
+    popQuote.textContent = `原文：${quote}`;
+    inpNew.value = quote;
+    inpMemo.value = '';
+    popForm.hidden = !directForm;
+    popBar.hidden = Boolean(directForm);
+    pop.hidden = false;
+    positionPop(rect);
+    if (directForm) setFormType('replace');
+  }
+  function positionPop(rect) {
+    const pw = Math.min(360, window.innerWidth - 24);
+    const ph = pop.offsetHeight || 56;
+    let left = rect.left + rect.width / 2 - pw / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - pw - 12));
+    let top = rect.bottom + 8;
+    if (top + ph > window.innerHeight - 12) top = Math.max(12, rect.top - ph - 8);
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+  function setFormType(type) {
+    if (!draft) return;
+    draft.type = type;
+    popBar.hidden = true;
+    popForm.hidden = false;
+    if (type === 'replace') {
+      inpNew.hidden = false;
+      inpNew.placeholder = '建议改为…';
+      inpNew.value = draft.quote;
+      inpMemo.placeholder = '补充修改原因（可选）';
+      setTimeout(() => { inpNew.focus(); inpNew.select(); }, 0);
+    } else if (type === 'delete') {
+      inpNew.hidden = true;
+      inpNew.value = '';
+      inpMemo.placeholder = '为什么建议删除（可选，直接提交也可以）';
+      setTimeout(() => inpMemo.focus(), 0);
+    } else {
+      inpNew.hidden = true;
+      inpNew.value = '';
+      inpMemo.placeholder = '写下你的修改意见或问题…';
+      setTimeout(() => inpMemo.focus(), 0);
+    }
+    const r = pop.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 12) pop.style.top = Math.max(12, window.innerHeight - r.height - 12) + 'px';
+  }
+  function closePop() {
+    pop.hidden = true;
+    draft = null;
+  }
+  function submitDraft() {
+    if (!draft) return;
+    const newText = inpNew.value.trim();
+    const memo = inpMemo.value.trim();
+    if (draft.type === 'replace' && (!newText || newText === draft.quote)) {
+      toast('请修改成新的文字，或改为「批注」「建议删除」');
+      return;
+    }
+    if (draft.type === 'comment' && !memo) {
+      toast('请填写批注意见');
+      return;
+    }
+    revList.unshift({
+      id: 'r' + Date.now() + Math.random().toString(36).slice(2, 6),
+      scope: draft.scope,
+      scopeLabel: draft.scopeLabel,
+      key: draft.key,
+      quote: draft.quote,
+      start: draft.start,
+      type: draft.type,
+      newText: draft.type === 'replace' ? newText : '',
+      memo,
+      status: 'pending',
+      time: nowStr()
+    });
+    saveRevs();
+    applyRevisions();
+    renderDrawer();
+    closePop();
+    toast('已记录修改建议');
+  }
+  function renderDrawer(activeId) {
+    updateBadges();
+    const items = revList.filter(r => {
+      if (revFilter === 'pending') return r.status === 'pending';
+      if (revFilter === 'done') return r.status !== 'pending';
+      return true;
+    });
+    if (!items.length) {
+      listEl.innerHTML = `<div class="rev-empty">${revList.length ? '当前筛选下没有记录' : '点右上角「修订模式」，划选文字或点任意条目即可提出修改建议'}</div>`;
+      return;
+    }
+    const statusMap = { pending: '待处理', accepted: '已采纳', rejected: '已拒绝' };
+    const typeMap = { replace: '修改', delete: '删除', comment: '批注' };
+    listEl.innerHTML = items.map(r => {
+      let diff = '';
+      if (r.type === 'delete') diff = `<del class="rev-del">${esc(r.quote)}</del>`;
+      else if (r.type === 'replace') diff = `<del class="rev-del">${esc(r.quote)}</del><ins class="rev-ins">${esc(r.newText)}</ins>`;
+      else diff = `<mark class="rev-note">${esc(r.quote)}</mark>`;
+      const acts = r.status === 'pending'
+        ? `<button type="button" class="btn btn-sec btn-sm" data-ra="jump" data-id="${esc(r.id)}">定位</button>
+           <button type="button" class="btn btn-pri btn-sm" data-ra="accept" data-id="${esc(r.id)}">采纳</button>
+           <button type="button" class="btn btn-sec btn-sm" data-ra="reject" data-id="${esc(r.id)}">拒绝</button>
+           <button type="button" class="btn btn-del btn-sm" data-ra="remove" data-id="${esc(r.id)}">删除</button>`
+        : `<button type="button" class="btn btn-sec btn-sm" data-ra="jump" data-id="${esc(r.id)}">定位</button>
+           <button type="button" class="btn btn-sec btn-sm" data-ra="reset" data-id="${esc(r.id)}">恢复待处理</button>
+           <button type="button" class="btn btn-del btn-sm" data-ra="remove" data-id="${esc(r.id)}">删除</button>`;
+      return `<div class="rev-item${activeId === r.id ? ' active' : ''}" data-card="${esc(r.id)}">
+        <div class="ri-head"><span class="cap">${esc(r.scopeLabel)} · ${typeMap[r.type]} · ${statusMap[r.status]}</span><span class="cap num">${esc(r.time)}</span></div>
+        <div class="ri-diff">${diff}</div>
+        ${r.memo ? `<div class="ri-memo">说明：${esc(r.memo)}</div>` : ''}
+        <div class="ri-acts">${acts}</div>
+      </div>`;
+    }).join('');
+    if (activeId) {
+      const card = listEl.querySelector(`[data-card="${CSS.escape(activeId)}"]`);
+      card && card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  function openDrawer(activeId) {
+    renderDrawer(activeId);
+    drawer.classList.add('open');
+    mask.classList.add('open');
+  }
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    mask.classList.remove('open');
+  }
+  function jumpToRev(id) {
+    const r = revList.find(x => x.id === id);
+    if (!r) return;
+    closeDrawer();
+    show(r.scope, true);
+    setTimeout(() => {
+      const el = document.querySelector(`[data-rev-key="${CSS.escape(r.key)}"]`);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('rev-flash');
+      void el.offsetWidth;
+      el.classList.add('rev-flash');
+    }, 80);
+  }
+  function buildMarkdown() {
+    if (!revList.length) return '';
+    const typeMap = { replace: '修改', delete: '删除', comment: '批注' };
+    const statusMap = { pending: '待处理', accepted: '已采纳', rejected: '已拒绝' };
+    const lines = ['# FBIF 2027 招观统筹全景图 · 修订清单', ''];
+    revList.forEach((r, i) => {
+      lines.push(`${i + 1}. **【${typeMap[r.type]}｜${statusMap[r.status]}】${r.scopeLabel}**`);
+      lines.push(`   - 原文：${r.quote}`);
+      if (r.type === 'replace') lines.push(`   - 改为：${r.newText}`);
+      if (r.memo) lines.push(`   - 说明：${r.memo}`);
+    });
+    return lines.join('\n');
+  }
+
+  // 事件绑定
+  btnMode.addEventListener('click', () => toggleRevMode());
+  btnList.addEventListener('click', () => openDrawer());
+  document.getElementById('rev-close').addEventListener('click', closeDrawer);
+  mask.addEventListener('click', closeDrawer);
+
+  popBar.addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'close') { closePop(); return; }
+    setFormType(act);
+  });
+  document.getElementById('rev-cancel').addEventListener('click', closePop);
+  document.getElementById('rev-submit').addEventListener('click', submitDraft);
+  [inpNew, inpMemo].forEach(el => el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.isComposing && (e.metaKey || e.ctrlKey || el === inpMemo)) {
+      e.preventDefault(); submitDraft();
+    }
+  }));
+
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.altKey && (e.key.toLowerCase() === 'x' || e.code === 'KeyX')) {
+      e.preventDefault(); toggleRevMode();
+    } else if (e.key === 'Escape') {
+      if (!pop.hidden) closePop();
+      else if (drawer.classList.contains('open')) closeDrawer();
+    }
+  });
+
+  // 划选文字提出建议
+  document.querySelector('main').addEventListener('mouseup', e => {
+    if (!revMode || e.target.closest('.rev-pop')) return;
+    const selObj = window.getSelection();
+    if (!selObj || selObj.isCollapsed) return;
+    const text = selObj.toString().trim();
+    if (!text) return;
+    const node = selObj.anchorNode;
+    const el = (node.nodeType === 1 ? node : node.parentElement)?.closest('[data-rev-el]');
+    if (!el) return;
+    const range = selObj.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    const raw = el.dataset.rawText || el.textContent;
+    const start = Math.max(0, raw.indexOf(text));
+    justSelectedAt = Date.now();
+    openPop(rect, el, text, start, false);
+  });
+
+  // 点击已有修订痕打开对应卡片；修订模式下直接点击整条快速修订
+  document.querySelector('main').addEventListener('click', e => {
+    const mark = e.target.closest('[data-rid]');
+    if (mark) { openDrawer(mark.dataset.rid); return; }
+    if (!revMode || Date.now() - justSelectedAt < 250) return;
+    const selObj = window.getSelection();
+    if (selObj && !selObj.isCollapsed && selObj.toString().trim()) return;
+    const el = e.target.closest('[data-rev-el]');
+    if (!el) return;
+    const raw = (el.dataset.rawText || el.textContent).trim();
+    if (!raw) return;
+    openPop(el.getBoundingClientRect(), el, raw, 0, false);
+  });
+
+  document.addEventListener('mousedown', e => {
+    if (!pop.hidden && !e.target.closest('#rev-pop') && !e.target.closest('[data-rev-el]')) closePop();
+  });
+
+  listEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-ra]');
+    if (!b) return;
+    const { ra, id } = b.dataset;
+    const idx = revList.findIndex(x => x.id === id);
+    if (idx < 0) return;
+    if (ra === 'jump') { jumpToRev(id); return; }
+    if (ra === 'accept') revList[idx].status = 'accepted';
+    else if (ra === 'reject') revList[idx].status = 'rejected';
+    else if (ra === 'reset') revList[idx].status = 'pending';
+    else if (ra === 'remove') revList.splice(idx, 1);
+    saveRevs();
+    applyRevisions();
+    renderDrawer();
+  });
+
+  document.getElementById('rev-filters').addEventListener('click', e => {
+    const b = e.target.closest('button[data-f]');
+    if (!b) return;
+    revFilter = b.dataset.f;
+    document.querySelectorAll('#rev-filters button').forEach(x => {
+      x.classList.toggle('btn-pri', x.dataset.f === revFilter);
+      x.classList.toggle('btn-sec', x.dataset.f !== revFilter);
+    });
+    renderDrawer();
+  });
+
+  document.getElementById('rev-copy').addEventListener('click', async () => {
+    const md = buildMarkdown();
+    if (!md) { toast('还没有修订记录'); return; }
+    try {
+      await navigator.clipboard.writeText(md);
+      toast('已复制修订清单，直接粘贴发给 AI 即可');
+    } catch {
+      const ta = document.createElement('textarea'); ta.value = md; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      toast('已复制修订清单');
+    }
+  });
+
+  document.getElementById('rev-export').addEventListener('click', () => {
+    if (!revList.length) { toast('还没有修订记录'); return; }
+    const blob = new Blob([JSON.stringify(revList, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `fbif2027-revisions-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('已导出修订文件');
+  });
+
+  const fileImp = document.getElementById('rev-import-file');
+  document.getElementById('rev-import-btn').addEventListener('click', () => fileImp.click());
+  fileImp.addEventListener('change', () => {
+    const f = fileImp.files[0]; if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const arr = JSON.parse(String(reader.result));
+        if (!Array.isArray(arr)) throw 0;
+        const exist = new Set(revList.map(x => x.id));
+        let added = 0;
+        arr.forEach(x => { if (x && x.id && x.quote && !exist.has(x.id)) { revList.push(x); added++; } });
+        saveRevs(); applyRevisions(); renderDrawer();
+        toast(`已导入 ${added} 条修订`);
+      } catch { toast('文件格式不对，导入失败'); }
+      fileImp.value = '';
+    };
+    reader.readAsText(f);
+  });
+
+  onRouteChange = () => applyRevisions();
+  loadRevs();
+  updateBadges();
+  show(location.hash.slice(1) || 'acct', false);
+  document.fonts && document.fonts.ready.then(() => { place(sel, tabs.find(b => b.getAttribute('aria-selected') === 'true')); placeTaskSel(); gw = 0; drawGantt(); });
+  addEventListener('load', () => { place(sel, tabs.find(b => b.getAttribute('aria-selected') === 'true')); placeTaskSel(); });
+})();
+</script>
+</body>
+</html>
+
