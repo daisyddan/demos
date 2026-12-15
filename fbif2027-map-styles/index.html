@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FBIF 2027 招观方案 版式样张</title>
+<link rel="stylesheet" href="fonts/inter/opsz.css">
+<link rel="stylesheet" href="fonts/noto/wght.css">
+<style>
+:root{
+  --font:"Inter Variable","Noto Sans SC Variable","PingFang SC","Microsoft YaHei",sans-serif;
+  --accent:#2383E2;
+  --bg:#FAFAFA; --card:#FFFFFF; --fg:#171717; --muted:#6B6B6B;
+  --border:rgba(0,0,0,.08); --hover:rgba(0,0,0,.045); --track:rgba(0,0,0,.05);
+  --line:rgba(0,0,0,.22);
+  --sh:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.03);
+  --sh-pop:0 0 0 1px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.12);
+  --soft:color-mix(in srgb,var(--accent) 13%,var(--card));
+  --soft2:color-mix(in srgb,var(--accent) 7%,var(--card));
+  --danger:#D93025;
+  --danger-bg:color-mix(in srgb,var(--danger) 11%,var(--card));
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#171717;--card:#222222;--fg:#EDEDED;--muted:#A3A3A3;--border:rgba(255,255,255,.1);--hover:rgba(255,255,255,.06);--track:rgba(255,255,255,.06);--line:rgba(255,255,255,.28);--sh:0 0 0 1px rgba(255,255,255,.08);--sh-pop:0 0 0 1px rgba(255,255,255,.12),0 10px 28px rgba(0,0,0,.5);--soft:color-mix(in srgb,var(--accent) 26%,var(--card));--soft2:color-mix(in srgb,var(--accent) 14%,var(--card));--danger:#F28B82;--danger-bg:color-mix(in srgb,var(--danger) 18%,var(--card))}
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;background:var(--bg)}
+body{margin:0;color:var(--fg);font:400 13px/20px var(--font);font-variation-settings:"opsz" 14;font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+.wrap{max-width:1480px;margin:0 auto;padding:0 32px}
+.semi{font-weight:550;font-variation-settings:"opsz" 18}
+.cap{font-size:12px;line-height:16px;color:var(--muted)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* 顶栏：冻结 */
+header.top{position:sticky;top:0;z-index:50;background:var(--bg);transition:box-shadow .2s}
+header.top.scrolled{box-shadow:0 1px 0 var(--border)}
+header.top .wrap{padding-top:24px;padding-bottom:12px}
+.head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;padding-top:2px}
+.btn{appearance:none;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:550;font-variation-settings:"opsz" 18;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-pri{background:var(--accent);color:#fff}
+.btn-pri:hover{background:color-mix(in srgb,var(--accent) 90%,#000)}
+.btn-sec{background:var(--track);color:var(--fg)}
+.btn-sec:hover{background:color-mix(in srgb,var(--fg) 10%,var(--bg))}
+.btn-del{background:var(--danger-bg);color:var(--danger)}
+.btn-del:hover{background:color-mix(in srgb,var(--danger) 18%,var(--card))}
+.btn-sm{padding:5px 10px;font-size:12px;line-height:16px;border-radius:7px}
+.btn svg{width:14px;height:14px;flex:none}
+.cnt{font-variant-numeric:tabular-nums;padding:0 5px;border-radius:5px;background:var(--card);color:var(--fg);font-size:11px;line-height:16px}
+.btn-pri .cnt{background:rgba(255,255,255,.22);color:#fff}
+h1{font-size:28px;line-height:34px;font-weight:700;font-variation-settings:"opsz" 25;text-wrap:balance}
+header .cap{margin-top:6px}
+.tabs{position:relative;display:inline-flex;gap:2px;margin-top:16px;padding:3px;border-radius:12px;background:var(--track);max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;z-index:2;appearance:none;border:0;background:none;color:var(--muted);font:inherit;padding:6px 14px;border-radius:9px;cursor:pointer;white-space:nowrap;display:inline-grid}
+.tabs button>span,.tabs button::after{grid-area:1/1}
+.tabs button::after{content:attr(data-t);font-weight:550;font-variation-settings:"opsz" 18;visibility:hidden;height:0;overflow:hidden}
+.tabs button[aria-selected=true]{color:var(--fg);font-weight:550;font-variation-settings:"opsz" 18}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tabs .hl,.tabs .sel{position:absolute;z-index:1;top:3px;bottom:3px;left:0;border-radius:9px;pointer-events:none;transition:transform .32s cubic-bezier(.2,.9,.25,1),width .32s cubic-bezier(.2,.9,.25,1),opacity .15s}
+.tabs .hl{background:var(--hover);opacity:0}
+.tabs .sel{background:var(--card);box-shadow:var(--sh)}
+
+main{padding-top:24px;padding-bottom:64px}
+.page[hidden]{display:none}
+.block+.block{margin-top:32px}
+h2{font-size:16px;line-height:22px;font-weight:550;font-variation-settings:"opsz" 18;text-wrap:balance}
+.block>.cap{margin-top:4px}
+.block>.body{margin-top:16px}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dot-list li{position:relative;padding-left:12px;text-wrap:pretty}
+.dot-list li+li{margin-top:8px}
+.dot-list li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.segs p+p{margin-top:6px}
+.cell p+p,.aud dd p+p{margin-top:6px}
+.sub-line{display:block;margin-top:2px;font-size:12px;line-height:18px;color:var(--muted)}
+.card-title{font-weight:550;font-variation-settings:"opsz" 18}
+.card-title+.cap{margin-top:4px}
+.card .dot-list{margin-top:12px}
+.t-how .dot-list,.t-out .dot-list,.t-meta .dot-list{margin-top:0}
+.t-how .dot-list li+li,.t-out .dot-list li+li,.t-meta .dot-list li+li{margin-top:6px}
+.t-out .dot-list li::before{background:var(--border)}
+
+/* 思维导图 */
+.mind{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:16px 64px;align-items:center}
+.mind svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mind svg path{fill:none;stroke:var(--line);stroke-width:1.2}
+.mind .col{display:flex;flex-direction:column;gap:16px;position:relative;z-index:1}
+.root{position:relative;z-index:1;background:var(--accent);color:#fff;border-radius:12px;padding:20px 18px}
+.root .t{font-size:16px;line-height:22px;font-weight:550;font-variation-settings:"opsz" 18}
+.root p{margin-top:6px}
+.root ul{margin-top:12px}
+.root li+li{margin-top:4px}
+.week .card-title{margin-bottom:4px}
+
+/* 泳道流程 */
+.scroll-x{overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px}
+.lane-grid{display:grid;grid-template-columns:136px repeat(6,minmax(148px,1fr));gap:8px;min-width:1060px}
+.stage{position:relative;height:40px;display:flex;align-items:center;justify-content:center;font-weight:550;font-variation-settings:"opsz" 18;background:var(--soft);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+.stage.first{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:8px 0 0 8px}
+.lane-label{position:sticky;left:0;z-index:2;background:var(--bg);padding:10px 8px 10px 0}
+.lane-label .cap{margin-top:4px}
+.cell{background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:10px 12px;text-wrap:pretty}
+.cell.empty{background:transparent;box-shadow:none;color:var(--muted)}
+.chain{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap;min-width:980px}
+.chain .node{flex:1 1 0;background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:10px 12px}
+.chain .arrow{flex:0 0 28px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.chain .fork{flex:1.6 1 0;display:flex;flex-direction:column;gap:8px}
+.chain .fork .node{flex:1 1 auto}
+.chain .node .cap{margin-bottom:4px}
+
+.flowmap{display:flex;align-items:center;min-width:1080px}
+.flowmap .node{background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:10px 12px}
+.flowmap .arrow{flex:0 0 28px;text-align:center;color:var(--muted)}
+.fm-col{display:flex;flex-direction:column;gap:8px;flex:1 1 0}
+.fm-h{margin-bottom:-2px}
+.fm-key{flex:1 1 0;background:var(--soft)!important;box-shadow:none!important}
+.fm-split{flex:1.2 1 0}
+.mtx{display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr));gap:8px}
+.mtx4{grid-template-columns:150px repeat(3,minmax(0,1fr))}
+.mtx-h{padding:0 12px}
+.mtx-l{padding:10px 8px 10px 0}
+.mtx-l .cap{margin-top:4px}
+/* 客户与内容 */
+.logic{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.logic .node{background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:10px 14px}
+.logic .arrow{padding:0 10px;color:var(--muted)}
+.aud dl{margin-top:12px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 12px}
+.aud dt{font-size:12px;line-height:20px;color:var(--muted)}
+.aud dd{text-wrap:pretty}
+.formula{display:flex;align-items:stretch;gap:0}
+.formula .node{flex:1 1 0;background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:16px}
+.formula .op{flex:0 0 32px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted)}
+.formula .lead{flex:0 0 auto;background:var(--soft);box-shadow:none;display:flex;align-items:center}
+.formula .node p{margin-top:6px;text-wrap:pretty}
+.phase-strip{display:flex;gap:4px}
+.phase-strip>div{background:var(--card);box-shadow:var(--sh);padding:12px;min-width:0}
+.phase-strip>div:first-child{border-radius:12px 4px 4px 12px}
+.phase-strip>div:last-child{border-radius:4px 12px 12px 4px}
+.phase-strip>div:not(:first-child):not(:last-child){border-radius:4px}
+.phase-strip .bar{height:4px;border-radius:2px;background:var(--accent);margin-bottom:10px}
+.phase-strip p{margin-top:4px;text-wrap:pretty}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
+.steps .card{position:relative}
+.steps .when{font-variant-numeric:tabular-nums}
+.rule{margin-top:16px;background:var(--soft2);border-radius:12px;padding:12px 16px}
+.rule .dot-list{margin-top:8px}
+
+/* 甘特图 */
+.gantt{position:relative;min-width:1080px}
+.g-row{display:grid;grid-template-columns:120px minmax(0,1fr)}
+.g-label{position:sticky;left:0;z-index:3;background:var(--bg);padding:6px 12px 6px 0;display:flex;align-items:flex-start}
+.g-track{position:relative;border-top:1px solid var(--border)}
+.g-head .g-track{border-top:0;height:36px}
+.g-month{position:absolute;top:0;height:36px;padding:8px 0 0 8px;font-weight:550;font-variation-settings:"opsz" 18}
+.g-vline{position:absolute;top:0;bottom:0;width:1px;background:var(--border)}
+.g-band{position:absolute;top:0;bottom:0;background:var(--soft2)}
+.g-key{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--line)}
+.g-bar{position:absolute;height:24px;border-radius:6px;background:var(--soft);white-space:nowrap;padding:2px 8px;font-size:12px;line-height:20px;overflow:visible;cursor:default}
+.g-bar span{position:relative}
+.g-ms{position:absolute;height:24px;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;line-height:16px}
+.g-ms i{display:block;width:9px;height:9px;background:var(--accent);transform:rotate(45deg);border-radius:1px;flex:none}
+.g-ms .d{color:var(--muted);font-variant-numeric:tabular-nums}
+.month-cards .card .theme{margin-top:4px}
+.month-cards .got{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.month-cards .got .cap{margin-bottom:4px}
+
+/* 难点、创新点 */
+.qa .sec{margin-top:12px}
+.qa .sec .cap{margin-bottom:4px}
+.qa .sec .dot-list{margin-top:0}
+.qa p{text-wrap:pretty}
+
+/* 任务拆解 */
+.subtabs{margin-top:16px}
+.t-meta .card-title{margin-bottom:6px}
+.t-meta p{text-wrap:pretty}
+.tlist{padding:0;overflow:hidden}
+.trow{display:grid;grid-template-columns:132px 200px minmax(0,1fr) 224px;gap:12px 20px;padding:14px 16px;align-items:start}
+.trow+.trow{border-top:1px solid var(--border)}
+.trow.thead{padding:10px 16px;background:var(--soft2)}
+.trow .t-time{font-variant-numeric:tabular-nums;color:var(--muted)}
+.trow .t-what{font-weight:550;font-variation-settings:"opsz" 18;text-wrap:pretty}
+.trow .t-how{text-wrap:pretty}
+.trow .t-out{color:var(--muted);text-wrap:pretty}
+
+/* 修订模式（参考飞书文档） */
+body.rev-on [data-rev-el]{cursor:text;border-radius:4px;transition:background .12s}
+body.rev-on [data-rev-el]:hover{background:var(--soft2)}
+.rev-del{background:var(--danger-bg);color:var(--danger);text-decoration:line-through;padding:0 2px;border-radius:3px;cursor:pointer}
+.rev-ins{background:var(--soft);color:var(--accent);text-decoration:none;padding:0 3px;border-radius:3px;margin-left:2px;cursor:pointer;font-weight:550;font-variation-settings:"opsz" 18}
+.rev-note{background:var(--soft2);border-bottom:1.5px solid var(--accent);padding:0 2px;border-radius:2px;cursor:pointer}
+.rev-flash{animation:revFlash 1.4s ease}
+@keyframes revFlash{0%{background:var(--soft)}100%{background:transparent}}
+
+.rev-pop{position:fixed;z-index:90;background:var(--card);border-radius:12px;box-shadow:var(--sh-pop);padding:10px;width:min(360px,calc(100vw - 24px))}
+.rev-pop[hidden]{display:none}
+.rev-pop .pop-bar{display:flex;gap:6px;align-items:center}
+.rev-pop .pop-form{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.rev-pop .pop-quote{font-size:12px;line-height:18px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px;max-height:72px;overflow-y:auto;text-wrap:pretty}
+.rev-pop textarea,.rev-pop input[type=text]{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;resize:vertical;outline:none}
+.rev-pop textarea:focus,.rev-pop input[type=text]:focus{border-color:var(--accent)}
+.rev-pop .pop-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+.rev-mask{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+.rev-mask.open{opacity:1;pointer-events:auto}
+.rev-drawer{position:fixed;top:0;right:0;bottom:0;z-index:85;width:min(440px,100vw);background:var(--card);box-shadow:var(--sh-pop);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.9,.25,1)}
+.rev-drawer.open{transform:translateX(0)}
+.rev-dh{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rev-dh h3{font-size:16px;line-height:22px;font-weight:550;font-variation-settings:"opsz" 18}
+.rev-tools{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.rev-tools .grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rev-list{flex:1;min-height:0;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.rev-item{background:var(--bg);border-radius:10px;padding:12px;border:1px solid var(--border)}
+.rev-item.active{border-color:var(--accent)}
+.rev-item .ri-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rev-item .ri-diff{margin-top:8px;font-size:13px;line-height:20px;text-wrap:pretty}
+.rev-item .ri-memo{margin-top:6px;font-size:12px;line-height:18px;color:var(--muted);text-wrap:pretty}
+.rev-item .ri-acts{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.rev-empty{padding:36px 16px;text-align:center;color:var(--muted)}
+.rev-df{padding:12px 20px;border-top:1px solid var(--border);font-size:12px;line-height:18px;color:var(--muted)}
+
+.toast{position:fixed;left:50%;top:16px;z-index:100;transform:translate(-50%,-16px);opacity:0;pointer-events:none;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:9px;font-size:12px;line-height:18px;box-shadow:var(--sh-pop);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{margin-top:40px}
+
+@media (max-width:1100px){
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .mind{grid-template-columns:1fr;gap:16px}
+  .mind svg{display:none}
+  .mind .root{order:-1}
+  .formula{flex-direction:column}
+  .formula .op{flex-basis:24px}
+  .trow.thead{display:none}
+  .trow{grid-template-columns:1fr;gap:6px}
+  .trow .t-out::before{content:"拿到：";color:var(--muted)}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .grid2,.grid3,.grid4,.steps{grid-template-columns:1fr}
+  .phase-strip{flex-direction:column}
+  .phase-strip>div{border-radius:12px!important;flex:auto!important}
+  h1{font-size:24px;line-height:30px}
+}
+
+/* v11 */
+.tmonth{padding:10px 16px;background:var(--soft2);color:var(--accent);font-weight:550;font-variation-settings:"opsz" 18;border-top:1px solid var(--border)}
+.tmonth+.trow{border-top:0}
+.lane8{grid-template-columns:80px repeat(8,minmax(120px,1fr));min-width:1080px}
+.lane8 .cell p+p{margin-top:4px}
+:root{--ph1:#2383E2;--ph2:#D9822B;--ph3:#2F9E6E}
+@media (prefers-color-scheme:dark){:root{--ph2:#F0A55A;--ph3:#4CC38A}}
+.stage.ph1{background:color-mix(in srgb,var(--ph1) 18%,var(--card))}
+.stage.ph2{background:color-mix(in srgb,var(--ph2) 22%,var(--card))}
+.stage.ph3{background:color-mix(in srgb,var(--ph3) 20%,var(--card))}
+.ph-h{padding:0 12px 6px;font-weight:550;font-variation-settings:"opsz" 18;border-bottom:2px solid currentColor}
+.ph-h.ph1,.fm-arrow.ph1{color:var(--ph1)}
+.ph-h.ph2,.fm-arrow.ph2{color:var(--ph2)}
+.ph-h.ph3,.fm-arrow.ph3{color:var(--ph3)}
+.fm-arrow.ph1 .cap,.fm-arrow.ph2 .cap,.fm-arrow.ph3 .cap{color:inherit}
+.layout{display:grid;grid-template-columns:176px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:calc(var(--top-h,150px) + 16px);max-height:calc(100vh - var(--top-h,150px) - 32px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px;scrollbar-width:none}
+.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none;text-wrap:pretty;transition:background .15s,color .15s}
+.toc a:hover{background:var(--hover);color:var(--fg)}
+.toc a.on{background:var(--soft2);color:var(--accent);font-weight:550;font-variation-settings:"opsz" 18}
+.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+main h2{color:var(--accent);scroll-margin-top:calc(var(--top-h,150px) + 16px)}
+@media (max-width:1100px){.layout{display:block}.toc{display:none}}
+.srcflow{align-items:center;min-width:1100px}
+.srcflow>.fm-col{flex:1.5 1 0}
+.srcflow .node .dot-list{margin-top:8px}
+.srcflow .node .dot-list li+li{margin-top:4px}
+.srcflow .node .card-title+p{margin-top:4px;text-wrap:pretty}
+.fm-mid{flex:0 0 150px}
+.fm-mid p+p{margin-top:2px}
+.fm-arrow{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted)}
+.fm-note{padding:0 4px}
+.lane7{grid-template-columns:88px repeat(7,minmax(132px,1fr));min-width:1100px}
+.lane7 .cell p+p{margin-top:4px}
+.tbl{width:100%;margin-top:12px;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;padding:8px 0;border-top:1px solid var(--border)}
+.tbl th{font-size:12px;line-height:16px;font-weight:400;color:var(--muted);border-top:0}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums}
+#p-duty>.rule{margin-top:32px}
+.steps .card>p:not(.cap){margin-top:6px;text-wrap:pretty}
+@media (max-width:720px){
+  .mtx,.mtx4{grid-template-columns:minmax(0,1fr)}
+  .mtx-h{display:none}
+  .mtx-l{padding:12px 0 0}
+  .mtx:not(.mtx4)>.cell:nth-child(3n+5)::before{content:"邀观：";color:var(--muted)}
+  .mtx:not(.mtx4)>.cell:nth-child(3n+6)::before{content:"催到场：";color:var(--muted)}
+  .mtx4>.cell:nth-child(4n+6)::before{content:"系统或观众：";color:var(--muted)}
+  .mtx4>.cell:nth-child(4n+7)::before{content:"品牌：";color:var(--muted)}
+  .mtx4>.cell:nth-child(4n+8)::before{content:"我们：";color:var(--muted)}
+}
+
+/* v15 */
+:root{--bg:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--bg:#171717}}
+.rev-pop .pop-quote{background:var(--track)}
+.tbl th,.tbl td{padding-right:16px;vertical-align:top;text-wrap:pretty}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl th{white-space:nowrap}
+.tbl td.k{font-weight:550;font-variation-settings:"opsz" 18;white-space:nowrap}
+.tbl td.k .sub-line{font-weight:400;font-variation-settings:"opsz" 14}
+.tbl.wide{min-width:860px}
+.card>.tbl:first-child,.card>.scroll-x:first-child>.tbl{margin-top:0}
+.card>.scroll-x{padding:0}
+.tbl .hot{color:var(--accent);font-weight:550;font-variation-settings:"opsz" 18}
+.tbl.acct td:nth-child(3){white-space:nowrap}
+.tbl.acct td:nth-child(4),.tbl.acct td:nth-child(5){min-width:240px;max-width:440px}
+.rule.lead{padding:16px 20px}
+.lead p{font-size:15px;line-height:24px;text-wrap:pretty;max-width:46em}
+.lead p+p{margin-top:8px}
+.note{margin-top:12px}
+.card>.card-title+p:not(.cap){margin-top:6px;text-wrap:pretty}
+.hlist{display:flex;flex-direction:column;gap:16px}
+.hcard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 32px;align-items:start}
+.hcard .h-l>p{margin-top:6px;text-wrap:pretty}
+.hcard .sec{margin-top:12px}
+.hcard .sec .cap{margin-bottom:4px}
+.hcard .sec p{text-wrap:pretty}
+.hcard .tbl{margin-top:0}
+.hcard .tbl td:first-child{width:62%}
+.pick{display:inline-block;margin-left:8px;padding:0 6px;border-radius:5px;background:var(--soft);color:var(--accent);font-size:12px;line-height:18px;white-space:nowrap}
+.dos{margin:0;padding:0;list-style:none;counter-reset:d}
+.dos li{position:relative;padding-left:30px;counter-increment:d;text-wrap:pretty}
+.dos li+li{margin-top:12px}
+.dos li::before{content:counter(d);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--track);font-size:11px;line-height:18px;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+.goal{margin-top:6px;text-wrap:pretty}
+.goal-why{margin-top:8px;text-wrap:pretty}
+.card.aud>dl:first-child{margin-top:0}
+.line-extra[hidden]{display:none}
+.line-extra,#task-time{margin-top:32px}
+.line-extra .rule{margin-top:16px}
+.month-cards .card .dot-list{margin-top:12px}
+@media (max-width:960px){.hcard{grid-template-columns:1fr}.hcard .tbl td:first-child{width:auto}}
+
+/* 样张 */
+main.wrap{display:block;padding-top:24px;padding-bottom:72px}
+.stabs{display:inline-flex;gap:2px;margin-top:16px;padding:3px;border-radius:12px;background:var(--track)}
+.stabs span{padding:6px 14px;border-radius:9px;color:var(--muted);white-space:nowrap}
+.stabs span.on{background:var(--card);box-shadow:var(--sh);color:var(--fg);font-weight:550;font-variation-settings:"opsz" 18}
+.sample+.sample{margin-top:56px;padding-top:40px;border-top:1px solid var(--border)}
+.s-name{font-size:20px;line-height:28px;font-weight:550;font-variation-settings:"opsz" 20}
+.s-name+.cap{margin-top:4px}
+.sample>.block:first-of-type{margin-top:24px}
+b{font-weight:550;font-variation-settings:"opsz" 18}
+h3{font-size:13px;line-height:20px;font-weight:550;font-variation-settings:"opsz" 18}
+.read{max-width:44em}
+.read h3{margin-top:20px}
+.read h3+*{margin-top:8px}
+.block>h2+.pts,.block>h2+.read{margin-top:12px}
+.pts li{position:relative;padding-left:14px;text-wrap:pretty}
+.pts li+li{margin-top:8px}
+.pts li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.pts .pts{margin-top:6px}
+.pts .pts li+li{margin-top:4px}
+.pts .pts li::before{background:none;box-shadow:inset 0 0 0 1px var(--muted)}
+.nums{list-style:none;counter-reset:n}
+.nums>li{position:relative;padding-left:28px;counter-increment:n;text-wrap:pretty}
+.nums>li+li{margin-top:14px}
+.nums>li::before{content:counter(n);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--track);font-size:11px;line-height:18px;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+.nums .need{display:block;margin-top:2px;color:var(--muted)}
+.nums .what{display:block;margin-top:2px}
+.kv{width:100%;border-collapse:collapse}
+.kv th,.kv td{text-align:left;vertical-align:top;padding:10px 0;border-top:1px solid var(--border);text-wrap:pretty}
+.kv tr:first-child th,.kv tr:first-child td{border-top:0}
+.kv th{width:92px;padding-right:16px;font-weight:550;font-variation-settings:"opsz" 18;white-space:nowrap}
+.tbl td .pts li+li{margin-top:4px}
+.tbl.b td{padding-top:10px;padding-bottom:10px}
+.tbl.b td:first-child{white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:14px 16px}
+.tile .v{margin-top:6px;font-size:22px;line-height:28px;font-weight:550;font-variation-settings:"opsz" 22;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:13px;font-weight:400;color:var(--muted);margin-left:4px}
+.tile .cap+.cap{margin-top:0}
+.tile .d{margin-top:4px}
+.cols3{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,4fr);gap:16px;align-items:stretch}
+.cols2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:16px}
+.card>h3+*{margin-top:10px}
+.card>*+h3{margin-top:18px}
+.rename{max-width:760px}
+.rename td:first-child{color:var(--muted);width:50%}
+.foot{margin-top:40px}
+@media (max-width:960px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3,.cols2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <div class="head-row"><div>
+    <h1>FBIF 2027 招观方案 版式样张</h1>
+    <p class="cap">同一段内容排了 3 种版式，挑一种，全站照它重排。内容是 v16 的原文，只改了写法和排版</p>
+  </div></div>
+  <div class="stabs" aria-hidden="true"><span class="on">目标测算</span><span>观众流程</span><span>执行方案</span><span>难点和解法</span><span>待确认事项</span><span>排期</span></div>
+</div></header>
+<main class="wrap">
+<section class="sample" id="a">
+  <h2 class="s-name">样式 A　要点式</h2>
+  <p class="cap">像会议纪要：一个小标题下面几条要点，开头加粗；做法用 1、2、3 编号，每条分三行（做什么、怎么做、需要什么）</p>
+
+  <div class="block">
+    <h2>结论</h2>
+    <ul class="pts read">
+      <li><b>目标：</b>到场 4 万人以上。2026 年到场 26,108 人。</li>
+      <li><b>预算：</b>200 万，和 2026 年持平。</li>
+      <li><b>缺口：</b>消费者票取消后，4 万人都要是专业观众。2026 年专业观众到场 22,660 人，还差约 <b>1.7 万</b>。</li>
+      <li><b>思路：</b>主力从投放换成自己邀约。
+        <ul class="pts">
+          <li>投放每到场 1 人花 214 元，补 1.7 万人要多花约 370 万</li>
+          <li>自己邀约的人到场率 63%，投放来的只有 36%</li>
+        </ul></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2>2027 年目标拆解</h2>
+    <p class="cap">都按专业观众算</p>
+    <div class="body card"><div class="scroll-x"><table class="tbl wide">
+  <thead><tr><th>来源</th><th class="n">2026 年到场</th><th class="n">2027 年目标</th><th>要做到</th></tr></thead>
+  <tbody>
+    <tr><td class="k">自己邀约<span class="sub-line">点对点、大客户、展商、公众号</span></td><td class="n">15,480</td><td class="n hot">约 2.8 万</td><td>注册从 2.4 万做到 4.4 万，到场率保持 63%</td></tr>
+    <tr><td class="k">投放和短信</td><td class="n">7,180</td><td class="n hot">约 1 万</td><td>约 183 万只投专业观众，每个注册不超过 75 元</td></tr>
+    <tr><td class="k">催到场</td><td class="n">—</td><td class="n hot">最多约 2,000</td><td>开展前一周用短信、服务号、社群提醒</td></tr>
+    <tr><td class="k">付费票</td><td class="n">—</td><td class="n">暂按 0</td><td>第一年试做，不计入目标</td></tr>
+    <tr><td class="k">合计</td><td class="n">22,660</td><td class="n hot">约 4 万</td><td></td></tr>
+  </tbody>
+</table></div></div>
+  </div>
+
+  <div class="block">
+    <h2>难点 4：展商不主动邀客</h2>
+    <div class="read">
+      <h3>现状</h3>
+      <ul class="pts">
+        <li>展商认为「我付了钱，找观众是主办方的事」</li>
+        <li><b>2024 年：</b>展商赠票 1.4 万张，有效注册 14,300 人</li>
+        <li><b>2026 年：</b>赠票改成基础权益后，只赠出 3,300 张，有效注册 2,000 人</li>
+      </ul>
+      <h3>做法</h3>
+      <ol class="nums">
+        <li><b>恢复邀客排行榜</b>
+          <span class="what">注册页带赠票功能和实时排行，邀客多的展商在官网、公众号露出。</span>
+          <span class="need">需要：2 月前开发上线；露出位置由老板确认</span></li>
+        <li><b>把邀客放进参展流程</b>
+          <span class="what">签约时销售就给专属链接和邀请函模板，会前销售逐家电话跟进。</span>
+          <span class="need">需要：销售每家花几分钟</span></li>
+        <li><b>展后给展商到场名单</b>
+          <span class="what">每家一份「你邀请的客户里谁到场了」；链接里可以挂展商自己的券，券上标展位号。</span>
+          <span class="need">需要：技术能按专属链接导出名单</span></li>
+        <li><b>调整话术</b>
+          <span class="what">「客户来得越多，越能维护老客户、接触新客户」。</span>
+          <span class="need">不花钱；但 2026 年只靠话术，结果是 2,000 人</span></li>
+      </ol>
+      <h3>目标</h3>
+      <p>有效注册约 <b>7,000 人</b>，是 2024 年的一半。</p>
+      <h3>待确认</h3>
+      <ul class="pts">
+        <li>2024 年的 1.4 万张票是怎么发出去的（每家几张、有没有奖励）：问当年经手的同事</li>
+        <li>排行榜 2 月前能不能上线：问技术</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="sample" id="b">
+  <h2 class="s-name">样式 B　表格式</h2>
+  <p class="cap">像作战方案表：每块一张表，左边是加粗的项目名，右边是短句；做法一行一条，条件单独一列</p>
+
+  <div class="block">
+    <h2>结论</h2>
+    <div class="body card">
+      <table class="kv">
+        <tr><th>目标</th><td>到场 4 万人以上（2026 年到场 26,108 人）</td></tr>
+        <tr><th>预算</th><td>200 万，和 2026 年持平</td></tr>
+        <tr><th>缺口</th><td>约 <b>1.7 万</b>专业观众。消费者票取消后，4 万人都要是专业观众；2026 年专业观众到场 22,660 人</td></tr>
+        <tr><th>思路</th><td>主力从投放换成自己邀约
+          <ul class="pts" style="margin-top:6px">
+            <li>投放每到场 1 人花 214 元，补 1.7 万人要多花约 370 万</li>
+            <li>自己邀约的人到场率 63%，投放来的只有 36%</li>
+          </ul></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>2027 年目标拆解</h2>
+    <p class="cap">都按专业观众算</p>
+    <div class="body card"><div class="scroll-x"><table class="tbl wide">
+  <thead><tr><th>来源</th><th class="n">2026 年到场</th><th class="n">2027 年目标</th><th>要做到</th></tr></thead>
+  <tbody>
+    <tr><td class="k">自己邀约<span class="sub-line">点对点、大客户、展商、公众号</span></td><td class="n">15,480</td><td class="n hot">约 2.8 万</td><td>注册从 2.4 万做到 4.4 万，到场率保持 63%</td></tr>
+    <tr><td class="k">投放和短信</td><td class="n">7,180</td><td class="n hot">约 1 万</td><td>约 183 万只投专业观众，每个注册不超过 75 元</td></tr>
+    <tr><td class="k">催到场</td><td class="n">—</td><td class="n hot">最多约 2,000</td><td>开展前一周用短信、服务号、社群提醒</td></tr>
+    <tr><td class="k">付费票</td><td class="n">—</td><td class="n">暂按 0</td><td>第一年试做，不计入目标</td></tr>
+    <tr><td class="k">合计</td><td class="n">22,660</td><td class="n hot">约 4 万</td><td></td></tr>
+  </tbody>
+</table></div></div>
+  </div>
+
+  <div class="block">
+    <h2>难点 4：展商不主动邀客</h2>
+    <div class="body card">
+      <table class="kv">
+        <tr><th>现状</th><td>展商认为「我付了钱，找观众是主办方的事」
+          <ul class="pts" style="margin-top:6px">
+            <li><b>2024 年：</b>展商赠票 1.4 万张，有效注册 14,300 人</li>
+            <li><b>2026 年：</b>赠票改成基础权益后，只赠出 3,300 张，有效注册 2,000 人</li>
+          </ul></td></tr>
+        <tr><th>目标</th><td>有效注册约 <b>7,000 人</b>，是 2024 年的一半</td></tr>
+      </table>
+    </div>
+    <div class="body card"><div class="scroll-x">
+      <table class="tbl wide b">
+        <thead><tr><th>做法</th><th>具体怎么做</th><th>需要什么</th></tr></thead>
+        <tbody>
+          <tr><td class="k">1. 恢复邀客排行榜</td><td>注册页带赠票功能和实时排行，邀客多的展商在官网、公众号露出</td><td>2 月前开发上线；露出位置由老板确认</td></tr>
+          <tr><td class="k">2. 把邀客放进参展流程</td><td>签约时销售就给专属链接和邀请函模板，会前销售逐家电话跟进</td><td>销售每家花几分钟</td></tr>
+          <tr><td class="k">3. 展后给展商到场名单</td><td>每家一份「你邀请的客户里谁到场了」；链接里可以挂展商自己的券，券上标展位号</td><td>技术能按专属链接导出名单</td></tr>
+          <tr><td class="k">4. 调整话术</td><td>「客户来得越多，越能维护老客户、接触新客户」</td><td>不花钱；但 2026 年只靠话术，结果是 2,000 人</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+    <div class="body card">
+      <table class="kv">
+        <tr><th>待确认</th><td>
+          <ul class="pts">
+            <li>2024 年的 1.4 万张票是怎么发出去的（每家几张、有没有奖励）：问当年经手的同事</li>
+            <li>排行榜 2 月前能不能上线：问技术</li>
+          </ul></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="sample" id="c">
+  <h2 class="s-name">样式 C　分栏式</h2>
+  <p class="cap">一屏看完一件事：最上面是几个关键数字，下面左中右三栏分别是现状、做法、目标和待确认</p>
+
+  <div class="block">
+    <h2>结论</h2>
+    <div class="body tiles">
+      <div class="tile"><p class="cap">2026 年到场</p><p class="v">26,108</p><p class="cap d">其中专业观众 22,660</p></div>
+      <div class="tile"><p class="cap">2027 年目标</p><p class="v">4 万以上</p><p class="cap d">都要是专业观众</p></div>
+      <div class="tile"><p class="cap">专业观众缺口</p><p class="v">约 1.7 万</p><p class="cap d">全靠投放要多花约 370 万</p></div>
+      <div class="tile"><p class="cap">预算</p><p class="v">200 万</p><p class="cap d">和 2026 年持平</p></div>
+    </div>
+    <div class="body card">
+      <p><b>思路：主力从投放换成自己邀约。</b>自己邀约的人到场率 63%，投放来的只有 36%；投放每到场 1 人花 214 元。</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>2027 年目标拆解</h2>
+    <p class="cap">都按专业观众算</p>
+    <div class="body card"><div class="scroll-x"><table class="tbl wide">
+  <thead><tr><th>来源</th><th class="n">2026 年到场</th><th class="n">2027 年目标</th><th>要做到</th></tr></thead>
+  <tbody>
+    <tr><td class="k">自己邀约<span class="sub-line">点对点、大客户、展商、公众号</span></td><td class="n">15,480</td><td class="n hot">约 2.8 万</td><td>注册从 2.4 万做到 4.4 万，到场率保持 63%</td></tr>
+    <tr><td class="k">投放和短信</td><td class="n">7,180</td><td class="n hot">约 1 万</td><td>约 183 万只投专业观众，每个注册不超过 75 元</td></tr>
+    <tr><td class="k">催到场</td><td class="n">—</td><td class="n hot">最多约 2,000</td><td>开展前一周用短信、服务号、社群提醒</td></tr>
+    <tr><td class="k">付费票</td><td class="n">—</td><td class="n">暂按 0</td><td>第一年试做，不计入目标</td></tr>
+    <tr><td class="k">合计</td><td class="n">22,660</td><td class="n hot">约 4 万</td><td></td></tr>
+  </tbody>
+</table></div></div>
+  </div>
+
+  <div class="block">
+    <h2>难点 4：展商不主动邀客</h2>
+    <div class="body cols3">
+      <div class="card">
+        <h3>现状</h3>
+        <ul class="pts">
+          <li>展商认为「我付了钱，找观众是主办方的事」</li>
+          <li><b>2024 年：</b>赠票 1.4 万张，有效注册 14,300 人</li>
+          <li><b>2026 年：</b>改成基础权益后，赠票 3,300 张，有效注册 2,000 人</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>做法</h3>
+        <ol class="nums">
+          <li><b>恢复邀客排行榜</b>
+            <span class="what">注册页带赠票功能和实时排行，邀客多的展商在官网、公众号露出。</span>
+            <span class="need">需要：2 月前开发上线；露出位置由老板确认</span></li>
+          <li><b>把邀客放进参展流程</b>
+            <span class="what">签约时销售就给专属链接和邀请函模板，会前销售逐家电话跟进。</span>
+            <span class="need">需要：销售每家花几分钟</span></li>
+          <li><b>展后给展商到场名单</b>
+            <span class="what">每家一份「你邀请的客户里谁到场了」；链接里可以挂展商自己的券。</span>
+            <span class="need">需要：技术能按专属链接导出名单</span></li>
+          <li><b>调整话术</b>
+            <span class="what">「客户来得越多，越能维护老客户、接触新客户」。</span>
+            <span class="need">不花钱；但 2026 年只靠话术，结果是 2,000 人</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>目标</h3>
+        <p>有效注册约 <b>7,000 人</b>，是 2024 年的一半。</p>
+        <h3>待确认</h3>
+        <ul class="pts">
+          <li>2024 年的 1.4 万张票是怎么发出去的：问当年经手的同事</li>
+          <li>排行榜 2 月前能不能上线：问技术</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sample" id="names">
+  <h2 class="s-name">小标题改法</h2>
+  <p class="cap">不管选哪种版式，页签和小标题都改成平时写方案会用的说法</p>
+  <div class="block"><div class="card rename"><table class="tbl">
+    <thead><tr><th>原来</th><th>改成</th></tr></thead>
+    <tbody>
+      <tr><td>先算账</td><td>目标测算</td></tr>
+      <tr><td>观众的路</td><td>观众流程</td></tr>
+      <tr><td>每条线怎么干</td><td>执行方案</td></tr>
+      <tr><td>卡住的事</td><td>难点和解法</td></tr>
+      <tr><td>要定的事</td><td>待确认事项</td></tr>
+      <tr><td>一句话</td><td>结论</td></tr>
+      <tr><td>去年来的 2.6 万人是谁</td><td>2026 年到场数据</td></tr>
+      <tr><td>投放来的人为什么不来：不是忘了，是本来就没那么想来</td><td>投放到场率分析</td></tr>
+      <tr><td>今年的 4 万从哪来</td><td>2027 年目标拆解</td></tr>
+      <tr><td>多出来的 2 万个注册从哪来</td><td>新增注册来源</td></tr>
+      <tr><td>哪一项没做到，会少多少人</td><td>风险和补救</td></tr>
+      <tr><td>所以今年和去年有三处不一样</td><td>和 2026 年的三点变化</td></tr>
+      <tr><td>一个观众从看到我们，到进场，走八步</td><td>观众全流程</td></tr>
+      <tr><td>三条规矩管全程</td><td>三条基本规则</td></tr>
+      <tr><td>先抓谁</td><td>目标人群</td></tr>
+      <tr><td>数据每周怎么用</td><td>数据怎么用</td></tr>
+      <tr><td>展商觉得找观众是我们的事</td><td>展商不主动邀客</td></tr>
+      <tr><td>观众客服没人接</td><td>观众客服缺人</td></tr>
+    </tbody>
+  </table></div></div>
+</section>
+<p class="cap foot">数字来自 2026 年观展票表和 2026-05-18 的投放总结。公开版隐去了供应商和同事的名字。</p>
+</main>
+</body></html>
