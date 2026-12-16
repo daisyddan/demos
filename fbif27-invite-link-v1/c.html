@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FBIF 2027 食品饮料创新论坛</title>
+  <style>
+    :root {
+      --accent: #255F89;
+      --text: #17263A;
+      --muted: #5F6B7A;
+      --line: #E4E8ED;
+      --surface: #F4F7FA;
+      --btn-sec: #EEF1F4;
+      --bg: #FFFFFF;
+      --logo-h: 22px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter Variable", "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    .top-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .page {
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 20px 20px calc(112px + env(safe-area-inset-bottom));
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .logo-crop {
+      display: block;
+      position: relative;
+      width: calc(var(--logo-h) * 601 / 226);
+      height: var(--logo-h);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-crop img {
+      position: absolute;
+      width: calc(var(--logo-h) * 801 / 226);
+      height: calc(var(--logo-h) * 801 / 226);
+      max-width: none;
+      left: calc(var(--logo-h) * -100 / 226);
+      top: calc(var(--logo-h) * -287 / 226);
+      display: block;
+    }
+
+    .meta-small {
+      margin: 0;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .opening {
+      margin: 32px 0 0;
+      font-size: 26px;
+      line-height: 34px;
+      font-weight: 700;
+      color: var(--text);
+      text-wrap: balance;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .program-list {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .program-item {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .program-item.no-line {
+      border-top: 0;
+      padding-top: 4px;
+    }
+
+    .program-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .why-lead {
+      margin: 14px 0 0;
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--text);
+      text-wrap: pretty;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topic-title {
+      margin: 12px 0 0;
+      font-size: 19px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--text);
+      text-wrap: balance;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .speaker-block {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .speaker-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .speaker-serif {
+      margin: 0;
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      font-synthesis: none;
+      font-size: 19px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .speaker-role {
+      margin: 2px 0 0;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .extra-note {
+      margin: 8px 0 0;
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--muted);
+      text-wrap: pretty;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .peers-list {
+      margin: 12px 0 0;
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: 600;
+      color: var(--text);
+      text-wrap: pretty;
+    }
+
+    .peers-note {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .action-meta {
+      margin-top: 4px;
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .advisor {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .advisor-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .advisor-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .advisor-name {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 0;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--btn-sec);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      margin: 24px 0 0;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+      z-index: 10;
+    }
+
+    .sticky-bar-inner {
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+  
+    .ph {
+      display: inline-block;
+    }
+
+    .opening-more {
+      margin: 12px 0 0;
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="header">
+      <div class="logo-crop">
+        <img src="assets/fbif-logo.png" alt="FBIF">
+      </div>
+      <p class="meta-small">2027 年 4 月 21—23 日 · 杭州国际博览中心</p>
+    </header>
+
+    <h1 class="opening"><span class="ph">周总监，您好。</span><span class="ph">澄野在做低温酸奶，</span><span class="ph">也在给会员店供货。</span></h1>
+    <p class="opening-more"><span class="ph">FBIF 2027 有 120 个话题，</span><span class="ph">这 3 场和您手上的事最近。</span></p>
+
+    <section class="program-list">
+      <article class="program-item">
+        <div class="program-top">
+          <span class="meta-small">4 月 21 日 14:30</span>
+          <span class="meta-small">乳品研发创新</span>
+        </div>
+        <p class="why-lead">高蛋白酸奶容易发涩、后酸重。这场从头讲他们怎么把口感调回来。</p>
+        <h2 class="topic-title"><span class="ph">100 克杯里放进 15 克蛋白，</span><span class="ph">配方改了 40 版</span></h2>
+        <div class="speaker-block">
+          <span class="avatar" aria-hidden="true">顾</span>
+          <div class="speaker-info">
+            <p class="speaker-serif">顾屿</p>
+            <p class="speaker-role">北麓酸奶 · 研发负责人</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="program-item">
+        <div class="program-top">
+          <span class="meta-small">4 月 21 日 16:00</span>
+          <span class="meta-small">包装创新</span>
+        </div>
+        <p class="why-lead">这场在包装论坛，不在乳品论坛，讲的却是低温乳品杯。</p>
+        <h2 class="topic-title"><span class="ph">低温杯少用 18% 塑料，</span><span class="ph">货架期一天没少</span></h2>
+        <div class="speaker-block">
+          <span class="avatar" aria-hidden="true">陶</span>
+          <div class="speaker-info">
+            <p class="speaker-serif">陶然</p>
+            <p class="speaker-role">栖云乳业 · 包装研发总监</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="program-item">
+        <div class="program-top">
+          <span class="meta-small">4 月 22 日 10:10</span>
+          <span class="meta-small">首席选品官论坛</span>
+        </div>
+        <p class="why-lead">澄野已经在给会员店供货。这场讲采购每年复盘时，决定一款酸奶去留的几项指标。</p>
+        <h2 class="topic-title"><span class="ph">一款酸奶在会员店卖了三年，</span><span class="ph">采购每年在看什么</span></h2>
+        <div class="speaker-block">
+          <span class="avatar" aria-hidden="true">沈</span>
+          <div class="speaker-info">
+            <p class="speaker-serif">沈砚</p>
+            <p class="speaker-role">禾仓会员店 · 前乳品采购负责人</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="program-item">
+        <div class="program-top">
+          <span class="meta-small">4 月 22 日 12:10</span>
+          <span class="meta-small">加场</span>
+        </div>
+        <h2 class="topic-title">会员店采购午餐会</h2>
+        <p class="extra-note">限 20 位，沈砚在场。</p>
+      </article>
+
+      <article class="program-item no-line">
+        <div class="program-top">
+          <span class="meta-small">同场</span>
+        </div>
+        <p class="peers-list">北麓酸奶、栖云乳业、青柚牧场、临溪乳品</p>
+        <p class="peers-note">这几家的研发负责人也报了这 3 场。</p>
+      </article>
+    </section>
+
+    <section class="action-meta">
+      <div class="advisor">
+        <span class="advisor-avatar" aria-hidden="true">禾</span>
+        <p class="advisor-text">参会顾问 <span class="advisor-name">阿禾</span></p>
+      </div>
+      <button class="btn-secondary" type="button">下载给老板看的 PDF</button>
+    </section>
+
+    <footer class="footer-note">样式稿：人物、公司、话题、数字均为虚构</footer>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-bar-inner">
+      <button class="btn-primary" type="button">预约这 3 场的席位</button>
+    </div>
+  </div>
+</body>
+</html>

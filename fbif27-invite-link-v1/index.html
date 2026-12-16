@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FBIF 2027 食品饮料创新论坛</title>
+  <style>
+    :root {
+      --accent: #255F89;
+      --text: #17263A;
+      --muted: #5F6B7A;
+      --line: #E4E8ED;
+      --surface: #F4F7FA;
+      --btn-sec: #EEF1F4;
+      --bg: #FFFFFF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter Variable", "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .desktop-stage {
+      width: 100%;
+      padding: 36px 24px 48px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, 392px);
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .column-label {
+      margin: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 19px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .column-letter {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .phone-frame {
+      width: 392px;
+      height: 782px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .phone-frame iframe {
+      width: 390px;
+      height: 780px;
+      border: 0;
+      display: block;
+      background: var(--bg);
+    }
+
+    .mobile-stage {
+      display: none;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 28px 20px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .mobile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-entry {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      height: 56px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background: var(--btn-sec);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: 600;
+    }
+
+    .mobile-letter {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    @media (max-width: 767px) {
+      .desktop-stage {
+        display: none;
+      }
+
+      .mobile-stage {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="desktop-stage">
+    <div class="columns">
+      <section class="column">
+        <a class="column-label" href="a.html"><span class="column-letter">A</span><span>话题优先</span></a>
+        <div class="phone-frame">
+          <iframe src="a.html" title="A 话题优先"></iframe>
+        </div>
+      </section>
+
+      <section class="column">
+        <a class="column-label" href="b.html"><span class="column-letter">B</span><span>数字优先</span></a>
+        <div class="phone-frame">
+          <iframe src="b.html" title="B 数字优先"></iframe>
+        </div>
+      </section>
+
+      <section class="column">
+        <a class="column-label" href="c.html"><span class="column-letter">C</span><span>节目单</span></a>
+        <div class="phone-frame">
+          <iframe src="c.html" title="C 节目单"></iframe>
+        </div>
+      </section>
+
+      <section class="column">
+        <a class="column-label" href="d.html"><span class="column-letter">D</span><span>嘉宾优先</span></a>
+        <div class="phone-frame">
+          <iframe src="d.html" title="D 嘉宾优先"></iframe>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main class="mobile-stage">
+    <nav class="mobile-list">
+      <a class="mobile-entry" href="a.html"><span class="mobile-letter">A</span><span>话题优先</span></a>
+      <a class="mobile-entry" href="b.html"><span class="mobile-letter">B</span><span>数字优先</span></a>
+      <a class="mobile-entry" href="c.html"><span class="mobile-letter">C</span><span>节目单</span></a>
+      <a class="mobile-entry" href="d.html"><span class="mobile-letter">D</span><span>嘉宾优先</span></a>
+    </nav>
+  </main>
+</body>
+</html>
