@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; script-src 'sha256-tvY6EZHjDz8qQO7ZPjX3qx2CUcd46DJ1vHxORCIHamw=' 'sha256-JqkSIbXBwLU81np6yxDt9IYg0OwVpFNi2fLa7/ahNyg=' 'sha256-h+3jEOHRt9b72WcTgobt8xf7b9IwF9SAlWjXDFyWdDM=' 'sha256-K7H1djip6tHLVXPAFHpiNSTYPgq3T6qpMQLgSig1Kzg=' 'sha256-wn2YAG+l037w7ZoLG+yGtWcOkMd7jY6qjRKyeJ/JEEQ='; style-src 'unsafe-inline' https://daisyddan.github.io/demos/fbif2027-coordinator-map-v23/fonts/; font-src https://daisyddan.github.io/demos/fbif2027-coordinator-map-v23/fonts/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; script-src 'sha256-tvY6EZHjDz8qQO7ZPjX3qx2CUcd46DJ1vHxORCIHamw=' 'sha256-JqkSIbXBwLU81np6yxDt9IYg0OwVpFNi2fLa7/ahNyg=' 'sha256-QV2M4PLn6ZHu1u5g6/RQpJmEgdY50kNMocRXMEEoXtM=' 'sha256-K7H1djip6tHLVXPAFHpiNSTYPgq3T6qpMQLgSig1Kzg=' 'sha256-wn2YAG+l037w7ZoLG+yGtWcOkMd7jY6qjRKyeJ/JEEQ='; style-src 'unsafe-inline' https://daisyddan.github.io/demos/fbif2027-coordinator-map-v23/fonts/; font-src https://daisyddan.github.io/demos/fbif2027-coordinator-map-v23/fonts/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FBIF 2027 招观统筹全景图 · v28</title>
 <link rel="stylesheet" href="https://daisyddan.github.io/demos/fbif2027-coordinator-map-v23/fonts/inter/opsz.css" crossorigin="anonymous" referrerpolicy="no-referrer" integrity="sha256-f2BTX7jqhp0R5IzXUpNjR3oB7xd0+ijG1Ih0+9Rbn+k=">
@@ -8055,8 +8055,9 @@ main details:not([open]) > :not(summary) { display: none !important; }
       <div class="body grid2">
         <div class="card">
           <div class="card-title">品牌<wbr>获得的<wbr>权益</div>
-          <ul class="dot-list">
+          <ul class="dot-list brand-benefits">
             <li><b>让选<wbr>品观众<wbr>看见<wbr>产品</b>　注册<wbr>小程序<wbr>首页<wbr>展示<wbr>品牌<wbr>和券，领券<wbr>页用<wbr>品牌<wbr>卡介绍<wbr>产品、使用<wbr>门槛<wbr>和有效期。投放<wbr>素材<wbr>择优<wbr>展示，不保证<wbr>全部<wbr>入选。</li>
+            <li id="brand-pv-reference"><b>投放<wbr>页面<wbr>浏览<wbr>量参考</b>　<span class="nb">2026 年</span>投放<wbr>页面的<wbr>实际<wbr>浏览<wbr>量待<wbr>统计。<span class="nb">2027 年</span>初步<wbr>预计<wbr>全页<wbr>浏览<wbr>量可达<span class="nb">数百万次，</span>供品牌<wbr>评估<wbr>曝光<wbr>机会，单个<wbr>品牌的<wbr>曝光<wbr>量以<wbr>实际<wbr>展示<wbr>为准。</li>
             <li><b>提醒<wbr>选过<wbr>券的<wbr>观众<wbr>到场</b>　短信<wbr>和服务号<wbr>带上<wbr>品牌名，提醒<wbr>观众<wbr>到场<wbr>激活<wbr>产品<wbr>权益，入场后<wbr>再通知<wbr>查券。</li>
             <li><b>把感兴趣<wbr>的观众<wbr>带到<wbr>品牌<wbr>自营<wbr>渠道</b>　观众<wbr>可按券面<wbr>指引<wbr>到品牌<wbr>自营<wbr>平台<wbr>兑换，品牌<wbr>有机会<wbr>直接<wbr>服务<wbr>新客户。</li>
             <li><b>给参<wbr>展品牌<wbr>多一个<wbr>邀客<wbr>理由</b>　建议<wbr>在邀请函<wbr>里附上<wbr>自家券，券卡<wbr>标明<wbr>展位号，方便<wbr>观众<wbr>到展位<wbr>看产品、谈合作。</li>
@@ -9263,6 +9264,11 @@ Error generating stack: `+e.message+`
     return el && contains(el) ? el : target
   }
 
+  // 浏览量参考有独立 ID，其余权益沿用新增前的批注下标。
+  const anchorChildren = el => el.classList.contains('brand-benefits')
+    ? Array.from(el.children).filter(child => child.id !== 'brand-pv-reference')
+    : el.children
+
   // 以固定行、任务或页为起点。记录完整 DOM 内的下标，隐藏子行同样占位。
   // 目录会重写 h2 的 id，因此不使用标题的瞬时 id。
   function keyOf(el) {
@@ -9270,7 +9276,7 @@ Error generating stack: `+e.message+`
     while (el !== title && el !== getPageRoot() &&
            (!el.id || el.matches('h2') || !/^[\w-]+$/.test(el.id))) {
       const p = el.parentElement
-      parts.unshift(Array.prototype.indexOf.call(p.children, el))
+      parts.unshift(Array.prototype.indexOf.call(anchorChildren(p), el))
       el = p
     }
     return (el === title ? 'heading' : el.id) + ':' + parts.join('.')
@@ -9335,7 +9341,7 @@ Error generating stack: `+e.message+`
       }
     }
     for (const index of path) {
-      el = el.children[Number(index)]
+      el = anchorChildren(el)[Number(index)]
       if (!el) return null
     }
     if (context && (m[1] === 'task-view' || m[1] === 'gantt') && describe(el) !== context) return null
